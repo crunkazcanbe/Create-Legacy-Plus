@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/rim/east",
+  "textures": {
+    "0": "create:block/dyed/red_pipes",
+    "particle": "create:block/dyed/red_pipes"
+  }
+}

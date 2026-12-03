@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DED",
+    "dcd",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "blockCopper"
+    },
+    "D": {
+      "item": "create:overcharged_diamond"
+    },
+    "E": {
+      "item": "create:advanced_energiser"
+    },
+    "c": {
+      "type": "forge:ore_dict",
+      "ore": "ingotCopper"
+    },
+    "d": {
+      "type": "forge:ore_dict",
+      "ore": "gemDiamond"
+    }
+  },
+  "result": {
+    "item": "create:reinforced_energiser"
+  }
+}

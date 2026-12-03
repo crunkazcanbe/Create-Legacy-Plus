@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:newage/stirling_engine",
+      "y": 90
+    },
+    "axis=y": {
+      "model": "create:newage/stirling_engine",
+      "x": 90
+    },
+    "axis=z": {
+      "model": "create:newage/stirling_engine"
+    }
+  }
+}

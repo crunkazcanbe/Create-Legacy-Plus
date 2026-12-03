@@ -1,0 +1,11 @@
+newmtl m_0
+map_Kd create:block/standard_track
+
+newmtl m_1
+map_Kd create:block/standard_track_mip
+
+newmtl m_2
+map_Kd create:block/standard_track_crossing
+
+newmtl none
+map_Kd create:block/standard_track

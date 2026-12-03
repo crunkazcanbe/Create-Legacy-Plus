@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "create:bitsnbobs/tiles/crimsite_slab"
+    },
+    "type=top": {
+      "model": "create:bitsnbobs/tiles/crimsite_slab_top"
+    },
+    "type=double": {
+      "model": "create:bitsnbobs/tiles/crimsite"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P",
+    "C"
+  ],
+  "key": {
+    "P": {
+      "item": "create:potato_cannon"
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "create:mounted_potato_cannon"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/clockwork/copter_hub",
+    "plate": "create:block/clockwork/copter_hub",
+    "pside": "create:block/clockwork/copter_bearing_side"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        15,
+        15,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#pside"
+        },
+        "east": {
+          "texture": "#pside"
+        },
+        "west": {
+          "texture": "#pside"
+        },
+        "up": {
+          "texture": "#pside"
+        },
+        "down": {
+          "texture": "#pside"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        0
+      ],
+      "to": [
+        12,
+        12,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#pside"
+        },
+        "east": {
+          "texture": "#pside"
+        },
+        "west": {
+          "texture": "#pside"
+        },
+        "up": {
+          "texture": "#pside"
+        },
+        "down": {
+          "texture": "#pside"
+        }
+      }
+    }
+  ]
+}

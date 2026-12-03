@@ -1,0 +1,8 @@
+{
+ "parent": "block/iron_bars_cap_alt",
+ "textures": {
+  "particle": "create:block/deco/andesite_bars",
+  "bars": "create:block/deco/andesite_bars",
+  "edge": "create:block/deco/andesite_bars"
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/half_slab",
+  "textures": {
+    "bottom": "create:block/tiles/granite",
+    "top": "create:block/tiles/granite",
+    "side": "create:block/tiles/granite"
+  }
+}

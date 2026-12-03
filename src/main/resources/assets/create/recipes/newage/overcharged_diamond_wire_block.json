@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WW",
+    "WW"
+  ],
+  "key": {
+    "W": {
+      "item": "create:overcharged_diamond_wire"
+    }
+  },
+  "result": {
+    "item": "create:overcharged_diamond_wire_block"
+  }
+}

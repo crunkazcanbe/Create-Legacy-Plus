@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "create:aeronautics/wheel_mount"
+    },
+    "facing=south": {
+      "model": "create:aeronautics/wheel_mount",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "create:aeronautics/wheel_mount",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "create:aeronautics/wheel_mount",
+      "y": 270
+    }
+  }
+}

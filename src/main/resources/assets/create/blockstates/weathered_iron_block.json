@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "normal": {
+   "model": "create:palettes/weathered_iron_block"
+  }
+ }
+}

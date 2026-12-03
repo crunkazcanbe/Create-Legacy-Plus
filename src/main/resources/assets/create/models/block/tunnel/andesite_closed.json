@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/tunnel/base_closed",
+  "textures": {
+    "side": "create:block/andesite_casing",
+    "top": "create:block/andesite_casing",
+    "window": "create:block/tunnel/andesite_tunnel_window"
+  }
+}

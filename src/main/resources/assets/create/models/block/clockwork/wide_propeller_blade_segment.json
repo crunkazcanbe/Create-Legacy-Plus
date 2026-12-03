@@ -1,0 +1,43 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/clockwork/propeller_blade",
+    "wood": "create:block/clockwork/propeller_blade",
+    "root": "create:block/clockwork/blade_root",
+    "tip": "create:block/clockwork/blade_tip"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        7.25
+      ],
+      "to": [
+        10,
+        16,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    }
+  ]
+}

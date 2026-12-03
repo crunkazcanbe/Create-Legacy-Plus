@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/newage/reactor_rod",
+  "textures": {
+    "all": "create:block/newage/reactor_rod_off"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "attach=floor,facing=north": {
+      "model": "create:clipboard_floor",
+      "y": 0
+    },
+    "attach=wall,facing=north": {
+      "model": "create:clipboard_wall",
+      "y": 0
+    },
+    "attach=ceiling,facing=north": {
+      "model": "create:clipboard_floor",
+      "x": 180,
+      "y": 180
+    },
+    "attach=floor,facing=east": {
+      "model": "create:clipboard_floor",
+      "y": 90
+    },
+    "attach=wall,facing=east": {
+      "model": "create:clipboard_wall",
+      "y": 90
+    },
+    "attach=ceiling,facing=east": {
+      "model": "create:clipboard_floor",
+      "x": 180,
+      "y": 270
+    },
+    "attach=floor,facing=south": {
+      "model": "create:clipboard_floor",
+      "y": 180
+    },
+    "attach=wall,facing=south": {
+      "model": "create:clipboard_wall",
+      "y": 180
+    },
+    "attach=ceiling,facing=south": {
+      "model": "create:clipboard_floor",
+      "x": 180,
+      "y": 0
+    },
+    "attach=floor,facing=west": {
+      "model": "create:clipboard_floor",
+      "y": 270
+    },
+    "attach=wall,facing=west": {
+      "model": "create:clipboard_wall",
+      "y": 270
+    },
+    "attach=ceiling,facing=west": {
+      "model": "create:clipboard_floor",
+      "x": 180,
+      "y": 90
+    }
+  }
+}

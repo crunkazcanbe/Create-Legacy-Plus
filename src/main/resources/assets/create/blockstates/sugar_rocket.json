@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:clockwork/sugar_rocket"
+    },
+    "facing=east": {
+      "model": "create:clockwork/sugar_rocket",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:clockwork/sugar_rocket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:clockwork/sugar_rocket",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:clockwork/sugar_rocket",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "create:clockwork/sugar_rocket",
+      "x": 90
+    }
+  }
+}

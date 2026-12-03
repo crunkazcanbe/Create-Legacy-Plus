@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "part=full": {
+      "model": "create:bitsnbobs/chain_pulley_magnet"
+    },
+    "part=half": {
+      "model": "create:bitsnbobs/chain_pulley_magnet_half"
+    },
+    "part=coil": {
+      "model": "create:bitsnbobs/chain_pulley_magnet"
+    }
+  }
+}

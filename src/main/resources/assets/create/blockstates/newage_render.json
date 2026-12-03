@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "part=brush_coil": {
+      "model": "create:newage/carbon_brushes/coil"
+    },
+    "part=wire": {
+      "model": "create:newage/copper_wire_block"
+    }
+  }
+}

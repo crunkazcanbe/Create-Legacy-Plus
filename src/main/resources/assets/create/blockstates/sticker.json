@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "extended=false,facing=up": {
+      "model": "create:lp/sticker"
+    },
+    "extended=true,facing=up": {
+      "model": "create:lp/sticker_extended"
+    },
+    "extended=false,facing=down": {
+      "model": "create:lp/sticker",
+      "x": 180
+    },
+    "extended=true,facing=down": {
+      "model": "create:lp/sticker_extended",
+      "x": 180
+    },
+    "extended=false,facing=north": {
+      "model": "create:lp/sticker",
+      "x": 90
+    },
+    "extended=true,facing=north": {
+      "model": "create:lp/sticker_extended",
+      "x": 90
+    },
+    "extended=false,facing=east": {
+      "model": "create:lp/sticker",
+      "x": 90,
+      "y": 90
+    },
+    "extended=true,facing=east": {
+      "model": "create:lp/sticker_extended",
+      "x": 90,
+      "y": 90
+    },
+    "extended=false,facing=south": {
+      "model": "create:lp/sticker",
+      "x": 90,
+      "y": 180
+    },
+    "extended=true,facing=south": {
+      "model": "create:lp/sticker_extended",
+      "x": 90,
+      "y": 180
+    },
+    "extended=false,facing=west": {
+      "model": "create:lp/sticker",
+      "x": 90,
+      "y": 270
+    },
+    "extended=true,facing=west": {
+      "model": "create:lp/sticker_extended",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

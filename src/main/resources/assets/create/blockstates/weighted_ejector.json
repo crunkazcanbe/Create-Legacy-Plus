@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "create:weighted_ejector/block"
+    },
+    "facing=west": {
+      "model": "create:weighted_ejector/block",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "create:weighted_ejector/block",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "create:weighted_ejector/block",
+      "y": 270
+    }
+  }
+}

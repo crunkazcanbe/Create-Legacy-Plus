@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:bitsnbobs/nixie/board"
+    },
+    "facing=down": {
+      "model": "create:bitsnbobs/nixie/board"
+    },
+    "facing=north": {
+      "model": "create:bitsnbobs/nixie/board"
+    },
+    "facing=south": {
+      "model": "create:bitsnbobs/nixie/board"
+    },
+    "facing=east": {
+      "model": "create:bitsnbobs/nixie/board"
+    },
+    "facing=west": {
+      "model": "create:bitsnbobs/nixie/board"
+    }
+  }
+}

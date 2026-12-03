@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "APF",
+    "CC "
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "ingotCopper"
+    }
+  },
+  "result": {
+    "item": "create:potato_cannon",
+    "count": 1
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "cushion": "create:block/chair/green_cushion",
+    "wood": "minecraft:blocks/planks_spruce",
+    "particle": "create:block/chair/green_cushion"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        8.225,
+        13.25
+      ],
+      "to": [
+        16,
+        20.225,
+        17.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            0,
+            16,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            0,
+            4.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            0,
+            16,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#cushion",
+          "uv": [
+            12.0,
+            0,
+            16,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            12.0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            0,
+            16,
+            4.0
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          8,
+          15
+        ]
+      }
+    },
+    {
+      "from": [
+        1,
+        7,
+        15
+      ],
+      "to": [
+        15,
+        9,
+        17
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            7,
+            2,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            1,
+            0,
+            15,
+            2
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          8,
+          15
+        ]
+      }
+    }
+  ]
+}

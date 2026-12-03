@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:clockwork/sterling_engine_piston"
+    },
+    "facing=east": {
+      "model": "create:clockwork/sterling_engine_piston",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:clockwork/sterling_engine_piston",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:clockwork/sterling_engine_piston",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:clockwork/sterling_engine_piston",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "create:clockwork/sterling_engine_piston",
+      "x": 90
+    }
+  }
+}

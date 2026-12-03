@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    }
+  },
+  "result": {
+    "item": "create:andesite_table_cloth",
+    "count": 4
+  }
+}

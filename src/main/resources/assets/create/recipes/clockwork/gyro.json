@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "M",
+    "F",
+    "T"
+  ],
+  "key": {
+    "M": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "F": {
+      "item": "create:flywheel"
+    },
+    "T": {
+      "item": "create:turntable"
+    }
+  },
+  "result": {
+    "item": "create:gyro"
+  }
+}

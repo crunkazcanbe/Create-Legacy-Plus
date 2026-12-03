@@ -1,0 +1,31 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "TI ",
+    "LIL",
+    "SDS"
+  ],
+  "key": {
+    "T": {
+      "item": "create:ingredient",
+      "data": 11
+    },
+    "I": {
+      "item": "create:industrial_iron_block"
+    },
+    "L": {
+      "type": "forge:ore_dict",
+      "ore": "logWood"
+    },
+    "S": {
+      "item": "minecraft:stone_slab",
+      "data": 0
+    },
+    "D": {
+      "item": "minecraft:dispenser"
+    }
+  },
+  "result": {
+    "item": "create:delivery_cannon"
+  }
+}

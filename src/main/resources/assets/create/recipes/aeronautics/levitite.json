@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EPE",
+    "PQP",
+    "EPE"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:end_stone"
+    },
+    "P": {
+      "item": "minecraft:chorus_fruit_popped"
+    },
+    "Q": {
+      "item": "create:ingredient",
+      "data": 3
+    }
+  },
+  "result": {
+    "item": "create:levitite",
+    "count": 4
+  }
+}

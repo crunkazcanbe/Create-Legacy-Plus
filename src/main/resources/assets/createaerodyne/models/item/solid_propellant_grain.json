@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "createaerodyne:items/solid_propellant_grain"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "BCB"
+  ],
+  "key": {
+    "A": {
+      "type": "forge:ore_dict",
+      "ore": "ingotZinc"
+    },
+    "B": {
+      "item": "create:industrial_iron_sheet"
+    },
+    "C": {
+      "item": "create:industrial_iron_block"
+    }
+  },
+  "result": {
+    "item": "create:knuckle",
+    "count": 2
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:clockwork/redstone_resistor_x"
+    },
+    "axis=y": {
+      "model": "create:clockwork/redstone_resistor_y"
+    },
+    "axis=z": {
+      "model": "create:clockwork/redstone_resistor_z"
+    }
+  }
+}

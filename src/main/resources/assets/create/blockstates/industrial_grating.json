@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "create:bitsnbobs/grating/block"
+    }
+  }
+}

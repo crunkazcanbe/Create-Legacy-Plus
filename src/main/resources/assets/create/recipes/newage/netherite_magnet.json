@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SDS",
+    "DDD",
+    "SDS"
+  ],
+  "key": {
+    "D": {
+      "item": "create:overcharged_diamond"
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "dustObsidian"
+    }
+  },
+  "result": {
+    "item": "create:netherite_magnet",
+    "count": 2
+  }
+}

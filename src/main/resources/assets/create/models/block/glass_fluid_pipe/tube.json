@@ -1,0 +1,35 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "particle": "create:block/fluid/glass_fluid_pipe",
+  "0": "create:block/fluid/glass_fluid_pipe"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    16,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#0"
+    },
+    "south": {
+     "texture": "#0"
+    },
+    "east": {
+     "texture": "#0"
+    },
+    "west": {
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

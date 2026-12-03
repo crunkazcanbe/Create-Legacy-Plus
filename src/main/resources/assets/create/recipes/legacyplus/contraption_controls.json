@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "C",
+    "I"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:stone_button"
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "I": {
+      "item": "create:ingredient",
+      "data": 10
+    }
+  },
+  "result": {
+    "item": "create:contraption_controls"
+  }
+}

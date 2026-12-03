@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/encased_shaft_x",
+  "textures": {
+    "casing": "create:block/clockwork/redstone_resistor",
+    "particle": "create:block/clockwork/redstone_resistor"
+  }
+}

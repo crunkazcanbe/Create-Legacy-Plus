@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:bitsnbobs/chain_pulley",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:bitsnbobs/chain_pulley",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "create:bitsnbobs/chain_pulley"
+    },
+    "facing=west": {
+      "model": "create:bitsnbobs/chain_pulley"
+    }
+  }
+}

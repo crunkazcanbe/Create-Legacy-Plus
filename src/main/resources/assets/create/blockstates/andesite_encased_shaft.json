@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:encased_shaft/andesite_x"
+    },
+    "axis=y": {
+      "model": "create:encased_shaft/andesite_y"
+    },
+    "axis=z": {
+      "model": "create:encased_shaft/andesite_z"
+    }
+  }
+}

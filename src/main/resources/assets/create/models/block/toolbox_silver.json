@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/toolbox",
+  "textures": {
+    "body": "create:block/toolbox/silver"
+  }
+}

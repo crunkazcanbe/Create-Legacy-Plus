@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/newage/motor/horizontal",
+  "textures": {
+    "tier": "create:block/newage/reinforced_motor"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/deco/weathered_girder_side",
+    "side": "create:block/deco/weathered_girder_side",
+    "top": "create:block/deco/weathered_girder_top",
+    "pole": "create:block/deco/weathered_girder_pole",
+    "end": "create:block/deco/weathered_girder_end",
+    "cap": "create:block/deco/weathered_girder_pole_top"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pole"
+        },
+        "south": {
+          "texture": "#pole"
+        },
+        "east": {
+          "texture": "#pole"
+        },
+        "west": {
+          "texture": "#pole"
+        },
+        "up": {
+          "texture": "#cap",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#cap",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2,
+        4
+      ],
+      "to": [
+        16,
+        14,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#end",
+          "cullface": "east",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#end",
+          "cullface": "west",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top"
+        }
+      }
+    }
+  ]
+}

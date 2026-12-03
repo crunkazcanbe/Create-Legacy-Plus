@@ -1,0 +1,46 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/clockwork/smart_flap_bearing_side",
+    "front": "create:block/clockwork/flap_bearing_front",
+    "back": "create:block/clockwork/smart_flap_bearing_back",
+    "side_e": "create:block/clockwork/smart_flap_bearing_power",
+    "side_w": "create:block/clockwork/smart_flap_bearing_power",
+    "side_u": "create:block/clockwork/smart_flap_bearing_side",
+    "side_d": "create:block/clockwork/smart_flap_bearing_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        4
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#back"
+        },
+        "east": {
+          "texture": "#side_e"
+        },
+        "west": {
+          "texture": "#side_w"
+        },
+        "up": {
+          "texture": "#side_u"
+        },
+        "down": {
+          "texture": "#side_d"
+        }
+      }
+    }
+  ]
+}

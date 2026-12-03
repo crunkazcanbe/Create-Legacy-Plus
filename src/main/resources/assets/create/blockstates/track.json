@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:track/x_ortho"
+    },
+    "axis=z": {
+      "model": "create:track/z_ortho"
+    }
+  }
+}

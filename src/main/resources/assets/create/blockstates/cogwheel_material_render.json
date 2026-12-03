@@ -1,0 +1,292 @@
+{
+  "variants": {
+    "axis=y,kind=small,wood=oak": {
+      "model": "create:bitsnbobs/cog_material/oak_small"
+    },
+    "axis=x,kind=small,wood=oak": {
+      "model": "create:bitsnbobs/cog_material/oak_small",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=small,wood=oak": {
+      "model": "create:bitsnbobs/cog_material/oak_small",
+      "x": 90
+    },
+    "axis=y,kind=large,wood=oak": {
+      "model": "create:bitsnbobs/cog_material/oak_large"
+    },
+    "axis=x,kind=large,wood=oak": {
+      "model": "create:bitsnbobs/cog_material/oak_large",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=large,wood=oak": {
+      "model": "create:bitsnbobs/cog_material/oak_large",
+      "x": 90
+    },
+    "axis=y,kind=small_flanged,wood=oak": {
+      "model": "create:bitsnbobs/cog_material/oak_small_flanged"
+    },
+    "axis=x,kind=small_flanged,wood=oak": {
+      "model": "create:bitsnbobs/cog_material/oak_small_flanged",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=small_flanged,wood=oak": {
+      "model": "create:bitsnbobs/cog_material/oak_small_flanged",
+      "x": 90
+    },
+    "axis=y,kind=large_flanged,wood=oak": {
+      "model": "create:bitsnbobs/cog_material/oak_large_flanged"
+    },
+    "axis=x,kind=large_flanged,wood=oak": {
+      "model": "create:bitsnbobs/cog_material/oak_large_flanged",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=large_flanged,wood=oak": {
+      "model": "create:bitsnbobs/cog_material/oak_large_flanged",
+      "x": 90
+    },
+    "axis=y,kind=small,wood=spruce": {
+      "model": "create:bitsnbobs/cog_material/spruce_small"
+    },
+    "axis=x,kind=small,wood=spruce": {
+      "model": "create:bitsnbobs/cog_material/spruce_small",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=small,wood=spruce": {
+      "model": "create:bitsnbobs/cog_material/spruce_small",
+      "x": 90
+    },
+    "axis=y,kind=large,wood=spruce": {
+      "model": "create:bitsnbobs/cog_material/spruce_large"
+    },
+    "axis=x,kind=large,wood=spruce": {
+      "model": "create:bitsnbobs/cog_material/spruce_large",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=large,wood=spruce": {
+      "model": "create:bitsnbobs/cog_material/spruce_large",
+      "x": 90
+    },
+    "axis=y,kind=small_flanged,wood=spruce": {
+      "model": "create:bitsnbobs/cog_material/spruce_small_flanged"
+    },
+    "axis=x,kind=small_flanged,wood=spruce": {
+      "model": "create:bitsnbobs/cog_material/spruce_small_flanged",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=small_flanged,wood=spruce": {
+      "model": "create:bitsnbobs/cog_material/spruce_small_flanged",
+      "x": 90
+    },
+    "axis=y,kind=large_flanged,wood=spruce": {
+      "model": "create:bitsnbobs/cog_material/spruce_large_flanged"
+    },
+    "axis=x,kind=large_flanged,wood=spruce": {
+      "model": "create:bitsnbobs/cog_material/spruce_large_flanged",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=large_flanged,wood=spruce": {
+      "model": "create:bitsnbobs/cog_material/spruce_large_flanged",
+      "x": 90
+    },
+    "axis=y,kind=small,wood=birch": {
+      "model": "create:bitsnbobs/cog_material/birch_small"
+    },
+    "axis=x,kind=small,wood=birch": {
+      "model": "create:bitsnbobs/cog_material/birch_small",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=small,wood=birch": {
+      "model": "create:bitsnbobs/cog_material/birch_small",
+      "x": 90
+    },
+    "axis=y,kind=large,wood=birch": {
+      "model": "create:bitsnbobs/cog_material/birch_large"
+    },
+    "axis=x,kind=large,wood=birch": {
+      "model": "create:bitsnbobs/cog_material/birch_large",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=large,wood=birch": {
+      "model": "create:bitsnbobs/cog_material/birch_large",
+      "x": 90
+    },
+    "axis=y,kind=small_flanged,wood=birch": {
+      "model": "create:bitsnbobs/cog_material/birch_small_flanged"
+    },
+    "axis=x,kind=small_flanged,wood=birch": {
+      "model": "create:bitsnbobs/cog_material/birch_small_flanged",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=small_flanged,wood=birch": {
+      "model": "create:bitsnbobs/cog_material/birch_small_flanged",
+      "x": 90
+    },
+    "axis=y,kind=large_flanged,wood=birch": {
+      "model": "create:bitsnbobs/cog_material/birch_large_flanged"
+    },
+    "axis=x,kind=large_flanged,wood=birch": {
+      "model": "create:bitsnbobs/cog_material/birch_large_flanged",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=large_flanged,wood=birch": {
+      "model": "create:bitsnbobs/cog_material/birch_large_flanged",
+      "x": 90
+    },
+    "axis=y,kind=small,wood=jungle": {
+      "model": "create:bitsnbobs/cog_material/jungle_small"
+    },
+    "axis=x,kind=small,wood=jungle": {
+      "model": "create:bitsnbobs/cog_material/jungle_small",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=small,wood=jungle": {
+      "model": "create:bitsnbobs/cog_material/jungle_small",
+      "x": 90
+    },
+    "axis=y,kind=large,wood=jungle": {
+      "model": "create:bitsnbobs/cog_material/jungle_large"
+    },
+    "axis=x,kind=large,wood=jungle": {
+      "model": "create:bitsnbobs/cog_material/jungle_large",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=large,wood=jungle": {
+      "model": "create:bitsnbobs/cog_material/jungle_large",
+      "x": 90
+    },
+    "axis=y,kind=small_flanged,wood=jungle": {
+      "model": "create:bitsnbobs/cog_material/jungle_small_flanged"
+    },
+    "axis=x,kind=small_flanged,wood=jungle": {
+      "model": "create:bitsnbobs/cog_material/jungle_small_flanged",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=small_flanged,wood=jungle": {
+      "model": "create:bitsnbobs/cog_material/jungle_small_flanged",
+      "x": 90
+    },
+    "axis=y,kind=large_flanged,wood=jungle": {
+      "model": "create:bitsnbobs/cog_material/jungle_large_flanged"
+    },
+    "axis=x,kind=large_flanged,wood=jungle": {
+      "model": "create:bitsnbobs/cog_material/jungle_large_flanged",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=large_flanged,wood=jungle": {
+      "model": "create:bitsnbobs/cog_material/jungle_large_flanged",
+      "x": 90
+    },
+    "axis=y,kind=small,wood=acacia": {
+      "model": "create:bitsnbobs/cog_material/acacia_small"
+    },
+    "axis=x,kind=small,wood=acacia": {
+      "model": "create:bitsnbobs/cog_material/acacia_small",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=small,wood=acacia": {
+      "model": "create:bitsnbobs/cog_material/acacia_small",
+      "x": 90
+    },
+    "axis=y,kind=large,wood=acacia": {
+      "model": "create:bitsnbobs/cog_material/acacia_large"
+    },
+    "axis=x,kind=large,wood=acacia": {
+      "model": "create:bitsnbobs/cog_material/acacia_large",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=large,wood=acacia": {
+      "model": "create:bitsnbobs/cog_material/acacia_large",
+      "x": 90
+    },
+    "axis=y,kind=small_flanged,wood=acacia": {
+      "model": "create:bitsnbobs/cog_material/acacia_small_flanged"
+    },
+    "axis=x,kind=small_flanged,wood=acacia": {
+      "model": "create:bitsnbobs/cog_material/acacia_small_flanged",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=small_flanged,wood=acacia": {
+      "model": "create:bitsnbobs/cog_material/acacia_small_flanged",
+      "x": 90
+    },
+    "axis=y,kind=large_flanged,wood=acacia": {
+      "model": "create:bitsnbobs/cog_material/acacia_large_flanged"
+    },
+    "axis=x,kind=large_flanged,wood=acacia": {
+      "model": "create:bitsnbobs/cog_material/acacia_large_flanged",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=large_flanged,wood=acacia": {
+      "model": "create:bitsnbobs/cog_material/acacia_large_flanged",
+      "x": 90
+    },
+    "axis=y,kind=small,wood=dark_oak": {
+      "model": "create:bitsnbobs/cog_material/dark_oak_small"
+    },
+    "axis=x,kind=small,wood=dark_oak": {
+      "model": "create:bitsnbobs/cog_material/dark_oak_small",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=small,wood=dark_oak": {
+      "model": "create:bitsnbobs/cog_material/dark_oak_small",
+      "x": 90
+    },
+    "axis=y,kind=large,wood=dark_oak": {
+      "model": "create:bitsnbobs/cog_material/dark_oak_large"
+    },
+    "axis=x,kind=large,wood=dark_oak": {
+      "model": "create:bitsnbobs/cog_material/dark_oak_large",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=large,wood=dark_oak": {
+      "model": "create:bitsnbobs/cog_material/dark_oak_large",
+      "x": 90
+    },
+    "axis=y,kind=small_flanged,wood=dark_oak": {
+      "model": "create:bitsnbobs/cog_material/dark_oak_small_flanged"
+    },
+    "axis=x,kind=small_flanged,wood=dark_oak": {
+      "model": "create:bitsnbobs/cog_material/dark_oak_small_flanged",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=small_flanged,wood=dark_oak": {
+      "model": "create:bitsnbobs/cog_material/dark_oak_small_flanged",
+      "x": 90
+    },
+    "axis=y,kind=large_flanged,wood=dark_oak": {
+      "model": "create:bitsnbobs/cog_material/dark_oak_large_flanged"
+    },
+    "axis=x,kind=large_flanged,wood=dark_oak": {
+      "model": "create:bitsnbobs/cog_material/dark_oak_large_flanged",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,kind=large_flanged,wood=dark_oak": {
+      "model": "create:bitsnbobs/cog_material/dark_oak_large_flanged",
+      "x": 90
+    }
+  }
+}

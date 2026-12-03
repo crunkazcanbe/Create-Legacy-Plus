@@ -1,0 +1,82 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/clockwork/phys_piston_side",
+    "front": "create:block/clockwork/phys_front",
+    "back": "create:block/clockwork/phys_back",
+    "side_e": "create:block/clockwork/phys_piston_side",
+    "side_w": "create:block/clockwork/phys_piston_side",
+    "side_u": "create:block/clockwork/phys_piston_side",
+    "side_d": "create:block/clockwork/phys_piston_side",
+    "plate": "create:block/clockwork/phys_bearing_plate",
+    "stud": "create:block/clockwork/andesite_stud",
+    "head": "create:block/clockwork/phys_piston_head",
+    "hside": "create:block/clockwork/phys_piston_head_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#head"
+        },
+        "south": {
+          "texture": "#head"
+        },
+        "east": {
+          "texture": "#hside"
+        },
+        "west": {
+          "texture": "#hside"
+        },
+        "up": {
+          "texture": "#hside"
+        },
+        "down": {
+          "texture": "#hside"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        6,
+        4
+      ],
+      "to": [
+        10,
+        10,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hside"
+        },
+        "south": {
+          "texture": "#hside"
+        },
+        "east": {
+          "texture": "#hside"
+        },
+        "west": {
+          "texture": "#hside"
+        },
+        "up": {
+          "texture": "#hside"
+        },
+        "down": {
+          "texture": "#hside"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:bitsnbobs/grating/panel"
+    },
+    "facing=down": {
+      "model": "create:bitsnbobs/grating/panel",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:bitsnbobs/grating/panel",
+      "x": 270
+    },
+    "facing=south": {
+      "model": "create:bitsnbobs/grating/panel",
+      "x": 270,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "create:bitsnbobs/grating/panel",
+      "x": 270,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "create:bitsnbobs/grating/panel",
+      "x": 270,
+      "y": 270
+    }
+  }
+}

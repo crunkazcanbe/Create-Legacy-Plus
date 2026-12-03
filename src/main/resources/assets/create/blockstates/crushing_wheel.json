@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:crushing_wheel/empty"
+    },
+    "axis=y": {
+      "model": "create:crushing_wheel/empty"
+    },
+    "axis=z": {
+      "model": "create:crushing_wheel/empty"
+    }
+  }
+}

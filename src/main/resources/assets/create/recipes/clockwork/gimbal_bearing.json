@@ -1,0 +1,32 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "TAT",
+    "B B",
+    "ROR"
+  ],
+  "key": {
+    "T": {
+      "item": "create:turntable"
+    },
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "B": {
+      "item": "create:ingredient",
+      "data": 18
+    },
+    "R": {
+      "item": "create:ingredient",
+      "data": 11
+    },
+    "O": {
+      "item": "create:ingredient",
+      "data": 14
+    }
+  },
+  "result": {
+    "item": "create:gimbal_bearing"
+  }
+}

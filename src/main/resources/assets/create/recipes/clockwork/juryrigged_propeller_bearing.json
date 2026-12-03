@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "W",
+    "A",
+    "E"
+  ],
+  "key": {
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "slabWood"
+    },
+    "A": {
+      "item": "create:cogwheel_small"
+    },
+    "E": {
+      "item": "create:bearing"
+    }
+  },
+  "result": {
+    "item": "create:juryrigged_propeller_bearing"
+  }
+}

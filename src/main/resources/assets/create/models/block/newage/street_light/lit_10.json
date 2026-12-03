@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/newage/street_light/block",
+  "textures": {
+    "lit": "create:block/newage/street_light_lit_10"
+  }
+}

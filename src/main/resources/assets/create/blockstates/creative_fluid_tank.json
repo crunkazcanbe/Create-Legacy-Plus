@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "create:lp/creative_fluid_tank"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:clockwork/gas_backtank"
+    },
+    "facing=east": {
+      "model": "create:clockwork/gas_backtank",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:clockwork/gas_backtank",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:clockwork/gas_backtank",
+      "y": 270
+    }
+  }
+}

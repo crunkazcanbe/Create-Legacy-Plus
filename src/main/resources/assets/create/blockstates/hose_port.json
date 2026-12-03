@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:clockwork/hose_port"
+    },
+    "facing=down": {
+      "model": "create:clockwork/hose_port",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:clockwork/hose_port",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "create:clockwork/hose_port",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:clockwork/hose_port",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "create:clockwork/hose_port",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

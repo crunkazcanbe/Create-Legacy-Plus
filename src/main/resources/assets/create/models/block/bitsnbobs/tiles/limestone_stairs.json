@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "create:block/tiles/limestone",
+    "top": "create:block/tiles/limestone",
+    "side": "create:block/tiles/limestone"
+  }
+}

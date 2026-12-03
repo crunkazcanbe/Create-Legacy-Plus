@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "createaerodyne:afterburner",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "createaerodyne:afterburner",
+      "x": 270
+    },
+    "facing=north": {
+      "model": "createaerodyne:afterburner"
+    },
+    "facing=south": {
+      "model": "createaerodyne:afterburner",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createaerodyne:afterburner",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createaerodyne:afterburner",
+      "y": 90
+    }
+  }
+}

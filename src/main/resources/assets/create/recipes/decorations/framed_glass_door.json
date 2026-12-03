@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:wooden_door"
+    },
+    {
+      "item": "create:framed_glass",
+      "data": 0
+    }
+  ],
+  "result": {
+    "item": "create:framed_glass_door",
+    "count": 1
+  }
+}

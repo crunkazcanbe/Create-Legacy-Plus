@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/centre",
+  "textures": {
+    "0": "create:block/dyed/silver_pipes",
+    "particle": "create:block/dyed/silver_pipes"
+  }
+}

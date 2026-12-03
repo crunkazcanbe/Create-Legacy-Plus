@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/rope_pulley/item",
+  "textures": {
+    "1": "create:block/chain_pulley",
+    "2": "create:block/chain_pulley_coil",
+    "6": "create:block/chain_pulley_magnet",
+    "particle": "create:block/chain_pulley_magnet"
+  }
+}

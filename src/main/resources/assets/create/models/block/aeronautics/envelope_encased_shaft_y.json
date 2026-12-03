@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/encased_shaft_y",
+  "textures": {
+    "casing": "create:block/aeronautics/envelope_encased_shaft",
+    "particle": "create:block/aeronautics/envelope_encased_shaft"
+  }
+}

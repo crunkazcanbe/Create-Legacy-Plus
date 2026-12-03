@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ASA"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:wool",
+      "data": 32767
+    },
+    "A": {
+      "type": "forge:ore_dict",
+      "ore": "nuggetZinc"
+    }
+  },
+  "result": {
+    "item": "create:package_filter"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/encased_shaft_y",
+  "textures": {
+    "casing": "create:block/aeronautics/analog_transmission",
+    "particle": "create:block/aeronautics/analog_transmission"
+  }
+}

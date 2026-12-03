@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LGL",
+    "MTM",
+    "AKA"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "M": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "T": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "K": {
+      "item": "create:casing",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "createaerodyne:flight_controller",
+    "count": 1
+  }
+}

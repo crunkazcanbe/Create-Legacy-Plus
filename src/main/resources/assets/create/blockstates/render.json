@@ -1,0 +1,472 @@
+{
+ "variants": {
+  "render_part=saw_x": {
+   "model": "create:render/saw_x"
+  },
+  "render_part=saw_y": {
+   "model": "create:render/saw_y"
+  },
+  "render_part=saw_z": {
+   "model": "create:render/saw_z"
+  },
+  "render_part=half_shaft_up": {
+   "model": "create:render/half_shaft"
+  },
+  "render_part=half_shaft_down": {
+   "model": "create:render/half_shaft",
+   "x": 180
+  },
+  "render_part=half_shaft_north": {
+   "model": "create:render/half_shaft",
+   "x": 90,
+   "y": 0
+  },
+  "render_part=half_shaft_east": {
+   "model": "create:render/half_shaft",
+   "x": 90,
+   "y": 90
+  },
+  "render_part=half_shaft_south": {
+   "model": "create:render/half_shaft",
+   "x": 90,
+   "y": 180
+  },
+  "render_part=half_shaft_west": {
+   "model": "create:render/half_shaft",
+   "x": 90,
+   "y": 270
+  },
+  "render_part=dial": {
+   "model": "create:render/dial"
+  },
+  "render_part=drill_head_up": {
+   "model": "create:render/drill_head"
+  },
+  "render_part=drill_head_down": {
+   "model": "create:render/drill_head",
+   "x": 180
+  },
+  "render_part=drill_head_north": {
+   "model": "create:render/drill_head",
+   "x": 90,
+   "y": 0
+  },
+  "render_part=drill_head_east": {
+   "model": "create:render/drill_head",
+   "x": 90,
+   "y": 90
+  },
+  "render_part=drill_head_south": {
+   "model": "create:render/drill_head",
+   "x": 90,
+   "y": 180
+  },
+  "render_part=drill_head_west": {
+   "model": "create:render/drill_head",
+   "x": 90,
+   "y": 270
+  },
+  "render_part=water_wheel_up": {
+   "model": "create:render/water_wheel",
+   "x": 90
+  },
+  "render_part=water_wheel_down": {
+   "model": "create:render/water_wheel",
+   "x": 90
+  },
+  "render_part=water_wheel_north": {
+   "model": "create:render/water_wheel"
+  },
+  "render_part=water_wheel_east": {
+   "model": "create:render/water_wheel",
+   "y": 90
+  },
+  "render_part=water_wheel_south": {
+   "model": "create:render/water_wheel"
+  },
+  "render_part=water_wheel_west": {
+   "model": "create:render/water_wheel",
+   "y": 90
+  },
+  "render_part=bearing_plate_up": {
+   "model": "create:render/bearing_plate"
+  },
+  "render_part=bearing_plate_down": {
+   "model": "create:render/bearing_plate",
+   "x": 180
+  },
+  "render_part=bearing_plate_north": {
+   "model": "create:render/bearing_plate",
+   "x": 90,
+   "y": 0
+  },
+  "render_part=bearing_plate_east": {
+   "model": "create:render/bearing_plate",
+   "x": 90,
+   "y": 90
+  },
+  "render_part=bearing_plate_south": {
+   "model": "create:render/bearing_plate",
+   "x": 90,
+   "y": 180
+  },
+  "render_part=bearing_plate_west": {
+   "model": "create:render/bearing_plate",
+   "x": 90,
+   "y": 270
+  },
+  "render_part=clockwise_rotation_indicator": {
+   "model": "create:render/clockwise_rotation_indicator"
+  },
+  "render_part=counterclockwise_rotation_indicator": {
+   "model": "create:render/counterclockwise_rotation_indicator"
+  },
+  "render_part=press_x": {
+   "model": "create:render/press_head",
+   "y": 90
+  },
+  "render_part=press_z": {
+   "model": "create:render/press_head"
+  },
+  "render_part=deployer_down": {
+   "model": "create:render/deployer",
+   "x": 180
+  },
+  "render_part=deployer_up": {
+   "model": "create:render/deployer"
+  },
+  "render_part=deployer_north": {
+   "model": "create:render/deployer",
+   "x": 90
+  },
+  "render_part=deployer_south": {
+   "model": "create:render/deployer",
+   "x": 90,
+   "y": 180
+  },
+  "render_part=deployer_west": {
+   "model": "create:render/deployer",
+   "x": 90,
+   "y": 270
+  },
+  "render_part=deployer_east": {
+   "model": "create:render/deployer",
+   "x": 90,
+   "y": 90
+  },
+  "render_part=deployer_holding_down": {
+   "model": "create:render/deployer_holding",
+   "x": 180
+  },
+  "render_part=deployer_holding_up": {
+   "model": "create:render/deployer_holding"
+  },
+  "render_part=deployer_holding_north": {
+   "model": "create:render/deployer_holding",
+   "x": 90
+  },
+  "render_part=deployer_holding_south": {
+   "model": "create:render/deployer_holding",
+   "x": 90,
+   "y": 180
+  },
+  "render_part=deployer_holding_west": {
+   "model": "create:render/deployer_holding",
+   "x": 90,
+   "y": 270
+  },
+  "render_part=deployer_holding_east": {
+   "model": "create:render/deployer_holding",
+   "x": 90,
+   "y": 90
+  },
+  "render_part=harvester": {
+   "model": "create:render/harvester"
+  },
+  "render_part=suction_cup": {
+   "model": "create:render/suction_cup"
+  },
+  "render_part=shaftless_cog_x": {
+   "model": "create:cogwheel_shaftless",
+   "x": 90,
+   "y": 90
+  },
+  "render_part=shaftless_cog_y": {
+   "model": "create:cogwheel_shaftless"
+  },
+  "render_part=shaftless_cog_z": {
+   "model": "create:cogwheel_shaftless",
+   "x": 90
+  },
+  "render_part=whisk": {
+   "model": "create:render/whisk"
+  },
+  "render_part=blaze_smouldering": {
+   "model": "create:render/blaze_smouldering"
+  },
+  "render_part=blaze_kindled": {
+   "model": "create:render/blaze_kindled"
+  },
+  "render_part=blaze_seething": {
+   "model": "create:render/blaze_seething"
+  },
+  "render_part=crafter_cover_north": {
+   "model": "create:render/crafter_cover"
+  },
+  "render_part=crafter_cover_east": {
+   "model": "create:render/crafter_cover",
+   "y": 90
+  },
+  "render_part=crafter_cover_south": {
+   "model": "create:render/crafter_cover",
+   "y": 180
+  },
+  "render_part=crafter_cover_west": {
+   "model": "create:render/crafter_cover",
+   "y": 270
+  },
+  "render_part=millstone": {
+   "model": "create:render/millstone"
+  },
+  "render_part=flywheel_n": {
+   "model": "create:render/flywheel",
+   "x": 90,
+   "y": 90
+  },
+  "render_part=flywheel_e": {
+   "model": "create:render/flywheel",
+   "x": 90,
+   "y": 180
+  },
+  "render_part=flywheel_s": {
+   "model": "create:render/flywheel",
+   "x": 90,
+   "y": 270
+  },
+  "render_part=flywheel_w": {
+   "model": "create:render/flywheel",
+   "x": 90,
+   "y": 0
+  },
+  "render_part=lower_rotating_connector": {
+   "model": "create:render/fureng_lower_rotating_connector"
+  },
+  "render_part=lower_sliding_connector": {
+   "model": "create:render/fureng_lower_sliding_connector"
+  },
+  "render_part=upper_rotating_connector": {
+   "model": "create:render/fureng_upper_rotating_connector"
+  },
+  "render_part=upper_sliding_connector": {
+   "model": "create:render/fureng_upper_sliding_connector"
+  },
+  "render_part=furnace_hat": {
+   "model": "create:render/furnace_hat"
+  },
+  "render_part=fan_propeller_north": {
+   "model": "create:render/fan_propeller"
+  },
+  "render_part=fan_propeller_south": {
+   "model": "create:render/fan_propeller",
+   "y": 180
+  },
+  "render_part=fan_propeller_west": {
+   "model": "create:render/fan_propeller",
+   "y": 270
+  },
+  "render_part=fan_propeller_east": {
+   "model": "create:render/fan_propeller",
+   "y": 90
+  },
+  "render_part=fan_propeller_up": {
+   "model": "create:render/fan_propeller",
+   "x": 270
+  },
+  "render_part=fan_propeller_down": {
+   "model": "create:render/fan_propeller",
+   "x": 90
+  },
+  "render_part=crushing_wheel_y": {
+   "model": "create:crushing_wheel/wheel"
+  },
+  "render_part=crushing_wheel_z": {
+   "model": "create:crushing_wheel/wheel",
+   "x": 90
+  },
+  "render_part=crushing_wheel_x": {
+   "model": "create:crushing_wheel/wheel",
+   "x": 90,
+   "y": 90
+  },
+  "render_part=arm_cog": {
+   "model": "create:mechanical_arm/cog"
+  },
+  "render_part=arm_base": {
+   "model": "create:mechanical_arm/base"
+  },
+  "render_part=arm_lower": {
+   "model": "create:mechanical_arm/lower_body"
+  },
+  "render_part=arm_upper": {
+   "model": "create:mechanical_arm/upper_body"
+  },
+  "render_part=arm_claw": {
+   "model": "create:mechanical_arm/claw_base"
+  },
+  "render_part=arm_grip_lower": {
+   "model": "create:mechanical_arm/lower_claw_grip"
+  },
+  "render_part=arm_grip_upper": {
+   "model": "create:mechanical_arm/upper_claw_grip"
+  },
+  "render_part=pump_cog_up": {
+   "model": "create:mechanical_pump/cog"
+  },
+  "render_part=pump_cog_down": {
+   "model": "create:mechanical_pump/cog",
+   "x": 180
+  },
+  "render_part=pump_cog_north": {
+   "model": "create:mechanical_pump/cog",
+   "x": 90
+  },
+  "render_part=pump_cog_east": {
+   "model": "create:mechanical_pump/cog",
+   "x": 90,
+   "y": 90
+  },
+  "render_part=pump_cog_south": {
+   "model": "create:mechanical_pump/cog",
+   "x": 90,
+   "y": 180
+  },
+  "render_part=pump_cog_west": {
+   "model": "create:mechanical_pump/cog",
+   "x": 90,
+   "y": 270
+  },
+  "render_part=engine_piston": {
+   "model": "create:steam_engine/piston"
+  },
+  "render_part=engine_linkage": {
+   "model": "create:steam_engine/linkage"
+  },
+  "render_part=engine_connector": {
+   "model": "create:steam_engine/shaft_connector"
+  },
+  "render_part=chain_conveyor_wheel": {
+   "model": "create:chain_conveyor/conveyor_wheel.obj"
+  },
+  "render_part=chain_conveyor_shaft": {
+   "model": "create:chain_conveyor/conveyor_shaft.obj"
+  },
+  "render_part=chain_conveyor_guard": {
+   "model": "create:chain_conveyor/conveyor_ports.obj"
+  },
+  "render_part=whistle_mouth_small": {
+   "model": "create:steam_whistle/small_mouth"
+  },
+  "render_part=whistle_mouth_medium": {
+   "model": "create:steam_whistle/medium_mouth"
+  },
+  "render_part=whistle_mouth_large": {
+   "model": "create:steam_whistle/large_mouth"
+  },
+  "render_part=ejector_lid": {
+   "model": "create:weighted_ejector/top"
+  },
+  "render_part=bogey_frame": {
+   "model": "create:track/bogey/bogey_frame.obj"
+  },
+  "render_part=bogey_wheel": {
+   "model": "create:track/bogey/bogey_wheel.obj"
+  },
+  "render_part=track_tie": {
+   "model": "create:track/tie.obj"
+  },
+  "render_part=track_segment_left": {
+   "model": "create:track/segment_left.obj"
+  },
+  "render_part=track_segment_right": {
+   "model": "create:track/segment_right.obj"
+  },
+  "render_part=hose_coil": {
+   "model": "create:hose_pulley/hose_coil"
+  },
+  "render_part=hose_rope": {
+   "model": "create:hose_pulley/rope"
+  },
+  "render_part=hose_pulley_magnet": {
+   "model": "create:hose_pulley/pulley_magnet"
+  },
+  "render_part=cuckoo_hour_hand": {
+   "model": "create:cuckoo_clock/hour_hand"
+  },
+  "render_part=cuckoo_minute_hand": {
+   "model": "create:cuckoo_clock/minute_hand"
+  },
+  "render_part=cuckoo_left_door": {
+   "model": "create:cuckoo_clock/left_door"
+  },
+  "render_part=cuckoo_right_door": {
+   "model": "create:cuckoo_clock/right_door"
+  },
+  "render_part=cuckoo_pig": {
+   "model": "create:cuckoo_clock/pig"
+  },
+  "render_part=analog_lever_handle": {
+   "model": "create:analog_lever/handle"
+  },
+  "render_part=analog_lever_indicator": {
+   "model": "create:analog_lever/indicator"
+  },
+  "render_part=desk_bell_bell": {
+   "model": "create:desk_bell/bell"
+  },
+  "render_part=desk_bell_plunger": {
+   "model": "create:desk_bell/plunger"
+  },
+  "render_part=rope_coil": {
+   "model": "create:rope_pulley/rope_coil"
+  },
+  "render_part=rope": {
+   "model": "create:rope_pulley/rope"
+  },
+  "render_part=rope_half": {
+   "model": "create:rope_pulley/rope_half"
+  },
+  "render_part=rope_half_magnet": {
+   "model": "create:rope_pulley/rope_half_magnet"
+  },
+  "render_part=rope_magnet": {
+   "model": "create:rope_pulley/pulley_magnet"
+  },
+  "render_part=flywheel": {
+   "model": "create:flywheel/flywheel.obj"
+  },
+  "render_part=large_water_wheel": {
+   "model": "create:large_water_wheel/waterwheel_large.obj"
+  },
+  "render_part=haunted_bell": {
+   "model": "create:haunted_bell"
+  },
+  "render_part=peculiar_bell": {
+   "model": "create:peculiar_bell"
+  },
+  "render_part=shaftless_large_cog_x": {
+   "model": "create:cogwheel_large_shaftless",
+   "x": 90,
+   "y": 90
+  },
+  "render_part=shaftless_large_cog_y": {
+   "model": "create:cogwheel_large_shaftless"
+  },
+  "render_part=shaftless_large_cog_z": {
+   "model": "create:cogwheel_large_shaftless",
+   "x": 90
+  },
+  "render_part=controls_lever": {
+   "model": "create:controls/controls_lever"
+  }
+ }
+}

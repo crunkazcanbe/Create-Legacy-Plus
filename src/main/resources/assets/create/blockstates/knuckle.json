@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:loconautics/knuckle"
+    },
+    "facing=east": {
+      "model": "create:loconautics/knuckle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:loconautics/knuckle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:loconautics/knuckle",
+      "y": 270
+    }
+  }
+}

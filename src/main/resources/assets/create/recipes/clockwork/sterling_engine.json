@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "C",
+    "T",
+    "G"
+  ],
+  "key": {
+    "C": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "G": {
+      "item": "create:cogwheel_small"
+    }
+  },
+  "result": {
+    "item": "create:sterling_engine"
+  }
+}

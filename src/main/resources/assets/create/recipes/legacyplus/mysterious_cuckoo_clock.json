@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "CBC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "gunpowder"
+    },
+    "B": {
+      "item": "create:cuckoo_clock"
+    }
+  },
+  "result": {
+    "item": "create:mysterious_cuckoo_clock"
+  }
+}

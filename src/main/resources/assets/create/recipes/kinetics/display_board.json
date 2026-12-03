@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P",
+    "S",
+    "C"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "S": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "C": {
+      "item": "create:cogwheel_small"
+    }
+  },
+  "result": {
+    "item": "create:display_board",
+    "count": 2
+  }
+}

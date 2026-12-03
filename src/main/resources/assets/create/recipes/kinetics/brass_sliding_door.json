@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "D"
+  ],
+  "key": {
+    "C": {
+      "item": "create:casing",
+      "data": 2
+    },
+    "D": {
+      "item": "minecraft:wooden_door"
+    }
+  },
+  "result": {
+    "item": "create:brass_sliding_door"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "N N",
+    "NBN",
+    "PIP"
+  ],
+  "key": {
+    "B": {
+      "item": "create:blaze_burner",
+      "data": 0
+    },
+    "I": {
+      "item": "create:overcharged_iron"
+    },
+    "N": {
+      "type": "forge:ore_dict",
+      "ore": "nuggetIron"
+    },
+    "P": {
+      "item": "create:heat_pipe"
+    }
+  },
+  "result": {
+    "item": "create:heater"
+  }
+}

@@ -1,0 +1,130 @@
+{
+ "textures": {
+  "u": "create:block/fluid_pipe_body_u",
+  "v": "create:block/fluid_pipe_body_v",
+  "j": "create:block/fluid_pipe_joint",
+  "f": "create:block/fluid_pipe_flange",
+  "e": "create:block/fluid_pipe_flange_edge",
+  "particle": "create:block/fluid_pipe_body_u"
+ },
+ "elements": [
+  {
+   "from": [
+    2.5,
+    14.5,
+    2.5
+   ],
+   "to": [
+    13.5,
+    16,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.5,
+      0,
+      13.5,
+      1.5
+     ],
+     "texture": "#e"
+    },
+    "south": {
+     "uv": [
+      2.5,
+      0,
+      13.5,
+      1.5
+     ],
+     "texture": "#e"
+    },
+    "east": {
+     "uv": [
+      2.5,
+      0,
+      13.5,
+      1.5
+     ],
+     "texture": "#e"
+    },
+    "west": {
+     "uv": [
+      2.5,
+      0,
+      13.5,
+      1.5
+     ],
+     "texture": "#e"
+    },
+    "up": {
+     "uv": [
+      2.5,
+      2.5,
+      13.5,
+      13.5
+     ],
+     "texture": "#f"
+    },
+    "down": {
+     "uv": [
+      2.5,
+      2.5,
+      13.5,
+      13.5
+     ],
+     "texture": "#f"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    14,
+    3.5
+   ],
+   "to": [
+    12.5,
+    14.5,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.5,
+      1.5,
+      12.5,
+      2
+     ],
+     "texture": "#j"
+    },
+    "south": {
+     "uv": [
+      3.5,
+      1.5,
+      12.5,
+      2
+     ],
+     "texture": "#j"
+    },
+    "east": {
+     "uv": [
+      3.5,
+      1.5,
+      12.5,
+      2
+     ],
+     "texture": "#j"
+    },
+    "west": {
+     "uv": [
+      3.5,
+      1.5,
+      12.5,
+      2
+     ],
+     "texture": "#j"
+    }
+   }
+  }
+ ]
+}

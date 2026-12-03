@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "create:palettes/rose_quartz_block"
+  },
+  "axis=z": {
+   "model": "create:palettes/rose_quartz_block",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "create:palettes/rose_quartz_block",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

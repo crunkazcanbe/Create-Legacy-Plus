@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QQQ",
+    "QQQ",
+    " P "
+  ],
+  "key": {
+    "Q": {
+      "item": "create:ingredient",
+      "data": 4
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    }
+  },
+  "result": {
+    "item": "create:nixie_board",
+    "count": 8
+  }
+}

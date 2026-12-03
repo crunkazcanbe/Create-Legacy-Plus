@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A",
+    "P",
+    "G"
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "paper"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "plankWood"
+    }
+  },
+  "result": {
+    "item": "create:clipboard",
+    "count": 1
+  }
+}

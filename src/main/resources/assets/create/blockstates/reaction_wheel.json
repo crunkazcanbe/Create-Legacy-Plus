@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:clockwork/reaction_wheel"
+    },
+    "axis=y": {
+      "model": "create:clockwork/reaction_wheel"
+    },
+    "axis=z": {
+      "model": "create:clockwork/reaction_wheel"
+    }
+  }
+}

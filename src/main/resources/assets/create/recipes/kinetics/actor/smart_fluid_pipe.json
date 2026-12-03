@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I",
+    "S",
+    "P"
+  ],
+  "key": {
+    "I": {
+      "type": "forge:ore_dict",
+      "ore": "plateBrass"
+    },
+    "S": {
+      "item": "create:fluid_pipe"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "electronTube"
+    }
+  },
+  "result": {
+    "item": "create:smart_fluid_pipe",
+    "count": 1
+  }
+}

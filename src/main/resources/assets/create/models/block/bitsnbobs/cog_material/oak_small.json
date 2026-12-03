@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/cogwheel_small",
+  "textures": {
+    "1_2": "create:block/cog_material/oak_cogwheel",
+    "particle": "create:block/cog_material/oak_cogwheel"
+  }
+}

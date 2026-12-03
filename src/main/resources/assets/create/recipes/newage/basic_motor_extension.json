@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "MCC",
+    "III"
+  ],
+  "key": {
+    "C": {
+      "item": "create:copper_circuit"
+    },
+    "I": {
+      "item": "create:overcharged_iron"
+    },
+    "M": {
+      "item": "create:basic_motor"
+    }
+  },
+  "result": {
+    "item": "create:basic_motor_extension"
+  }
+}

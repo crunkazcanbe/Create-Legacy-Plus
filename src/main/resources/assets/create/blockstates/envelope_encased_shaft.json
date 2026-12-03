@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:aeronautics/envelope_encased_shaft_x"
+    },
+    "axis=y": {
+      "model": "create:aeronautics/envelope_encased_shaft_y"
+    },
+    "axis=z": {
+      "model": "create:aeronautics/envelope_encased_shaft_z"
+    }
+  }
+}

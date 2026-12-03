@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "gearbox",
+  "pattern": [
+    " B ",
+    "B#B",
+    " B "
+  ],
+  "key": {
+    "#": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "B": {
+      "item": "create:cogwheel_small"
+    }
+  },
+  "result": {
+    "item": "create:gearbox",
+    "data": 0
+  }
+}

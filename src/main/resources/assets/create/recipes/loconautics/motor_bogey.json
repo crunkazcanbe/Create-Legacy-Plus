@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "valkyrienskies"
+    }
+  ],
+  "pattern": [
+    "ETE",
+    " B "
+  ],
+  "key": {
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "T": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "create:physics_bogey"
+    }
+  },
+  "result": {
+    "item": "create:motor_bogey"
+  }
+}

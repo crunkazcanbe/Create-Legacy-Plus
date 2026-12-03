@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "G",
+    "R"
+  ],
+  "key": {
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "G": {
+      "item": "create:cogwheel_small"
+    },
+    "R": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "item": "create:analog_transmission"
+  }
+}

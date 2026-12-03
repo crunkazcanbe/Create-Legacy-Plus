@@ -1,0 +1,178 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "plate": "create:block/throttle_lever_body",
+    "beam": "create:block/strut_cable",
+    "particle": "create:block/strut_cable"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        7.5,
+        3
+      ],
+      "to": [
+        8.5,
+        8.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beam"
+        },
+        "east": {
+          "texture": "#beam"
+        },
+        "south": {
+          "texture": "#beam"
+        },
+        "west": {
+          "texture": "#beam"
+        },
+        "up": {
+          "texture": "#beam"
+        },
+        "down": {
+          "texture": "#beam"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        -1
+      ],
+      "to": [
+        12,
+        12,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            12,
+            4,
+            16,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            4,
+            4,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            0,
+            12,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            12,
+            12,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        13
+      ],
+      "to": [
+        12,
+        12,
+        17
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            4,
+            4,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            12,
+            4,
+            16,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            12,
+            12,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            4,
+            0,
+            12,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}

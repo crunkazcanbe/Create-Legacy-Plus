@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NTN",
+    "TCT"
+  ],
+  "key": {
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "plateCopper"
+    },
+    "N": {
+      "type": "forge:ore_dict",
+      "ore": "nuggetZinc"
+    },
+    "T": {
+      "type": "forge:ore_dict",
+      "ore": "terracotta"
+    }
+  },
+  "result": {
+    "item": "create:heat_pipe",
+    "count": 4
+  }
+}

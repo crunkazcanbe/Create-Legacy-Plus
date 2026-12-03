@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:package_frogport/frog"
+    },
+    "facing=east": {
+      "model": "create:package_frogport/frog",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:package_frogport/frog",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:package_frogport/frog",
+      "y": 270
+    }
+  }
+}

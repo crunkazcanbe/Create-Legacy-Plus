@@ -1,0 +1,452 @@
+{
+ "parent": "create:item/linked_controller/item",
+ "overrides": [
+  {
+   "predicate": {
+    "create:active": 1
+   },
+   "model": "create:item/linked_controller/powered"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.015625
+   },
+   "model": "create:item/linked_controller/pressed_1"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.03125
+   },
+   "model": "create:item/linked_controller/pressed_2"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.046875
+   },
+   "model": "create:item/linked_controller/pressed_3"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.0625
+   },
+   "model": "create:item/linked_controller/pressed_4"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.078125
+   },
+   "model": "create:item/linked_controller/pressed_5"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.09375
+   },
+   "model": "create:item/linked_controller/pressed_6"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.109375
+   },
+   "model": "create:item/linked_controller/pressed_7"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.125
+   },
+   "model": "create:item/linked_controller/pressed_8"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.140625
+   },
+   "model": "create:item/linked_controller/pressed_9"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.15625
+   },
+   "model": "create:item/linked_controller/pressed_10"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.171875
+   },
+   "model": "create:item/linked_controller/pressed_11"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.1875
+   },
+   "model": "create:item/linked_controller/pressed_12"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.203125
+   },
+   "model": "create:item/linked_controller/pressed_13"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.21875
+   },
+   "model": "create:item/linked_controller/pressed_14"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.234375
+   },
+   "model": "create:item/linked_controller/pressed_15"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.25
+   },
+   "model": "create:item/linked_controller/pressed_16"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.265625
+   },
+   "model": "create:item/linked_controller/pressed_17"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.28125
+   },
+   "model": "create:item/linked_controller/pressed_18"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.296875
+   },
+   "model": "create:item/linked_controller/pressed_19"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.3125
+   },
+   "model": "create:item/linked_controller/pressed_20"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.328125
+   },
+   "model": "create:item/linked_controller/pressed_21"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.34375
+   },
+   "model": "create:item/linked_controller/pressed_22"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.359375
+   },
+   "model": "create:item/linked_controller/pressed_23"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.375
+   },
+   "model": "create:item/linked_controller/pressed_24"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.390625
+   },
+   "model": "create:item/linked_controller/pressed_25"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.40625
+   },
+   "model": "create:item/linked_controller/pressed_26"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.421875
+   },
+   "model": "create:item/linked_controller/pressed_27"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.4375
+   },
+   "model": "create:item/linked_controller/pressed_28"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.453125
+   },
+   "model": "create:item/linked_controller/pressed_29"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.46875
+   },
+   "model": "create:item/linked_controller/pressed_30"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.484375
+   },
+   "model": "create:item/linked_controller/pressed_31"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.5
+   },
+   "model": "create:item/linked_controller/pressed_32"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.515625
+   },
+   "model": "create:item/linked_controller/pressed_33"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.53125
+   },
+   "model": "create:item/linked_controller/pressed_34"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.546875
+   },
+   "model": "create:item/linked_controller/pressed_35"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.5625
+   },
+   "model": "create:item/linked_controller/pressed_36"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.578125
+   },
+   "model": "create:item/linked_controller/pressed_37"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.59375
+   },
+   "model": "create:item/linked_controller/pressed_38"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.609375
+   },
+   "model": "create:item/linked_controller/pressed_39"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.625
+   },
+   "model": "create:item/linked_controller/pressed_40"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.640625
+   },
+   "model": "create:item/linked_controller/pressed_41"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.65625
+   },
+   "model": "create:item/linked_controller/pressed_42"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.671875
+   },
+   "model": "create:item/linked_controller/pressed_43"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.6875
+   },
+   "model": "create:item/linked_controller/pressed_44"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.703125
+   },
+   "model": "create:item/linked_controller/pressed_45"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.71875
+   },
+   "model": "create:item/linked_controller/pressed_46"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.734375
+   },
+   "model": "create:item/linked_controller/pressed_47"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.75
+   },
+   "model": "create:item/linked_controller/pressed_48"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.765625
+   },
+   "model": "create:item/linked_controller/pressed_49"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.78125
+   },
+   "model": "create:item/linked_controller/pressed_50"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.796875
+   },
+   "model": "create:item/linked_controller/pressed_51"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.8125
+   },
+   "model": "create:item/linked_controller/pressed_52"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.828125
+   },
+   "model": "create:item/linked_controller/pressed_53"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.84375
+   },
+   "model": "create:item/linked_controller/pressed_54"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.859375
+   },
+   "model": "create:item/linked_controller/pressed_55"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.875
+   },
+   "model": "create:item/linked_controller/pressed_56"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.890625
+   },
+   "model": "create:item/linked_controller/pressed_57"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.90625
+   },
+   "model": "create:item/linked_controller/pressed_58"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.921875
+   },
+   "model": "create:item/linked_controller/pressed_59"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.9375
+   },
+   "model": "create:item/linked_controller/pressed_60"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.953125
+   },
+   "model": "create:item/linked_controller/pressed_61"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.96875
+   },
+   "model": "create:item/linked_controller/pressed_62"
+  },
+  {
+   "predicate": {
+    "create:active": 1,
+    "create:buttons": 0.984375
+   },
+   "model": "create:item/linked_controller/pressed_63"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "axis=z": {
+   "model": "create:fluid_valve/handle"
+  },
+  "axis=y": {
+   "model": "create:fluid_valve/handle",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "create:fluid_valve/handle",
+   "y": 90
+  }
+ }
+}

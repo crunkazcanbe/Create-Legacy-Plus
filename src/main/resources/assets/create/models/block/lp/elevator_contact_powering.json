@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "create:block/redstone_contact_side",
+    "up": "create:block/lp/elevator_contact_powering",
+    "down": "create:block/redstone_contact_back",
+    "north": "create:block/redstone_contact_side",
+    "south": "create:block/redstone_contact_side",
+    "east": "create:block/redstone_contact_side",
+    "west": "create:block/redstone_contact_side"
+  }
+}

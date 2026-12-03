@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "TD",
+    " C"
+  ],
+  "key": {
+    "T": {
+      "item": "create:ingredient",
+      "data": 11
+    },
+    "D": {
+      "item": "create:depot"
+    },
+    "C": {
+      "item": "create:chute"
+    }
+  },
+  "result": {
+    "item": "create:delivery_chute"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "type": "forge:ore_dict",
+      "ore": "gemRoseQuartz"
+    }
+  },
+  "result": {
+    "item": "create:rose_quartz_block",
+    "count": 4
+  }
+}

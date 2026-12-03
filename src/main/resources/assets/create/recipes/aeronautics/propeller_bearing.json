@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P",
+    "B"
+  ],
+  "key": {
+    "P": {
+      "item": "create:ingredient",
+      "data": 7
+    },
+    "B": {
+      "item": "create:bearing"
+    }
+  },
+  "result": {
+    "item": "create:propeller_bearing"
+  }
+}

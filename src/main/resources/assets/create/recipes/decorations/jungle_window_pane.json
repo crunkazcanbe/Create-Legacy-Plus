@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "create:window_wood",
+      "data": 3
+    }
+  },
+  "result": {
+    "item": "create:jungle_window_pane",
+    "count": 16
+  }
+}

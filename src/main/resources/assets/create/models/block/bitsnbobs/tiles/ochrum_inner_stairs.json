@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "create:block/tiles/ochrum",
+    "top": "create:block/tiles/ochrum",
+    "side": "create:block/tiles/ochrum"
+  }
+}

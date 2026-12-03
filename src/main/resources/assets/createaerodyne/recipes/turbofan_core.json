@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SMS",
+    "TKT",
+    "SHS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "M": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "T": {
+      "item": "createaerodyne:turbine_blade"
+    },
+    "K": {
+      "item": "create:casing",
+      "data": 1
+    },
+    "H": {
+      "item": "createaerodyne:thrust_chamber"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:turbofan_core",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "L"
+  ],
+  "key": {
+    "B": {
+      "type": "forge:ore_dict",
+      "ore": "plateBrass"
+    },
+    "L": {
+      "item": "create:lightbulb"
+    }
+  },
+  "result": {
+    "item": "create:brass_lamp"
+  }
+}

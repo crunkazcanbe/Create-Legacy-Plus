@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ISI",
+    "CRC"
+  ],
+  "key": {
+    "I": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "slimeball"
+    },
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "cobblestone"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    }
+  },
+  "result": {
+    "item": "create:sticker"
+  }
+}

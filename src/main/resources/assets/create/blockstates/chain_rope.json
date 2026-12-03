@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "part=full": {
+      "model": "create:bitsnbobs/chain_rope"
+    },
+    "part=half": {
+      "model": "create:bitsnbobs/chain_rope_half"
+    },
+    "part=coil": {
+      "model": "create:bitsnbobs/chain_coil"
+    }
+  }
+}

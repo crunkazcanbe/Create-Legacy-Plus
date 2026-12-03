@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "createaerodyne:rocket_engine"
+    },
+    "facing=up": {
+      "model": "createaerodyne:rocket_engine",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "createaerodyne:rocket_engine",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south": {
+      "model": "createaerodyne:rocket_engine",
+      "x": 90
+    },
+    "facing=west": {
+      "model": "createaerodyne:rocket_engine",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east": {
+      "model": "createaerodyne:rocket_engine",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

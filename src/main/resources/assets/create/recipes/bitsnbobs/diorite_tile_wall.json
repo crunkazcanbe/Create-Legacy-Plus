@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:tiles",
+      "data": 3
+    }
+  },
+  "result": {
+    "item": "create:diorite_tile_wall",
+    "count": 6
+  }
+}

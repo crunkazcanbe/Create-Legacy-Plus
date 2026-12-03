@@ -1,0 +1,108 @@
+{
+  "variants": {
+    "cage=false,facing=up,on=false": {
+      "model": "create:bitsnbobs/lightbulb/uncaged"
+    },
+    "cage=true,facing=up,on=false": {
+      "model": "create:bitsnbobs/lightbulb/caged"
+    },
+    "cage=false,facing=up,on=true": {
+      "model": "create:bitsnbobs/lightbulb/uncaged_on"
+    },
+    "cage=true,facing=up,on=true": {
+      "model": "create:bitsnbobs/lightbulb/caged_on"
+    },
+    "cage=false,facing=down,on=false": {
+      "model": "create:bitsnbobs/lightbulb/uncaged",
+      "x": 180
+    },
+    "cage=true,facing=down,on=false": {
+      "model": "create:bitsnbobs/lightbulb/caged",
+      "x": 180
+    },
+    "cage=false,facing=down,on=true": {
+      "model": "create:bitsnbobs/lightbulb/uncaged_on",
+      "x": 180
+    },
+    "cage=true,facing=down,on=true": {
+      "model": "create:bitsnbobs/lightbulb/caged_on",
+      "x": 180
+    },
+    "cage=false,facing=north,on=false": {
+      "model": "create:bitsnbobs/lightbulb/uncaged",
+      "x": 90
+    },
+    "cage=true,facing=north,on=false": {
+      "model": "create:bitsnbobs/lightbulb/caged",
+      "x": 90
+    },
+    "cage=false,facing=north,on=true": {
+      "model": "create:bitsnbobs/lightbulb/uncaged_on",
+      "x": 90
+    },
+    "cage=true,facing=north,on=true": {
+      "model": "create:bitsnbobs/lightbulb/caged_on",
+      "x": 90
+    },
+    "cage=false,facing=south,on=false": {
+      "model": "create:bitsnbobs/lightbulb/uncaged",
+      "x": 90,
+      "y": 180
+    },
+    "cage=true,facing=south,on=false": {
+      "model": "create:bitsnbobs/lightbulb/caged",
+      "x": 90,
+      "y": 180
+    },
+    "cage=false,facing=south,on=true": {
+      "model": "create:bitsnbobs/lightbulb/uncaged_on",
+      "x": 90,
+      "y": 180
+    },
+    "cage=true,facing=south,on=true": {
+      "model": "create:bitsnbobs/lightbulb/caged_on",
+      "x": 90,
+      "y": 180
+    },
+    "cage=false,facing=east,on=false": {
+      "model": "create:bitsnbobs/lightbulb/uncaged",
+      "x": 90,
+      "y": 90
+    },
+    "cage=true,facing=east,on=false": {
+      "model": "create:bitsnbobs/lightbulb/caged",
+      "x": 90,
+      "y": 90
+    },
+    "cage=false,facing=east,on=true": {
+      "model": "create:bitsnbobs/lightbulb/uncaged_on",
+      "x": 90,
+      "y": 90
+    },
+    "cage=true,facing=east,on=true": {
+      "model": "create:bitsnbobs/lightbulb/caged_on",
+      "x": 90,
+      "y": 90
+    },
+    "cage=false,facing=west,on=false": {
+      "model": "create:bitsnbobs/lightbulb/uncaged",
+      "x": 90,
+      "y": 270
+    },
+    "cage=true,facing=west,on=false": {
+      "model": "create:bitsnbobs/lightbulb/caged",
+      "x": 90,
+      "y": 270
+    },
+    "cage=false,facing=west,on=true": {
+      "model": "create:bitsnbobs/lightbulb/uncaged_on",
+      "x": 90,
+      "y": 270
+    },
+    "cage=true,facing=west,on=true": {
+      "model": "create:bitsnbobs/lightbulb/caged_on",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " A ",
+    "AEA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 20
+    },
+    "E": {
+      "item": "create:chassis_radial"
+    }
+  },
+  "result": {
+    "item": "create:blade_controller"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SIS",
+    "FTF",
+    "SKS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "I": {
+      "item": "minecraft:packed_ice"
+    },
+    "F": {
+      "item": "create:encased_fan"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "K": {
+      "item": "create:casing",
+      "data": 1
+    }
+  },
+  "result": {
+    "item": "createaerodyne:air_liquefier",
+    "count": 1
+  }
+}

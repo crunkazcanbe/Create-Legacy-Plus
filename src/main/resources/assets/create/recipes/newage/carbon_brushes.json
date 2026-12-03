@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "CSC",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "C": {
+      "item": "minecraft:coal",
+      "data": 32767
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create:carbon_brushes"
+  }
+}

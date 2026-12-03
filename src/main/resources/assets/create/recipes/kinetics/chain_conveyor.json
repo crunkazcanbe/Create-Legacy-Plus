@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "NCN"
+  ],
+  "key": {
+    "G": {
+      "item": "create:cogwheel_large"
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "item": "create:chain_conveyor"
+  }
+}

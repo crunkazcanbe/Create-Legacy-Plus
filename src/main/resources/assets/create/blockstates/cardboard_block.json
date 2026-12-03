@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:lp/cardboard_block"
+    },
+    "axis=z": {
+      "model": "create:lp/cardboard_block",
+      "y": 90
+    }
+  }
+}

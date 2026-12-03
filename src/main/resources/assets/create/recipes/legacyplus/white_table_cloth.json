@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:wool",
+      "data": 0
+    },
+    {
+      "item": "create:ingredient",
+      "data": 15
+    }
+  ],
+  "result": {
+    "item": "create:white_table_cloth",
+    "count": 2
+  }
+}

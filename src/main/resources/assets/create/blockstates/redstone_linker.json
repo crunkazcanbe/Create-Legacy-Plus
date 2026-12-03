@@ -1,0 +1,9 @@
+{
+  "forge_marker": 1,
+  "defaults": { "model": "bedrock" },
+  "variants": {
+    "facing": { "down": {}, "up": {}, "north": {}, "south": {}, "east": {}, "west": {} },
+    "powered": { "true": {}, "false": {} },
+    "inventory": [{}]
+  }
+}

@@ -1,0 +1,1206 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "nozzle_heat": "createaerodyne:blocks/nozzle_heat",
+    "nozzle_inner": "createaerodyne:blocks/nozzle_inner",
+    "particle": "createaerodyne:blocks/nozzle_heat"
+  },
+  "elements": [
+    {
+      "from": [
+        18.0,
+        5.987,
+        -3.0
+      ],
+      "to": [
+        19.0,
+        10.013,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.2,
+            4.026
+          ],
+          "texture": "#nozzle_inner"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        }
+      }
+    },
+    {
+      "from": [
+        18.0,
+        5.987,
+        -3.0
+      ],
+      "to": [
+        19.0,
+        10.013,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.2,
+            4.026
+          ],
+          "texture": "#nozzle_inner"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "from": [
+        18.0,
+        5.987,
+        -3.0
+      ],
+      "to": [
+        19.0,
+        10.013,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.2,
+            4.026
+          ],
+          "texture": "#nozzle_inner"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "from": [
+        18.0,
+        5.987,
+        -3.0
+      ],
+      "to": [
+        19.0,
+        10.013,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6.2,
+            4.026
+          ],
+          "texture": "#nozzle_inner"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "from": [
+        5.987,
+        18.0,
+        -3.0
+      ],
+      "to": [
+        10.013,
+        19.0,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4.026,
+            6.2
+          ],
+          "texture": "#nozzle_inner"
+        }
+      }
+    },
+    {
+      "from": [
+        5.987,
+        18.0,
+        -3.0
+      ],
+      "to": [
+        10.013,
+        19.0,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4.026,
+            6.2
+          ],
+          "texture": "#nozzle_inner"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "from": [
+        5.987,
+        18.0,
+        -3.0
+      ],
+      "to": [
+        10.013,
+        19.0,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4.026,
+            6.2
+          ],
+          "texture": "#nozzle_inner"
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "from": [
+        5.987,
+        18.0,
+        -3.0
+      ],
+      "to": [
+        10.013,
+        19.0,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4.026,
+            6.2
+          ],
+          "texture": "#nozzle_inner"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "from": [
+        -3.0,
+        5.987,
+        -3.0
+      ],
+      "to": [
+        -3.0,
+        10.013,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6.2,
+            4.026
+          ],
+          "texture": "#nozzle_inner"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        }
+      }
+    },
+    {
+      "from": [
+        -3.0,
+        5.987,
+        -3.0
+      ],
+      "to": [
+        -3.0,
+        10.013,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6.2,
+            4.026
+          ],
+          "texture": "#nozzle_inner"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "from": [
+        -3.0,
+        5.987,
+        -3.0
+      ],
+      "to": [
+        -3.0,
+        10.013,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6.2,
+            4.026
+          ],
+          "texture": "#nozzle_inner"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "from": [
+        -3.0,
+        5.987,
+        -3.0
+      ],
+      "to": [
+        -3.0,
+        10.013,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6.2,
+            4.026
+          ],
+          "texture": "#nozzle_inner"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "from": [
+        5.987,
+        -3.0,
+        -3.0
+      ],
+      "to": [
+        10.013,
+        -3.0,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4.026,
+            6.2
+          ],
+          "texture": "#nozzle_inner"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        }
+      }
+    },
+    {
+      "from": [
+        5.987,
+        -3.0,
+        -3.0
+      ],
+      "to": [
+        10.013,
+        -3.0,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4.026,
+            6.2
+          ],
+          "texture": "#nozzle_inner"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "from": [
+        5.987,
+        -3.0,
+        -3.0
+      ],
+      "to": [
+        10.013,
+        -3.0,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4.026,
+            6.2
+          ],
+          "texture": "#nozzle_inner"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "from": [
+        5.987,
+        -3.0,
+        -3.0
+      ],
+      "to": [
+        10.013,
+        -3.0,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4.026,
+            6.2
+          ],
+          "texture": "#nozzle_inner"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#nozzle_heat"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      }
+    }
+  ]
+}

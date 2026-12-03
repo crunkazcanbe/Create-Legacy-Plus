@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "DBD",
+    " C "
+  ],
+  "key": {
+    "D": {
+      "item": "create:duct"
+    },
+    "B": {
+      "item": "create:blaze_burner",
+      "data": 0
+    },
+    "C": {
+      "item": "create:industrial_iron_block"
+    }
+  },
+  "result": {
+    "item": "create:gas_heater"
+  }
+}

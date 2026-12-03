@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/connection/down",
+  "textures": {
+    "0": "create:block/dyed/magenta_pipes",
+    "particle": "create:block/dyed/magenta_pipes"
+  }
+}

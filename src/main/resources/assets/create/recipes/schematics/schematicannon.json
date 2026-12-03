@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" I ", "LIL", "SDS"],
+  "key": {
+    "I": {"item": "minecraft:iron_block"},
+    "L": {"type": "forge:ore_dict", "ore": "logWood"},
+    "S": {"item": "minecraft:stone_slab", "data": 0},
+    "D": {"item": "minecraft:dispenser"}
+  },
+  "result": {"item": "create:schematicannon"}
+}

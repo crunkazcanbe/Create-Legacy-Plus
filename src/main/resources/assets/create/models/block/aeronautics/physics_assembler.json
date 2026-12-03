@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "create:block/aeronautics/physics_assembler_side",
+    "up": "create:block/aeronautics/physics_assembler_top",
+    "down": "create:block/aeronautics/physics_assembler_bottom",
+    "north": "create:block/aeronautics/physics_assembler_side",
+    "south": "create:block/aeronautics/physics_assembler_side",
+    "east": "create:block/aeronautics/physics_assembler_side",
+    "west": "create:block/aeronautics/physics_assembler_side"
+  }
+}

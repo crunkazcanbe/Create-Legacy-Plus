@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:chassis_radial",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "create:chassis_radial"
+    },
+    "axis=z": {
+      "model": "create:chassis_radial",
+      "x": 90
+    }
+  }
+}

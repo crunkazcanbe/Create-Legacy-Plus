@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "color=white": {
+      "model": "create:aeronautics/envelope_white"
+    },
+    "color=orange": {
+      "model": "create:aeronautics/envelope_orange"
+    },
+    "color=magenta": {
+      "model": "create:aeronautics/envelope_magenta"
+    },
+    "color=light_blue": {
+      "model": "create:aeronautics/envelope_light_blue"
+    },
+    "color=yellow": {
+      "model": "create:aeronautics/envelope_yellow"
+    },
+    "color=lime": {
+      "model": "create:aeronautics/envelope_lime"
+    },
+    "color=pink": {
+      "model": "create:aeronautics/envelope_pink"
+    },
+    "color=gray": {
+      "model": "create:aeronautics/envelope_gray"
+    },
+    "color=silver": {
+      "model": "create:aeronautics/envelope_silver"
+    },
+    "color=cyan": {
+      "model": "create:aeronautics/envelope_cyan"
+    },
+    "color=purple": {
+      "model": "create:aeronautics/envelope_purple"
+    },
+    "color=blue": {
+      "model": "create:aeronautics/envelope_blue"
+    },
+    "color=brown": {
+      "model": "create:aeronautics/envelope_brown"
+    },
+    "color=green": {
+      "model": "create:aeronautics/envelope_green"
+    },
+    "color=red": {
+      "model": "create:aeronautics/envelope_red"
+    },
+    "color=black": {
+      "model": "create:aeronautics/envelope_black"
+    }
+  }
+}

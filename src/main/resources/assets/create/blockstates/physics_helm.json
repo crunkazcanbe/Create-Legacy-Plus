@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:aeronautics/physics_helm"
+    },
+    "facing=east": {
+      "model": "create:aeronautics/physics_helm",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:aeronautics/physics_helm",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:aeronautics/physics_helm",
+      "y": 270
+    }
+  }
+}

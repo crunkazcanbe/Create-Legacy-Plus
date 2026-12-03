@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/girder/pole",
+  "textures": {
+    "particle": "create:block/deco/weathered_girder_side",
+    "side": "create:block/deco/weathered_girder_side",
+    "top": "create:block/deco/weathered_girder_top",
+    "pole": "create:block/deco/weathered_girder_pole",
+    "end": "create:block/deco/weathered_girder_end",
+    "cap": "create:block/deco/weathered_girder_pole_top"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/encased_shaft_x",
+  "textures": {
+    "casing": "create:block/aeronautics/directional_gearshift",
+    "particle": "create:block/aeronautics/directional_gearshift"
+  }
+}

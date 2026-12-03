@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "part=base": {
+      "model": "create:schematicannon/base"
+    },
+    "part=connector": {
+      "model": "create:schematicannon/connector"
+    },
+    "part=pipe": {
+      "model": "create:schematicannon/pipe"
+    }
+  }
+}

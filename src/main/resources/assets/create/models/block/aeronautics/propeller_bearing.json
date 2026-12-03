@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/bearing_windmill",
+  "textures": {
+    "particle": "create:block/aeronautics/propeller_bearing_side",
+    "side": "create:block/aeronautics/propeller_bearing_side"
+  }
+}

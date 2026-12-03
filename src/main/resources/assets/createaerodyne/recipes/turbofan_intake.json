@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TPT",
+    "TKT",
+    "S S"
+  ],
+  "key": {
+    "T": {
+      "item": "createaerodyne:turbine_blade"
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 7
+    },
+    "K": {
+      "item": "create:casing",
+      "data": 1
+    },
+    "S": {
+      "item": "create:ingredient",
+      "data": 22
+    }
+  },
+  "result": {
+    "item": "createaerodyne:turbofan_intake",
+    "count": 1
+  }
+}

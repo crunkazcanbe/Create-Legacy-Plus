@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:conductors_hat",
+      "data": 4
+    },
+    {
+      "item": "create:goggles"
+    }
+  ],
+  "result": {
+    "item": "create:conductors_goggles",
+    "data": 4
+  }
+}

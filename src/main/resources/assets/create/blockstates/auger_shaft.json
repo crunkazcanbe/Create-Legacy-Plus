@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:aeronautics/auger_shaft"
+    },
+    "facing=east": {
+      "model": "create:aeronautics/auger_shaft",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:aeronautics/auger_shaft",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:aeronautics/auger_shaft",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:aeronautics/auger_shaft",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "create:aeronautics/auger_shaft",
+      "x": 90
+    }
+  }
+}

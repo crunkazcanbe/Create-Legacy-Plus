@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "valkyrienskies"
+    }
+  ],
+  "pattern": [
+    "SCS",
+    "GTG"
+  ],
+  "key": {
+    "S": {
+      "item": "create:industrial_iron_sheet"
+    },
+    "C": {
+      "item": "create:industrial_bolted_casing"
+    },
+    "G": {
+      "item": "create:cogwheel_small"
+    },
+    "T": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create:bogey_drive"
+  }
+}

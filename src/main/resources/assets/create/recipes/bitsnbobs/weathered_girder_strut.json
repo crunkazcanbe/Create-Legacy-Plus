@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A  ",
+    "GGG",
+    "  A"
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "G": {
+      "item": "create:weathered_metal_girder"
+    }
+  },
+  "result": {
+    "item": "create:weathered_girder_strut",
+    "count": 6
+  }
+}

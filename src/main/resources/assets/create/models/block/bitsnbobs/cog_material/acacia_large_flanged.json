@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/bitsnbobs/large_flanged_cogwheel",
+  "textures": {
+    "planks": "minecraft:blocks/planks_acacia",
+    "end": "create:block/cog_material/acacia_flanged_top",
+    "particle": "minecraft:blocks/planks_acacia"
+  }
+}

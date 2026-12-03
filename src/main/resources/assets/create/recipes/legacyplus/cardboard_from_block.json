@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:cardboard_block"
+    }
+  ],
+  "result": {
+    "item": "create:ingredient",
+    "count": 4,
+    "data": 13
+  }
+}

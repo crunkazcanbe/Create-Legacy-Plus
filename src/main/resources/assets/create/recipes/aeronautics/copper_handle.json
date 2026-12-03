@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "N N"
+  ],
+  "key": {
+    "C": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "N": {
+      "item": "create:ingredient",
+      "data": 19
+    }
+  },
+  "result": {
+    "item": "create:copper_handle",
+    "count": 2
+  }
+}

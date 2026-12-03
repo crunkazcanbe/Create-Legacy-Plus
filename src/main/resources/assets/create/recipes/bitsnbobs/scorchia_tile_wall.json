@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:tiles",
+      "data": 7
+    }
+  },
+  "result": {
+    "item": "create:scorchia_tile_wall",
+    "count": 6
+  }
+}

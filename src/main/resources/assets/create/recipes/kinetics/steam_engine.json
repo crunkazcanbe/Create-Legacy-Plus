@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    " C ",
+    " B "
+  ],
+  "key": {
+    "G": {
+      "item": "create:ingredient",
+      "data": 25
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "B": {
+      "item": "create:ingredient",
+      "data": 22
+    }
+  },
+  "result": {
+    "item": "create:steam_engine"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:cut_orestone",
+      "data": 3
+    }
+  },
+  "result": {
+    "item": "create:tiles",
+    "data": 6,
+    "count": 4
+  }
+}

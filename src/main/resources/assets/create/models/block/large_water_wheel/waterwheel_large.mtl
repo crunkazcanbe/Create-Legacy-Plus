@@ -1,0 +1,17 @@
+newmtl axis
+map_Kd create:block/axis
+
+newmtl axis_top
+map_Kd create:block/axis_top
+
+newmtl waterwheel_log
+map_Kd minecraft:blocks/log_oak
+
+newmtl waterwheel_metal
+map_Kd create:block/waterwheel_metal
+
+newmtl waterwheel_plank
+map_Kd minecraft:blocks/planks_oak
+
+newmtl waterwheel_stripped_log
+map_Kd minecraft:blocks/log_oak_top

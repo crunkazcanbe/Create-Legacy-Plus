@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "IAI",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    }
+  },
+  "result": {
+    "item": "createaerodyne:booster_casing",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:bitsnbobs/gigantic/particle"
+    },
+    "axis=y": {
+      "model": "create:bitsnbobs/gigantic/particle"
+    },
+    "axis=z": {
+      "model": "create:bitsnbobs/gigantic/particle"
+    }
+  }
+}

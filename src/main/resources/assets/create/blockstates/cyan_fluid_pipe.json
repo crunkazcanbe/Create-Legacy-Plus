@@ -1,0 +1,353 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_centre"
+      }
+    },
+    {
+      "when": {
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_connection_north"
+      }
+    },
+    {
+      "when": {
+        "north": "rim"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_rim_north"
+      }
+    },
+    {
+      "when": {
+        "south": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_connection_south"
+      }
+    },
+    {
+      "when": {
+        "south": "rim"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_rim_south"
+      }
+    },
+    {
+      "when": {
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_connection_east"
+      }
+    },
+    {
+      "when": {
+        "east": "rim"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_rim_east"
+      }
+    },
+    {
+      "when": {
+        "west": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_connection_west"
+      }
+    },
+    {
+      "when": {
+        "west": "rim"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_rim_west"
+      }
+    },
+    {
+      "when": {
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_connection_up"
+      }
+    },
+    {
+      "when": {
+        "up": "rim"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_rim_up"
+      }
+    },
+    {
+      "when": {
+        "down": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_connection_down"
+      }
+    },
+    {
+      "when": {
+        "down": "rim"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/cyan_fluid_pipe/fluid_pipe_rim_down"
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_down",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/wooden_pipe_x",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_down",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/wooden_pipe_z",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_up",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/wooden_pipe_x"
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_up",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/wooden_pipe_z"
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_north",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/wooden_pipe_x",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_north",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/wooden_pipe_z",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_south",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/wooden_pipe_x",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_south",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/wooden_pipe_z",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_west",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/wooden_pipe_z",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_west",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/wooden_pipe_x",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_east",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/wooden_pipe_z",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_east",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/wooden_pipe_x",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_down",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/metal_pipe_x",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_down",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/metal_pipe_z",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_up",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/metal_pipe_x"
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_up",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/metal_pipe_z"
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_north",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/metal_pipe_x",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_north",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/metal_pipe_z",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_south",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/metal_pipe_x",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_south",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/metal_pipe_z",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_west",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/metal_pipe_z",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_west",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/metal_pipe_x",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_east",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/metal_pipe_z",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_east",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:bracket/metal_pipe_x",
+        "x": 90,
+        "y": 90
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BPB",
+    " C "
+  ],
+  "key": {
+    "B": {
+      "item": "create:ingredient",
+      "data": 23
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "C": {
+      "item": "minecraft:compass"
+    }
+  },
+  "result": {
+    "item": "create:gyro_mechanism"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "forge_marker": 1,
+  "variants": {
+    "axis=y,part=small_flanged_shaftless": [
+      {
+        "model": "create:bitsnbobs/small_flanged_cogwheel_shaftless"
+      }
+    ],
+    "axis=x,part=small_flanged_shaftless": [
+      {
+        "model": "create:bitsnbobs/small_flanged_cogwheel_shaftless",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=z,part=small_flanged_shaftless": [
+      {
+        "model": "create:bitsnbobs/small_flanged_cogwheel_shaftless",
+        "x": 90
+      }
+    ],
+    "axis=y,part=large_flanged_shaftless": [
+      {
+        "model": "create:bitsnbobs/large_flanged_cogwheel_shaftless"
+      }
+    ],
+    "axis=x,part=large_flanged_shaftless": [
+      {
+        "model": "create:bitsnbobs/large_flanged_cogwheel_shaftless",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=z,part=large_flanged_shaftless": [
+      {
+        "model": "create:bitsnbobs/large_flanged_cogwheel_shaftless",
+        "x": 90
+      }
+    ],
+    "axis=y,part=throttle_handle": [
+      {
+        "model": "create:bitsnbobs/throttle/handle"
+      }
+    ],
+    "axis=x,part=throttle_handle": [
+      {
+        "model": "create:bitsnbobs/throttle/handle"
+      }
+    ],
+    "axis=z,part=throttle_handle": [
+      {
+        "model": "create:bitsnbobs/throttle/handle"
+      }
+    ],
+    "axis=y,part=gigantic_cogwheel": [
+      {
+        "model": "create:bitsnbobs/gigantic_cogwheel.obj"
+      }
+    ],
+    "axis=x,part=gigantic_cogwheel": [
+      {
+        "model": "create:bitsnbobs/gigantic_cogwheel.obj",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=z,part=gigantic_cogwheel": [
+      {
+        "model": "create:bitsnbobs/gigantic_cogwheel.obj",
+        "x": 90
+      }
+    ],
+    "axis=y,part=strut_girder": [
+      {
+        "model": "create:bitsnbobs/strut/girder_strut"
+      }
+    ],
+    "axis=x,part=strut_girder": [
+      {
+        "model": "create:bitsnbobs/strut/girder_strut"
+      }
+    ],
+    "axis=z,part=strut_girder": [
+      {
+        "model": "create:bitsnbobs/strut/girder_strut"
+      }
+    ],
+    "axis=y,part=strut_weathered": [
+      {
+        "model": "create:bitsnbobs/strut/weathered_girder_strut"
+      }
+    ],
+    "axis=x,part=strut_weathered": [
+      {
+        "model": "create:bitsnbobs/strut/weathered_girder_strut"
+      }
+    ],
+    "axis=z,part=strut_weathered": [
+      {
+        "model": "create:bitsnbobs/strut/weathered_girder_strut"
+      }
+    ],
+    "axis=y,part=strut_cable": [
+      {
+        "model": "create:bitsnbobs/strut/cable_girder_strut"
+      }
+    ],
+    "axis=x,part=strut_cable": [
+      {
+        "model": "create:bitsnbobs/strut/cable_girder_strut"
+      }
+    ],
+    "axis=z,part=strut_cable": [
+      {
+        "model": "create:bitsnbobs/strut/cable_girder_strut"
+      }
+    ],
+    "axis=y,part=headlamp": [
+      {
+        "model": "create:bitsnbobs/headlamp/lamp"
+      }
+    ],
+    "axis=x,part=headlamp": [
+      {
+        "model": "create:bitsnbobs/headlamp/lamp"
+      }
+    ],
+    "axis=z,part=headlamp": [
+      {
+        "model": "create:bitsnbobs/headlamp/lamp"
+      }
+    ],
+    "axis=y,part=headlamp_on": [
+      {
+        "model": "create:bitsnbobs/headlamp/lamp_on"
+      }
+    ],
+    "axis=x,part=headlamp_on": [
+      {
+        "model": "create:bitsnbobs/headlamp/lamp_on"
+      }
+    ],
+    "axis=z,part=headlamp_on": [
+      {
+        "model": "create:bitsnbobs/headlamp/lamp_on"
+      }
+    ]
+  }
+}

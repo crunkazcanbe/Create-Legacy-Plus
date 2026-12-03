@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "E ",
+    "AA",
+    "WW"
+  ],
+  "key": {
+    "E": {
+      "type": "forge:ore_dict",
+      "ore": "electronTube"
+    },
+    "A": {
+      "type": "forge:ore_dict",
+      "ore": "ingotBrass"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wool"
+    }
+  },
+  "result": {
+    "item": "create:brass_tunnel",
+    "count": 2
+  }
+}

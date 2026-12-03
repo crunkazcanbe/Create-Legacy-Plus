@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "facing=north,turn=left": {
+   "model": "create:track/z_ortho"
+  },
+  "facing=north,turn=right": {
+   "model": "create:track/z_ortho"
+  },
+  "facing=south,turn=left": {
+   "model": "create:track/z_ortho"
+  },
+  "facing=south,turn=right": {
+   "model": "create:track/z_ortho"
+  },
+  "facing=east,turn=left": {
+   "model": "create:track/x_ortho"
+  },
+  "facing=east,turn=right": {
+   "model": "create:track/x_ortho"
+  },
+  "facing=west,turn=left": {
+   "model": "create:track/x_ortho"
+  },
+  "facing=west,turn=right": {
+   "model": "create:track/x_ortho"
+  }
+ }
+}

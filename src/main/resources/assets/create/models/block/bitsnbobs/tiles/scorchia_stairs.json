@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "create:block/tiles/scorchia",
+    "top": "create:block/tiles/scorchia",
+    "side": "create:block/tiles/scorchia"
+  }
+}

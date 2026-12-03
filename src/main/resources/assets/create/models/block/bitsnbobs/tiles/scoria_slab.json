@@ -1,0 +1,8 @@
+{
+  "parent": "block/half_slab",
+  "textures": {
+    "bottom": "create:block/tiles/scoria",
+    "top": "create:block/tiles/scoria",
+    "side": "create:block/tiles/scoria"
+  }
+}

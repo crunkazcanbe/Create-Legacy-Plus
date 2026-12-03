@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:aeronautics/smart_propeller"
+    },
+    "facing=east": {
+      "model": "create:aeronautics/smart_propeller",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:aeronautics/smart_propeller",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:aeronautics/smart_propeller",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:aeronautics/smart_propeller",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "create:aeronautics/smart_propeller",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "createaerodyne:turbojet",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "createaerodyne:turbojet",
+      "x": 270
+    },
+    "facing=north": {
+      "model": "createaerodyne:turbojet"
+    },
+    "facing=south": {
+      "model": "createaerodyne:turbojet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createaerodyne:turbojet",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createaerodyne:turbojet",
+      "y": 90
+    }
+  }
+}

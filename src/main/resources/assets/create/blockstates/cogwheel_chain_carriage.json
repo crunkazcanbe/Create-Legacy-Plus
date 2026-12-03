@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:bitsnbobs/carriage/block"
+    },
+    "facing=east": {
+      "model": "create:bitsnbobs/carriage/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:bitsnbobs/carriage/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:bitsnbobs/carriage/block",
+      "y": 270
+    }
+  }
+}

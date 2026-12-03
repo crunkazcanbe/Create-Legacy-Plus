@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "KKK",
+    "KIK",
+    "KKK"
+  ],
+  "key": {
+    "K": {
+      "item": "minecraft:dye",
+      "data": 0
+    },
+    "I": {
+      "type": "forge:ore_dict",
+      "ore": "blockIron"
+    }
+  },
+  "result": {
+    "item": "create:tire",
+    "data": 3,
+    "count": 1
+  }
+}

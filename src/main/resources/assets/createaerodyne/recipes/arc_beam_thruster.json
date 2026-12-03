@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CTC",
+    "TGT",
+    "CKC"
+  ],
+  "key": {
+    "C": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "T": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "G": {
+      "item": "create:ingredient",
+      "data": 4
+    },
+    "K": {
+      "item": "create:casing",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "createaerodyne:arc_beam_thruster",
+    "count": 1
+  }
+}

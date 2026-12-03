@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["B", "C"],
+  "key": {
+    "B": {"item": "minecraft:iron_bars"},
+    "C": {"item": "create:casing", "data": 1}
+  },
+  "result": {"item": "create:item_drain"}
+}

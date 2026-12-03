@@ -1,0 +1,62 @@
+{
+ "textures": {
+  "u": "create:block/fluid_pipe_body_u",
+  "v": "create:block/fluid_pipe_body_v",
+  "j": "create:block/fluid_pipe_joint",
+  "f": "create:block/fluid_pipe_flange",
+  "e": "create:block/fluid_pipe_flange_edge",
+  "particle": "create:block/fluid_pipe_body_u"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    4,
+    0
+   ],
+   "to": [
+    12,
+    12,
+    8
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      8,
+      4,
+      16,
+      12
+     ],
+     "texture": "#u"
+    },
+    "west": {
+     "uv": [
+      0,
+      4,
+      8,
+      12
+     ],
+     "texture": "#u"
+    },
+    "up": {
+     "uv": [
+      4,
+      0,
+      12,
+      8
+     ],
+     "texture": "#v"
+    },
+    "down": {
+     "uv": [
+      4,
+      8,
+      12,
+      16
+     ],
+     "texture": "#v"
+    }
+   }
+  }
+ ]
+}

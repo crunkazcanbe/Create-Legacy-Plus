@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AB"
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "B": {
+      "item": "create:industrial_iron_sheet"
+    }
+  },
+  "result": {
+    "item": "create:locomotive_gauge",
+    "count": 8
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "up=false,variant=normal": {
+      "model": "create:lp/smart_chute"
+    },
+    "up=true,variant=normal": {
+      "model": "create:lp/smart_chute"
+    },
+    "up=false,variant=window": {
+      "model": "create:lp/smart_chute"
+    },
+    "up=true,variant=window": {
+      "model": "create:lp/smart_chute"
+    },
+    "up=false,variant=fat": {
+      "model": "create:lp/smart_chute"
+    },
+    "up=true,variant=fat": {
+      "model": "create:lp/smart_chute"
+    }
+  }
+}

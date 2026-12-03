@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    " S ",
+    "KAK"
+  ],
+  "key": {
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "K": {
+      "item": "minecraft:dye",
+      "data": 0
+    },
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    }
+  },
+  "result": {
+    "item": "create:wheel_mount",
+    "count": 2
+  }
+}

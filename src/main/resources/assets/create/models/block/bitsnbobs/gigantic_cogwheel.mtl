@@ -1,0 +1,8 @@
+newmtl planks
+map_Kd minecraft:blocks/planks_spruce
+newmtl band
+map_Kd create:block/gigantic_cog_band
+newmtl disc
+map_Kd create:block/flanged_cogwheel_top
+newmtl shaft
+map_Kd create:block/shaft

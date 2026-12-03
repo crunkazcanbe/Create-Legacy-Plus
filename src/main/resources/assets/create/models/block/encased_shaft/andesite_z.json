@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/encased_shaft_z",
+  "textures": {
+    "casing": "create:block/casing/casing_andesite",
+    "gearbox": "create:block/gearbox",
+    "particle": "create:block/casing/casing_andesite"
+  }
+}

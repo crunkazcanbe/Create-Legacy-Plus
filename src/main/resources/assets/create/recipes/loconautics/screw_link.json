@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "type": "forge:ore_dict",
+      "ore": "ingotZinc"
+    },
+    "B": {
+      "item": "create:industrial_iron_sheet"
+    }
+  },
+  "result": {
+    "item": "create:screw_link",
+    "count": 2
+  }
+}

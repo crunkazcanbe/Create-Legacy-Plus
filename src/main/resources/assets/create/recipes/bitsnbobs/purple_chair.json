@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:wool",
+      "data": 10
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "stairWood"
+    }
+  ],
+  "result": {
+    "item": "create:purple_chair"
+  }
+}

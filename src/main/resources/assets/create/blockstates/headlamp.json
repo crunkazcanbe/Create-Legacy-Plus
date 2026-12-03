@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=up,on=false": {
+      "model": "create:bitsnbobs/headlamp/block"
+    },
+    "facing=up,on=true": {
+      "model": "create:bitsnbobs/headlamp/block"
+    },
+    "facing=down,on=false": {
+      "model": "create:bitsnbobs/headlamp/block"
+    },
+    "facing=down,on=true": {
+      "model": "create:bitsnbobs/headlamp/block"
+    },
+    "facing=north,on=false": {
+      "model": "create:bitsnbobs/headlamp/block"
+    },
+    "facing=north,on=true": {
+      "model": "create:bitsnbobs/headlamp/block"
+    },
+    "facing=south,on=false": {
+      "model": "create:bitsnbobs/headlamp/block"
+    },
+    "facing=south,on=true": {
+      "model": "create:bitsnbobs/headlamp/block"
+    },
+    "facing=east,on=false": {
+      "model": "create:bitsnbobs/headlamp/block"
+    },
+    "facing=east,on=true": {
+      "model": "create:bitsnbobs/headlamp/block"
+    },
+    "facing=west,on=false": {
+      "model": "create:bitsnbobs/headlamp/block"
+    },
+    "facing=west,on=true": {
+      "model": "create:bitsnbobs/headlamp/block"
+    }
+  }
+}

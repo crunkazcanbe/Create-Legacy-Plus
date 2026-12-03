@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CGC",
+    "GGG",
+    "CGC"
+  ],
+  "key": {
+    "C": {
+      "item": "create:reactor_casing"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "blockGlassColorless"
+    }
+  },
+  "result": {
+    "item": "create:reactor_glass"
+  }
+}

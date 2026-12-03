@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:loconautics/screw_link"
+    },
+    "facing=east": {
+      "model": "create:loconautics/screw_link",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:loconautics/screw_link",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:loconautics/screw_link",
+      "y": 270
+    }
+  }
+}

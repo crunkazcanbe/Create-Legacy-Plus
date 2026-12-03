@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "heat=0": {
+      "model": "create:clockwork/gas_heater_0"
+    },
+    "heat=1": {
+      "model": "create:clockwork/gas_heater_1"
+    },
+    "heat=2": {
+      "model": "create:clockwork/gas_heater_2"
+    },
+    "heat=3": {
+      "model": "create:clockwork/gas_heater_3"
+    }
+  }
+}

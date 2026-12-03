@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "D",
+    "F",
+    "C"
+  ],
+  "key": {
+    "D": {
+      "item": "create:duct"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "C": {
+      "item": "create:industrial_iron_block"
+    }
+  },
+  "result": {
+    "item": "create:coal_burner"
+  }
+}

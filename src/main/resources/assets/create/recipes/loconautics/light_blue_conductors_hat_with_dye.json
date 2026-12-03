@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:conductors_hat",
+      "data": 32767
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dyeLightBlue"
+    }
+  ],
+  "result": {
+    "item": "create:conductors_hat",
+    "data": 3
+  }
+}

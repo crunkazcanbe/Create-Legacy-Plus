@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:aeronautics/redstone_inductor"
+    },
+    "facing=east": {
+      "model": "create:aeronautics/redstone_inductor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:aeronautics/redstone_inductor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:aeronautics/redstone_inductor",
+      "y": 270
+    }
+  }
+}

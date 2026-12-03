@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "createaerodyne:vector_nozzle",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "createaerodyne:vector_nozzle",
+      "x": 270
+    },
+    "facing=north": {
+      "model": "createaerodyne:vector_nozzle"
+    },
+    "facing=south": {
+      "model": "createaerodyne:vector_nozzle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createaerodyne:vector_nozzle",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createaerodyne:vector_nozzle",
+      "y": 90
+    }
+  }
+}

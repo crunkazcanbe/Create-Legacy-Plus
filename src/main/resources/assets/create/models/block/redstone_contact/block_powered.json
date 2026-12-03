@@ -1,0 +1,82 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "north": "create:block/redstone_contact_side_powered",
+    "south": "create:block/redstone_contact_side_powered",
+    "east": "create:block/redstone_contact_side_powered",
+    "west": "create:block/redstone_contact_side_powered",
+    "up": "create:block/redstone_contact_front",
+    "down": "create:block/redstone_contact_back",
+    "particle": "create:block/redstone_contact_side_powered"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#north"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#south"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#east"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#up"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#down"
+        }
+      }
+    }
+  ]
+}

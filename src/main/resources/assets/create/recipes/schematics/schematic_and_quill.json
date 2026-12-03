@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {"item": "create:empty_schematic"},
+    {"type": "forge:ore_dict", "ore": "feather"}
+  ],
+  "result": {"item": "create:schematic_and_quill"}
+}

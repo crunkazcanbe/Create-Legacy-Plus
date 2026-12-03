@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:lp/mechanical_roller",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "create:lp/mechanical_roller",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:lp/mechanical_roller",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:lp/mechanical_roller",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:lp/mechanical_roller",
+      "y": 0
+    },
+    "facing=down": {
+      "model": "create:lp/mechanical_roller",
+      "y": 0
+    }
+  }
+}

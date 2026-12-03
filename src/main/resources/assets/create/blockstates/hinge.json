@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "alt=false,facing=north": {
+      "model": "create:clockwork/hinge"
+    },
+    "alt=true,facing=north": {
+      "model": "create:clockwork/hinge_alt"
+    },
+    "alt=false,facing=east": {
+      "model": "create:clockwork/hinge",
+      "y": 90
+    },
+    "alt=true,facing=east": {
+      "model": "create:clockwork/hinge_alt",
+      "y": 90
+    },
+    "alt=false,facing=south": {
+      "model": "create:clockwork/hinge",
+      "y": 180
+    },
+    "alt=true,facing=south": {
+      "model": "create:clockwork/hinge_alt",
+      "y": 180
+    },
+    "alt=false,facing=west": {
+      "model": "create:clockwork/hinge",
+      "y": 270
+    },
+    "alt=true,facing=west": {
+      "model": "create:clockwork/hinge_alt",
+      "y": 270
+    },
+    "alt=false,facing=up": {
+      "model": "create:clockwork/hinge",
+      "x": 270
+    },
+    "alt=true,facing=up": {
+      "model": "create:clockwork/hinge_alt",
+      "x": 270
+    },
+    "alt=false,facing=down": {
+      "model": "create:clockwork/hinge",
+      "x": 90
+    },
+    "alt=true,facing=down": {
+      "model": "create:clockwork/hinge_alt",
+      "x": 90
+    }
+  }
+}

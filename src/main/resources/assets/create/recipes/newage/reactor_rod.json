@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CPC",
+    "GFG",
+    "CPC"
+  ],
+  "key": {
+    "C": {
+      "item": "create:reactor_casing"
+    },
+    "F": {
+      "item": "create:nuclear_fuel"
+    },
+    "G": {
+      "item": "create:reactor_glass"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateGold"
+    }
+  },
+  "result": {
+    "item": "create:reactor_rod"
+  }
+}

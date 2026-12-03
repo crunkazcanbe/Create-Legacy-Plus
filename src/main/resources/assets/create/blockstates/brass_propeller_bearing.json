@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "assembled=false,facing=north": {
+      "model": "create:clockwork/brass_propeller_bearing"
+    },
+    "assembled=true,facing=north": {
+      "model": "create:clockwork/brass_propeller_bearing"
+    },
+    "assembled=false,facing=east": {
+      "model": "create:clockwork/brass_propeller_bearing",
+      "y": 90
+    },
+    "assembled=true,facing=east": {
+      "model": "create:clockwork/brass_propeller_bearing",
+      "y": 90
+    },
+    "assembled=false,facing=south": {
+      "model": "create:clockwork/brass_propeller_bearing",
+      "y": 180
+    },
+    "assembled=true,facing=south": {
+      "model": "create:clockwork/brass_propeller_bearing",
+      "y": 180
+    },
+    "assembled=false,facing=west": {
+      "model": "create:clockwork/brass_propeller_bearing",
+      "y": 270
+    },
+    "assembled=true,facing=west": {
+      "model": "create:clockwork/brass_propeller_bearing",
+      "y": 270
+    },
+    "assembled=false,facing=up": {
+      "model": "create:clockwork/brass_propeller_bearing",
+      "x": 270
+    },
+    "assembled=true,facing=up": {
+      "model": "create:clockwork/brass_propeller_bearing",
+      "x": 270
+    },
+    "assembled=false,facing=down": {
+      "model": "create:clockwork/brass_propeller_bearing",
+      "x": 90
+    },
+    "assembled=true,facing=down": {
+      "model": "create:clockwork/brass_propeller_bearing",
+      "x": 90
+    }
+  }
+}

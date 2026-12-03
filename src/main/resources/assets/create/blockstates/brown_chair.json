@@ -1,0 +1,1886 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "south",
+        "corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "inverted_corner": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_corner",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_corner",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left_arm": "true",
+        "corner": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_left_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right_arm": "true",
+        "corner": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_right_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left_arm": "false",
+        "right_arm": "true",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left_arm": "false",
+        "right_arm": "true",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left_arm": "true",
+        "right_arm": "false",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left_arm": "true",
+        "right_arm": "false",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "corner": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "inverted_corner": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_corner",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_corner",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left_arm": "true",
+        "corner": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_left_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right_arm": "true",
+        "corner": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_right_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left_arm": "false",
+        "right_arm": "true",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left_arm": "false",
+        "right_arm": "true",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left_arm": "true",
+        "right_arm": "false",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left_arm": "true",
+        "right_arm": "false",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "corner": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "inverted_corner": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_corner"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_corner",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left_arm": "true",
+        "corner": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_left_arm"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right_arm": "true",
+        "corner": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_right_arm"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left_arm": "false",
+        "right_arm": "true",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left_arm": "false",
+        "right_arm": "true",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left_arm": "true",
+        "right_arm": "false",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left_arm": "true",
+        "right_arm": "false",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "corner": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "inverted_corner": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_base",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_corner",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_corner"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left_arm": "true",
+        "corner": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_left_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right_arm": "true",
+        "corner": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_right_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left_arm": "false",
+        "right_arm": "true",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left_arm": "false",
+        "right_arm": "true",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left_arm": "true",
+        "right_arm": "false",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left_arm": "true",
+        "right_arm": "false",
+        "corner": "true",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "back_flat": "false",
+        "forced_back_flat": "false",
+        "corner": "false",
+        "inverted_corner": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "back_flat": "true",
+        "forced_back_flat": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "false",
+        "right_arm": "true",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "corner": "true",
+        "left_arm": "true",
+        "right_arm": "false",
+        "inverted_corner": "false",
+        "forced_back_flat": "true",
+        "back_flat": "false"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/chair/brown_back_flat_trimmed_left",
+        "y": 90
+      }
+    }
+  ]
+}

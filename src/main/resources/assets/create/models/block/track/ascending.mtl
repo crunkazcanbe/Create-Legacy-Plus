@@ -1,0 +1,8 @@
+newmtl m_2
+map_Kd create:block/standard_track_mip
+
+newmtl m_1_0
+map_Kd create:block/standard_track
+
+newmtl none
+map_Kd create:block/standard_track

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "IAI"
+  ],
+  "key": {
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    }
+  },
+  "result": {
+    "item": "createaerodyne:booster_nose_cone",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "IHI"
+  ],
+  "key": {
+    "C": {
+      "item": "createaerodyne:booster_casing"
+    },
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "H": {
+      "item": "createaerodyne:thrust_chamber"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:booster_nozzle",
+    "count": 1
+  }
+}

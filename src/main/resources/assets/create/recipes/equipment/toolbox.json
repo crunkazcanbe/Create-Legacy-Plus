@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "SWS",
+    " L "
+  ],
+  "key": {
+    "C": {
+      "item": "create:cogwheel_small"
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "plateGold"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "chestWood"
+    },
+    "L": {
+      "type": "forge:ore_dict",
+      "ore": "leather"
+    }
+  },
+  "result": {
+    "item": "create:brown_toolbox",
+    "count": 1
+  }
+}

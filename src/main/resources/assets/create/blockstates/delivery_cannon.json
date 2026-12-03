@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:clockwork/delivery_cannon"
+    },
+    "facing=east": {
+      "model": "create:clockwork/delivery_cannon",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:clockwork/delivery_cannon",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:clockwork/delivery_cannon",
+      "y": 270
+    }
+  }
+}

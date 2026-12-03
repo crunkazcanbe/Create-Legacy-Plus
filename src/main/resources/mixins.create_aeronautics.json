@@ -1,0 +1,17 @@
+{
+  "required": false,
+  "compatibilityLevel": "JAVA_8",
+  "package": "nl.melonstudios.create.aeronautics.mixins",
+  "refmap": "refmap.create.json",
+  "target": "@env(DEFAULT)",
+  "injectors": { "defaultRequire": 0 },
+  "mixins": [
+    "MixinShipSpawnDetector",
+    "MixinWorldServerShipManager",
+    "MixinMoveBlocks"
+  ],
+  "client": [
+    "MixinShipTransformHandler"
+  ],
+  "server": []
+}

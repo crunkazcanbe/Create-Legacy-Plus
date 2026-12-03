@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "create:bitsnbobs/small_flanged_cogwheel"
+    },
+    "axis=x": {
+      "model": "create:bitsnbobs/small_flanged_cogwheel",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "create:bitsnbobs/small_flanged_cogwheel",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:clockwork/air_intake"
+    },
+    "facing=down": {
+      "model": "create:clockwork/air_intake",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:clockwork/air_intake",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "create:clockwork/air_intake",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:clockwork/air_intake",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "create:clockwork/air_intake",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

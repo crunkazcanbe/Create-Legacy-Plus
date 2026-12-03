@@ -1,0 +1,49 @@
+{
+	"textures": {
+		"particle": "create:block/gearbox",
+		"gearbox": "create:block/gearbox",
+		"casing": "create:block/gearbox_top"
+	},
+	"elements": [
+		{
+			"name": "outer",
+			"from": [0, 0, 0],
+			"to": [16, 16, 2],
+			"rotation": {"angle": 0, "axis": "x", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "rotation": 180, "texture": "#casing"},
+				"east": {"uv": [0, 14, 16, 16], "rotation": 270, "texture": "#gearbox"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#casing"},
+				"west": {"uv": [0, 14, 16, 16], "rotation": 90, "texture": "#gearbox"},
+				"up": {"uv": [0, 14, 16, 16], "rotation": 180, "texture": "#gearbox"},
+				"down": {"uv": [0, 14, 16, 16], "texture": "#gearbox"}
+			}
+		},
+		{
+			"name": "outer",
+			"from": [0, 0, 14],
+			"to": [16, 16, 16],
+			"rotation": {"angle": 0, "axis": "x", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "rotation": 180, "texture": "#casing"},
+				"east": {"uv": [0, 0, 16, 2], "rotation": 270, "texture": "#gearbox"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#casing"},
+				"west": {"uv": [0, 0, 16, 2], "rotation": 90, "texture": "#gearbox"},
+				"up": {"uv": [0, 0, 16, 2], "rotation": 180, "texture": "#gearbox"},
+				"down": {"uv": [0, 0, 16, 2], "texture": "#gearbox"}
+			}
+		},
+		{
+			"name": "inner",
+			"from": [2, 2, 2],
+			"to": [14, 14, 14],
+			"rotation": {"angle": 0, "axis": "x", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [2, 2, 14, 14], "rotation": 270, "texture": "#gearbox"},
+				"west": {"uv": [2, 2, 14, 14], "rotation": 90, "texture": "#gearbox"},
+				"up": {"uv": [2, 2, 14, 14], "rotation": 180, "texture": "#gearbox"},
+				"down": {"uv": [2, 2, 14, 14], "texture": "#gearbox"}
+			}
+		}
+	]
+}

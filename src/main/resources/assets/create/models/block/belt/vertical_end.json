@@ -1,0 +1,37 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"particle": "create:block/belt",
+		"belt": "create:block/belt"
+	},
+	"elements": [
+		{
+			"from": [4, 0, 1],
+			"to": [6, 16, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4, 0, 1]},
+			"faces": {
+				"north": {"uv": [15, 0, 16, 16], "texture": "#belt"},
+				"south": {"uv": [0, 0, 1, 16], "texture": "#belt"}
+			}
+		},
+		{
+			"from": [10, 0, 1],
+			"to": [12, 16, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10, 0, 1]},
+			"faces": {
+				"north": {"uv": [15, 0, 16, 16], "texture": "#belt"},
+				"south": {"uv": [0, 0, 1, 16], "texture": "#belt"}
+			}
+		},
+		{
+			"from": [6, 0, 1],
+			"to": [10, 2, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6, 0, 1]},
+			"faces": {
+				"north": {"uv": [15, 6, 16, 10], "rotation": 90, "texture": "#belt"},
+				"south": {"uv": [0, 6, 1, 10], "rotation": 90, "texture": "#belt"}
+			}
+		}
+	]
+}

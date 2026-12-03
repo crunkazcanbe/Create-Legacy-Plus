@@ -1,0 +1,87 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "cushion": "create:block/chair/brown_cushion",
+    "wood": "minecraft:blocks/planks_spruce",
+    "particle": "create:block/chair/brown_cushion"
+  },
+  "elements": [
+    {
+      "from": [
+        13,
+        7,
+        4
+      ],
+      "to": [
+        17.995,
+        12,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            4,
+            4.995,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#cushion",
+          "uv": [
+            1,
+            4,
+            12,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#cushion",
+          "uv": [
+            11.005,
+            4,
+            16,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#cushion",
+          "uv": [
+            4,
+            4,
+            15,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#cushion",
+          "uv": [
+            11.005,
+            4,
+            16,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#cushion",
+          "uv": [
+            11.005,
+            1,
+            16,
+            12
+          ]
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          15.5,
+          9.5,
+          9.5
+        ]
+      }
+    }
+  ]
+}

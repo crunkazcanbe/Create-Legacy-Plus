@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SSS",
+    "IRI"
+  ],
+  "key": {
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "slimeball"
+    },
+    "I": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    }
+  },
+  "result": {
+    "item": "create:grip_pad",
+    "count": 2
+  }
+}

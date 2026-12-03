@@ -1,0 +1,14 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "create:cogwheel_small"
+    },
+    {
+      "item": "create:duct"
+    }
+  ],
+  "result": {
+    "item": "create:pump_duct"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "createaerodyne:air_liquefier",
+      "x": 180
+    },
+    "facing=up": {
+      "model": "createaerodyne:air_liquefier"
+    },
+    "facing=north": {
+      "model": "createaerodyne:air_liquefier",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "createaerodyne:air_liquefier",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createaerodyne:air_liquefier",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createaerodyne:air_liquefier",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

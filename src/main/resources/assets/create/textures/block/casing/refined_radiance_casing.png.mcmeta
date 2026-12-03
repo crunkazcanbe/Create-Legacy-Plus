@@ -1,0 +1,10 @@
+{
+  "ctm": {
+    "ctm_version": 1,
+    "type": "CTM",
+    "layer": "SOLID",
+    "textures": [
+      "create:block/casing/refined_radiance_casing_ctm"
+    ]
+  }
+}

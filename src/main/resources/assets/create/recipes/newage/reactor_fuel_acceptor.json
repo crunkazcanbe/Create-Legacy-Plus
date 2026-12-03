@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CAC",
+    "CBC"
+  ],
+  "key": {
+    "A": {
+      "item": "create:funnel_andesite"
+    },
+    "B": {
+      "item": "create:funnel_brass"
+    },
+    "C": {
+      "item": "create:reactor_casing"
+    }
+  },
+  "result": {
+    "item": "create:reactor_fuel_acceptor"
+  }
+}

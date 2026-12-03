@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "create:aeronautics/hot_air_burner"
+    },
+    "lit=true": {
+      "model": "create:aeronautics/hot_air_burner_lit"
+    }
+  }
+}

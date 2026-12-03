@@ -1,0 +1,17 @@
+# Blender 4.1.1 MTL File: 'conveyor.blend'
+# www.blender.org
+
+newmtl axis
+map_Kd create:block/axis
+
+newmtl axis_top
+map_Kd create:block/axis_top
+
+newmtl bullwheel
+map_Kd create:block/bullwheel
+
+newmtl casing
+map_Kd create:block/conveyor_casing
+
+newmtl shadow
+map_Kd create:block/conveyor_port

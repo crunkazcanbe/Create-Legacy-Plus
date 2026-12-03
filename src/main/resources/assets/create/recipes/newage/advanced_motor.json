@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "ICS",
+    "NNN"
+  ],
+  "key": {
+    "C": {
+      "item": "create:casing",
+      "data": 2
+    },
+    "I": {
+      "item": "create:overcharged_iron"
+    },
+    "N": {
+      "type": "forge:ore_dict",
+      "ore": "nuggetGold"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create:advanced_motor"
+  }
+}

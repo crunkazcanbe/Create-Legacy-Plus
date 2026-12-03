@@ -1,0 +1,22 @@
+{
+ "forge_marker": 1,
+ "variants": {
+  "axis": {
+   "x": {
+    "model": "create:flywheel/flywheel.obj"
+   },
+   "y": {
+    "model": "create:flywheel/flywheel.obj"
+   },
+   "z": {
+    "model": "create:flywheel/flywheel.obj"
+   }
+  },
+  "inventory": [
+   {
+    "model": "create:flywheel/flywheel.obj",
+    "transform": "forge:default-block"
+   }
+  ]
+ }
+}

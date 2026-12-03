@@ -1,0 +1,4 @@
+{
+ "parent": "item/generated",
+ "textures": { "layer0": "create:block/deco/copycat_base" }
+}

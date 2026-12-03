@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " S ",
+    "NPN",
+    "DC "
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "N": {
+      "type": "forge:ore_dict",
+      "ore": "nuggetZinc"
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "D": {
+      "item": "create:duct"
+    },
+    "C": {
+      "item": "create:industrial_iron_block"
+    }
+  },
+  "result": {
+    "item": "create:extendon"
+  }
+}

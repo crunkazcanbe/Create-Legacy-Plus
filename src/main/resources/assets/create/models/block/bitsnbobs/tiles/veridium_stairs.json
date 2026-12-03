@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "create:block/tiles/veridium",
+    "top": "create:block/tiles/veridium",
+    "side": "create:block/tiles/veridium"
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "create:ladder/brass"
+  },
+  "facing=east": {
+   "model": "create:ladder/brass",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "create:ladder/brass",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "create:ladder/brass",
+   "y": 270
+  }
+ }
+}

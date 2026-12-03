@@ -1,0 +1,58 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "size": "small",
+    "shape": "double|double_connected"
+   },
+   "apply": {
+    "model": "create:steam_whistle/extension/small_double"
+   }
+  },
+  {
+   "when": {
+    "size": "small",
+    "shape": "double"
+   },
+   "apply": {
+    "model": "create:steam_whistle/extension/small_top_rim"
+   }
+  },
+  {
+   "when": {
+    "size": "medium",
+    "shape": "double|double_connected"
+   },
+   "apply": {
+    "model": "create:steam_whistle/extension/medium_double"
+   }
+  },
+  {
+   "when": {
+    "size": "medium",
+    "shape": "double"
+   },
+   "apply": {
+    "model": "create:steam_whistle/extension/medium_top_rim"
+   }
+  },
+  {
+   "when": {
+    "size": "large",
+    "shape": "double|double_connected"
+   },
+   "apply": {
+    "model": "create:steam_whistle/extension/large_double"
+   }
+  },
+  {
+   "when": {
+    "size": "large",
+    "shape": "double"
+   },
+   "apply": {
+    "model": "create:steam_whistle/extension/large_top_rim"
+   }
+  }
+ ]
+}

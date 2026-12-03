@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "create:clockwork/creative_gas_generator"
+    }
+  }
+}

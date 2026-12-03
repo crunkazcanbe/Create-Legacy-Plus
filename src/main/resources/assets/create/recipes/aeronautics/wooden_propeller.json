@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " P ",
+    "PSP",
+    " A "
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plankWood"
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "stickWood"
+    },
+    "A": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create:wooden_propeller"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "large=false": {
+      "model": "create:bitsnbobs/nixie/board"
+    },
+    "large=true": {
+      "model": "create:bitsnbobs/nixie/tube"
+    }
+  }
+}

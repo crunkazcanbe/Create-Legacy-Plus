@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:bitsnbobs/strut/cable_girder_strut"
+    },
+    "facing=down": {
+      "model": "create:bitsnbobs/strut/cable_girder_strut",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:bitsnbobs/strut/cable_girder_strut",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "create:bitsnbobs/strut/cable_girder_strut",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "create:bitsnbobs/strut/cable_girder_strut",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "create:bitsnbobs/strut/cable_girder_strut",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

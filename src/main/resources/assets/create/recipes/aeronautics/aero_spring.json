@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "P",
+    "I",
+    "P"
+  ],
+  "key": {
+    "P": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "I": {
+      "type": "forge:ore_dict",
+      "ore": "ingotIron"
+    }
+  },
+  "result": {
+    "item": "create:aero_spring",
+    "count": 2
+  }
+}

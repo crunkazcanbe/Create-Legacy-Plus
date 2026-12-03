@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    {
+      "item": "create:ingredient",
+      "data": 16
+    }
+  ],
+  "result": {
+    "item": "create:fluid_pipe",
+    "count": 4
+  }
+}

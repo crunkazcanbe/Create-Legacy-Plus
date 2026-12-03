@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BSB"
+  ],
+  "key": {
+    "B": {
+      "item": "create:ingredient",
+      "data": 23
+    },
+    "S": {
+      "item": "minecraft:sponge",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "create:absorber"
+  }
+}

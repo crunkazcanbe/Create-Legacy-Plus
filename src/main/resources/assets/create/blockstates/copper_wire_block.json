@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:newage/copper_wire_block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "create:newage/copper_wire_block"
+    },
+    "axis=z": {
+      "model": "create:newage/copper_wire_block",
+      "x": 90
+    }
+  }
+}

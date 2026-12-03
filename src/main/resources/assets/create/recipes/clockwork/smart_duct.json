@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "T",
+    "D",
+    "B"
+  ],
+  "key": {
+    "T": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "D": {
+      "item": "create:duct"
+    },
+    "B": {
+      "item": "create:ingredient",
+      "data": 23
+    }
+  },
+  "result": {
+    "item": "create:smart_duct"
+  }
+}

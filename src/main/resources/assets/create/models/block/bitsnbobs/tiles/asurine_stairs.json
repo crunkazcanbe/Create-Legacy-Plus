@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "create:block/tiles/asurine",
+    "top": "create:block/tiles/asurine",
+    "side": "create:block/tiles/asurine"
+  }
+}

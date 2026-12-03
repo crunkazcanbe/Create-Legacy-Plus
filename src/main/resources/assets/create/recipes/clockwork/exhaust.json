@@ -1,0 +1,14 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_bars"
+    },
+    {
+      "item": "create:duct"
+    }
+  ],
+  "result": {
+    "item": "create:exhaust"
+  }
+}

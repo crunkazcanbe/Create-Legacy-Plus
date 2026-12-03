@@ -1,0 +1,17 @@
+Create Legacy+ : Create Clockwork group (package nl.melonstudios.create.clockwork)
+
+This group contains code ported from Clockwork by the Valkyrien Skies team
+  https://github.com/ValkyrienSkies/Clockwork
+  Copyright (c) the Valkyrien Skies team and Clockwork contributors
+  Licensed under the Apache License, Version 2.0 (see LICENSE-Apache-2.0.txt in this folder).
+
+Ported parts (rewritten in Java for Minecraft 1.12.2 / Valkyrien Skies 1 "Rifted Valkyrium"):
+  flap bearing + smart flap bearing logic, the propeller-blade aerofoil polar and section force
+  (PropellerAerodynamics), blade controller / blade joining rules, gimbal bearing modes, the
+  Sterling engine efficiency and speed rules (GasEngineLogic), the Wanderwand joint tools.
+Changes: everything was translated from Kotlin/1.20 to Java/1.12; VS2 joints and wing physics
+were replaced by force pairs and our own per-block wing forces; pilot control of flaps, throttle
+on brass propellers and the heat-source rule of the Sterling engine are ours.
+
+Clockwork's assets (textures, models, sounds under src/main/resources/assets) are All Rights
+Reserved and are NOT included: every texture and model here is our own (tools/gen_clockwork.py).

@@ -1,0 +1,46 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/clockwork/copter_bearing_side",
+    "front": "create:block/clockwork/copter_bearing_front",
+    "back": "create:block/clockwork/copter_bearing_back",
+    "side_e": "create:block/clockwork/copter_bearing_side",
+    "side_w": "create:block/clockwork/copter_bearing_side",
+    "side_u": "create:block/clockwork/copter_bearing_side",
+    "side_d": "create:block/clockwork/copter_bearing_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        4
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#back"
+        },
+        "east": {
+          "texture": "#side_e"
+        },
+        "west": {
+          "texture": "#side_w"
+        },
+        "up": {
+          "texture": "#side_u"
+        },
+        "down": {
+          "texture": "#side_d"
+        }
+      }
+    }
+  ]
+}

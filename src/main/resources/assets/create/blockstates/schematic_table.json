@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:schematic_table/block",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "create:schematic_table/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:schematic_table/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:schematic_table/block",
+      "y": 270
+    }
+  }
+}

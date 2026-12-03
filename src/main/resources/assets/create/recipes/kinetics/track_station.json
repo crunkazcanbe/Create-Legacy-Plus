@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "B"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "B": {
+      "item": "create:casing",
+      "data": 3
+    }
+  },
+  "result": {
+    "item": "create:track_station"
+  }
+}

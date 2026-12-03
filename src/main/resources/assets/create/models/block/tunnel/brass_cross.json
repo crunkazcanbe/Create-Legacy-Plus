@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/tunnel/base_cross",
+  "textures": {
+    "side": "create:block/brass_casing",
+    "top": "create:block/brass_casing",
+    "window": "create:block/tunnel/brass_tunnel_window"
+  }
+}

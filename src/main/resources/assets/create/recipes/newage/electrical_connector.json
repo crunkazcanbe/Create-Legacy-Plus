@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AC",
+    "CA",
+    "AC"
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "nuggetCopper"
+    }
+  },
+  "result": {
+    "item": "create:electrical_connector",
+    "count": 2
+  }
+}

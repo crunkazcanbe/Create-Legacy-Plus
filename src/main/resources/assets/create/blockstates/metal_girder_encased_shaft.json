@@ -1,0 +1,37 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "axis": "z"
+   },
+   "apply": {
+    "model": "create:girder/encased_shaft_z"
+   }
+  },
+  {
+   "when": {
+    "axis": "x"
+   },
+   "apply": {
+    "model": "create:girder/encased_shaft_z",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "top": "true"
+   },
+   "apply": {
+    "model": "create:girder/top"
+   }
+  },
+  {
+   "when": {
+    "bottom": "true"
+   },
+   "apply": {
+    "model": "create:girder/bottom"
+   }
+  }
+ ]
+}

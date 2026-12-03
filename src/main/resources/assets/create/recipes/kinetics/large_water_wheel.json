@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PWP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:planks",
+      "data": 0
+    },
+    "W": {
+      "item": "create:water_wheel"
+    }
+  },
+  "result": {
+    "item": "create:large_water_wheel"
+  }
+}

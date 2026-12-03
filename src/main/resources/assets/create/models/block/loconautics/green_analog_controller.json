@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/loconautics/analog_controller",
+  "textures": {
+    "side": "create:block/loconautics/analog_controller_side_green",
+    "top": "create:block/loconautics/analog_controller_top_green"
+  }
+}

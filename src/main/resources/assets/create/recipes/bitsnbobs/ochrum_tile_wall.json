@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:tiles",
+      "data": 6
+    }
+  },
+  "result": {
+    "item": "create:ochrum_tile_wall",
+    "count": 6
+  }
+}

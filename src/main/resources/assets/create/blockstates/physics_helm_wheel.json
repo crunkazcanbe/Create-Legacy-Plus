@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:aeronautics/physics_helm_wheel"
+    },
+    "facing=east": {
+      "model": "create:aeronautics/physics_helm_wheel"
+    },
+    "facing=south": {
+      "model": "create:aeronautics/physics_helm_wheel"
+    },
+    "facing=west": {
+      "model": "create:aeronautics/physics_helm_wheel"
+    },
+    "facing=up": {
+      "model": "create:aeronautics/physics_helm_wheel"
+    },
+    "facing=down": {
+      "model": "create:aeronautics/physics_helm_wheel"
+    }
+  }
+}

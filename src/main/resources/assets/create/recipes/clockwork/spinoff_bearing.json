@@ -1,0 +1,29 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " T ",
+    "NSN",
+    " C "
+  ],
+  "key": {
+    "T": {
+      "item": "create:turntable"
+    },
+    "N": {
+      "item": "create:ingredient",
+      "data": 20
+    },
+    "S": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "create:spinoff_bearing",
+    "count": 2
+  }
+}

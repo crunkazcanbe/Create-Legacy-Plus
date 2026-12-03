@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " V ",
+    "KTK",
+    " D "
+  ],
+  "key": {
+    "V": {
+      "item": "create:valve_duct"
+    },
+    "K": {
+      "item": "minecraft:leather"
+    },
+    "T": {
+      "item": "create:gas_tank"
+    },
+    "D": {
+      "item": "create:duct"
+    }
+  },
+  "result": {
+    "item": "create:gas_backtank"
+  }
+}

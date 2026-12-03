@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    " C ",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "C": {
+      "item": "minecraft:wool",
+      "data": 32767
+    }
+  },
+  "result": {
+    "item": "create:nozzle"
+  }
+}

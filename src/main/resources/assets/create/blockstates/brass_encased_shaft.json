@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:encased_shaft/brass_x"
+    },
+    "axis=y": {
+      "model": "create:encased_shaft/brass_y"
+    },
+    "axis=z": {
+      "model": "create:encased_shaft/brass_z"
+    }
+  }
+}

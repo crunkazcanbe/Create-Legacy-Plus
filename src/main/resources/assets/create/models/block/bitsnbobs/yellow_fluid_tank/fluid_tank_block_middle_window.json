@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/fluid_tank/block_middle_window",
+  "textures": {
+    "1": "create:block/dyed/yellow_fluid_tank",
+    "3": "create:block/dyed/yellow_fluid_tank_window",
+    "particle": "create:block/dyed/yellow_fluid_tank"
+  }
+}

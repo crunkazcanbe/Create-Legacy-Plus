@@ -1,0 +1,92 @@
+{
+  "jet_loop": {
+    "category": "block",
+    "subtitle": "createaerodyne.subtitle.jet_loop",
+    "sounds": [
+      {
+        "name": "createaerodyne:jet_loop",
+        "stream": false
+      }
+    ]
+  },
+  "fan_loop": {
+    "category": "block",
+    "subtitle": "createaerodyne.subtitle.fan_loop",
+    "sounds": [
+      {
+        "name": "createaerodyne:fan_loop",
+        "stream": false
+      }
+    ]
+  },
+  "afterburner_loop": {
+    "category": "block",
+    "subtitle": "createaerodyne.subtitle.afterburner_loop",
+    "sounds": [
+      {
+        "name": "createaerodyne:afterburner_loop",
+        "stream": false
+      }
+    ]
+  },
+  "rocket_loop": {
+    "category": "block",
+    "subtitle": "createaerodyne.subtitle.rocket_loop",
+    "sounds": [
+      {
+        "name": "createaerodyne:rocket_loop",
+        "stream": false
+      }
+    ]
+  },
+  "beam_loop": {
+    "category": "block",
+    "subtitle": "createaerodyne.subtitle.beam_loop",
+    "sounds": [
+      {
+        "name": "createaerodyne:beam_loop",
+        "stream": false
+      }
+    ]
+  },
+  "rcs_puff": {
+    "category": "block",
+    "subtitle": "createaerodyne.subtitle.rcs_puff",
+    "sounds": [
+      {
+        "name": "createaerodyne:rcs_puff",
+        "stream": false
+      }
+    ]
+  },
+  "ignite": {
+    "category": "block",
+    "subtitle": "createaerodyne.subtitle.ignite",
+    "sounds": [
+      {
+        "name": "createaerodyne:ignite",
+        "stream": false
+      }
+    ]
+  },
+  "spool_down": {
+    "category": "block",
+    "subtitle": "createaerodyne.subtitle.spool_down",
+    "sounds": [
+      {
+        "name": "createaerodyne:spool_down",
+        "stream": false
+      }
+    ]
+  },
+  "booster_loop": {
+    "category": "block",
+    "subtitle": "createaerodyne.subtitle.booster_loop",
+    "sounds": [
+      {
+        "name": "createaerodyne:booster_loop",
+        "stream": false
+      }
+    ]
+  }
+}

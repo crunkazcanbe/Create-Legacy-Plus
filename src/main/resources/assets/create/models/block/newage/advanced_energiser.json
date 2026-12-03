@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/newage/energiser",
+  "textures": {
+    "all": "create:block/newage/advanced_energiser"
+  }
+}

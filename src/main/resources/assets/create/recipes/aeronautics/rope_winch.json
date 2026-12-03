@@ -1,0 +1,31 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PSP",
+    "LAL",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plankWood"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "L": {
+      "item": "minecraft:lead"
+    },
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "create:rope_winch"
+  }
+}

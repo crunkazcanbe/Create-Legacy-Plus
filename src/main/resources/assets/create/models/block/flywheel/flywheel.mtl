@@ -1,0 +1,8 @@
+newmtl m_0
+map_Kd create:block/flywheel
+
+newmtl m_1
+map_Kd create:block/axis
+
+newmtl m_2
+map_Kd create:block/axis_top

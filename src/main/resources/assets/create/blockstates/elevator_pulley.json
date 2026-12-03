@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:lp/elevator_pulley",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "create:lp/elevator_pulley",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:lp/elevator_pulley",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:lp/elevator_pulley",
+      "y": 270
+    }
+  }
+}

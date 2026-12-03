@@ -1,0 +1,8 @@
+{
+ "parent": "block/iron_bars_side_alt",
+ "textures": {
+  "particle": "create:block/deco/copper_bars",
+  "bars": "create:block/deco/copper_bars",
+  "edge": "create:block/deco/copper_bars"
+ }
+}

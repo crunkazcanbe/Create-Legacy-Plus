@@ -1,0 +1,43 @@
+{
+  "variants": {
+    "part=jet_rotor": {
+      "model": "createaerodyne:turbojet_rotor"
+    },
+    "part=fan_rotor": {
+      "model": "createaerodyne:turbofan_intake_rotor"
+    },
+    "part=vector_gimbal": {
+      "model": "createaerodyne:vector_nozzle_gimbal"
+    },
+    "part=ab_petals": {
+      "model": "createaerodyne:afterburner_petals"
+    },
+    "part=rocket_gimbal": {
+      "model": "createaerodyne:rocket_engine_gimbal"
+    },
+    "part=plume_jet": {
+      "model": "createaerodyne:plume_jet"
+    },
+    "part=plume_fan": {
+      "model": "createaerodyne:plume_fan"
+    },
+    "part=plume_rocket": {
+      "model": "createaerodyne:plume_rocket"
+    },
+    "part=plume_beam": {
+      "model": "createaerodyne:plume_beam"
+    },
+    "part=plume_rcs": {
+      "model": "createaerodyne:plume_rcs"
+    },
+    "part=controller_lever": {
+      "model": "createaerodyne:controller_lever"
+    },
+    "part=controller_stick": {
+      "model": "createaerodyne:controller_stick"
+    },
+    "part=controller_button": {
+      "model": "createaerodyne:controller_button"
+    }
+  }
+}

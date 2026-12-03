@@ -1,0 +1,8 @@
+{
+ "parent": "block/pane_noside",
+ "textures": {
+  "particle": "create:block/glass/framed_glass_tiles",
+  "pane": "create:block/glass/framed_glass_tiles",
+  "edge": "create:block/glass/tiled_glass_pane_edge"
+ }
+}

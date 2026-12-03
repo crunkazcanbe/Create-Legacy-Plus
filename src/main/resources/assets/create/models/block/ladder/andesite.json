@@ -1,0 +1,7 @@
+{
+ "parent": "block/ladder",
+ "textures": {
+  "particle": "create:block/deco/andesite_ladder",
+  "texture": "create:block/deco/andesite_ladder"
+ }
+}

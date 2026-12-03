@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    {
+      "item": "minecraft:stone_slab",
+      "data": 0
+    }
+  ],
+  "result": {
+    "item": "create:track",
+    "count": 4
+  }
+}

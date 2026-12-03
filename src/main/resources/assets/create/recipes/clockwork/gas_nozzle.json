@@ -1,0 +1,26 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "P P",
+    "SCS",
+    " D "
+  ],
+  "key": {
+    "P": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "C": {
+      "item": "create:industrial_iron_block"
+    },
+    "D": {
+      "item": "create:duct"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create:gas_nozzle"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "z"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/weathered_metal_girder_encased_shaft/girder_encased_shaft_z"
+      }
+    },
+    {
+      "when": {
+        "axis": "x"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/weathered_metal_girder_encased_shaft/girder_encased_shaft_z",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "top": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/weathered_metal_girder_encased_shaft/girder_top"
+      }
+    },
+    {
+      "when": {
+        "bottom": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/weathered_metal_girder_encased_shaft/girder_bottom"
+      }
+    }
+  ]
+}

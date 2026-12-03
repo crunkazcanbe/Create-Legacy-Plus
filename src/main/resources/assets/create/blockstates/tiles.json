@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "stone=andesite": {
+      "model": "create:bitsnbobs/tiles/andesite"
+    },
+    "stone=asurine": {
+      "model": "create:bitsnbobs/tiles/asurine"
+    },
+    "stone=crimsite": {
+      "model": "create:bitsnbobs/tiles/crimsite"
+    },
+    "stone=diorite": {
+      "model": "create:bitsnbobs/tiles/diorite"
+    },
+    "stone=granite": {
+      "model": "create:bitsnbobs/tiles/granite"
+    },
+    "stone=limestone": {
+      "model": "create:bitsnbobs/tiles/limestone"
+    },
+    "stone=ochrum": {
+      "model": "create:bitsnbobs/tiles/ochrum"
+    },
+    "stone=scorchia": {
+      "model": "create:bitsnbobs/tiles/scorchia"
+    },
+    "stone=scoria": {
+      "model": "create:bitsnbobs/tiles/scoria"
+    },
+    "stone=veridium": {
+      "model": "create:bitsnbobs/tiles/veridium"
+    }
+  }
+}

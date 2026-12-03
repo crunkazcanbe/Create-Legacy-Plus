@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:aeronautics/auger_shaft_blades"
+    },
+    "facing=east": {
+      "model": "create:aeronautics/auger_shaft_blades",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:aeronautics/auger_shaft_blades",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:aeronautics/auger_shaft_blades",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:aeronautics/auger_shaft_blades",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "create:aeronautics/auger_shaft_blades",
+      "x": 90
+    }
+  }
+}

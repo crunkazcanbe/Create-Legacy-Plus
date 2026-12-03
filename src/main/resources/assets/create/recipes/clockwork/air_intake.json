@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " I ",
+    "CDC",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "D": {
+      "item": "create:duct"
+    }
+  },
+  "result": {
+    "item": "create:air_intake"
+  }
+}

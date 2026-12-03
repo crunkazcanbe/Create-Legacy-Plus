@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "K"
+  ],
+  "key": {
+    "C": {
+      "item": "create:casing",
+      "data": 1
+    },
+    "K": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "result": {
+    "item": "create:spout"
+  }
+}

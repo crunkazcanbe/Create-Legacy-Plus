@@ -1,0 +1,8 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "bottom": "create:block/tiles/granite",
+    "top": "create:block/tiles/granite",
+    "side": "create:block/tiles/granite"
+  }
+}

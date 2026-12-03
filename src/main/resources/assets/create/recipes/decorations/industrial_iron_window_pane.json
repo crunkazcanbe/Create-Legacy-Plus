@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "create:window_iron",
+      "data": 1
+    }
+  },
+  "result": {
+    "item": "create:industrial_iron_window_pane",
+    "count": 16
+  }
+}

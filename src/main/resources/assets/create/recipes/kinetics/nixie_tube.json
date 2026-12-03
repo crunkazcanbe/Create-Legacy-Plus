@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    {
+      "item": "minecraft:glass_pane"
+    }
+  ],
+  "result": {
+    "item": "create:nixie_tube",
+    "count": 2
+  }
+}

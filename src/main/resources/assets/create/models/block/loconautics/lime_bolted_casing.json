@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "create:block/loconautics/bolted_casing_lime"
+  }
+}

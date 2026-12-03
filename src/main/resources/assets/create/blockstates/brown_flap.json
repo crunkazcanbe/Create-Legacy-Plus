@@ -1,0 +1,148 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "x"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_dyed_x"
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "n": "false",
+        "w": "false"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_cap_x_nw"
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "n": "false",
+        "e": "false"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_cap_x_ne"
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "s": "false",
+        "w": "false"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_cap_x_sw"
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "s": "false",
+        "e": "false"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_cap_x_se"
+      }
+    },
+    {
+      "when": {
+        "axis": "y"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_dyed_y"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "n": "false",
+        "w": "false"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_cap_y_nw"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "n": "false",
+        "e": "false"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_cap_y_ne"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "s": "false",
+        "w": "false"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_cap_y_sw"
+      }
+    },
+    {
+      "when": {
+        "axis": "y",
+        "s": "false",
+        "e": "false"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_cap_y_se"
+      }
+    },
+    {
+      "when": {
+        "axis": "z"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_dyed_z"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "n": "false",
+        "w": "false"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_cap_z_nw"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "n": "false",
+        "e": "false"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_cap_z_ne"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "s": "false",
+        "w": "false"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_cap_z_sw"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "s": "false",
+        "e": "false"
+      },
+      "apply": {
+        "model": "create:clockwork/flap_cap_z_se"
+      }
+    }
+  ]
+}

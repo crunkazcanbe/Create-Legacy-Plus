@@ -1,0 +1,10 @@
+{
+  "ctm": {
+    "ctm_version": 1,
+    "type": "CTM",
+    "layer": "CUTOUT",
+    "textures": [
+      "create:block/glass/window_industrial_rusty_ctm"
+    ]
+  }
+}

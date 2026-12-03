@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BMB",
+    "C C",
+    "SCS"
+  ],
+  "key": {
+    "B": {
+      "item": "create:ingredient",
+      "data": 23
+    },
+    "M": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "C": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "S": {
+      "item": "create:ingredient",
+      "data": 6
+    }
+  },
+  "result": {
+    "item": "createaerodyne:vectoring_nozzle",
+    "count": 1
+  }
+}

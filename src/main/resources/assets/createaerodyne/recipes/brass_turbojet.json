@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "STC",
+    "TBT",
+    "SHS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "T": {
+      "item": "createaerodyne:turbine_blade"
+    },
+    "C": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "B": {
+      "item": "create:casing",
+      "data": 2
+    },
+    "H": {
+      "item": "createaerodyne:thrust_chamber"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:brass_turbojet",
+    "count": 1
+  }
+}

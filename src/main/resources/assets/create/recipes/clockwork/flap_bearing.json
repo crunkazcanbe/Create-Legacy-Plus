@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "H",
+    "A",
+    "S"
+  ],
+  "key": {
+    "H": {
+      "item": "create:copper_valve_handle"
+    },
+    "A": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "S": {
+      "item": "create:ingredient",
+      "data": 24
+    }
+  },
+  "result": {
+    "item": "create:flap_bearing"
+  }
+}

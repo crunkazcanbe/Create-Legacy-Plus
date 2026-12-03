@@ -1,0 +1,38 @@
+{
+  "ctm": {
+    "ctm_version": 1,
+    "type": "CTM",
+    "layer": "SOLID",
+    "textures": [
+      "create:block/casing/casing_brass_ctm"
+    ],
+    "extra": {
+      "connect_to": [
+        {
+          "block": "create:casing",
+          "predicate": {
+            "variant": "brass"
+          }
+        },
+        {
+          "block": "create:crafter"
+        },
+        {
+          "block": "create:brass_encased_shaft"
+        },
+        {
+          "block": "create:brass_encased_cogwheel"
+        },
+        {
+          "block": "create:brass_encased_large_cogwheel"
+        },
+        {
+          "block": "create:brass_encased_flanged_cogwheel"
+        },
+        {
+          "block": "create:brass_encased_large_flanged_cogwheel"
+        }
+      ]
+    }
+  }
+}

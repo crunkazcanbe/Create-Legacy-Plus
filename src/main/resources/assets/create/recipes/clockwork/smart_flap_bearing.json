@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "LAL",
+    " B "
+  ],
+  "key": {
+    "L": {
+      "item": "create:ingredient",
+      "data": 11
+    },
+    "A": {
+      "item": "create:flap_bearing"
+    },
+    "B": {
+      "item": "create:ingredient",
+      "data": 23
+    }
+  },
+  "result": {
+    "item": "create:smart_flap_bearing"
+  }
+}

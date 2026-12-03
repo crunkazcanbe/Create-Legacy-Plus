@@ -1,0 +1,77 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/clipboard",
+    "board": "create:block/clipboard"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        15
+      ],
+      "to": [
+        14,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#board",
+          "uv": [
+            2,
+            0,
+            14,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#board",
+          "uv": [
+            2,
+            0,
+            14,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#board",
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#board",
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#board",
+          "uv": [
+            0,
+            15,
+            1,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#board",
+          "uv": [
+            0,
+            15,
+            1,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

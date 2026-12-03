@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:clockwork/pump_duct"
+    },
+    "facing=east": {
+      "model": "create:clockwork/pump_duct",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:clockwork/pump_duct",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:clockwork/pump_duct",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:clockwork/pump_duct",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "create:clockwork/pump_duct",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "createaerodyne:turbofan_intake",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "createaerodyne:turbofan_intake",
+      "x": 270
+    },
+    "facing=north": {
+      "model": "createaerodyne:turbofan_intake"
+    },
+    "facing=south": {
+      "model": "createaerodyne:turbofan_intake",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createaerodyne:turbofan_intake",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createaerodyne:turbofan_intake",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/connection/north",
+  "textures": {
+    "0": "create:block/dyed/light_blue_pipes",
+    "particle": "create:block/dyed/light_blue_pipes"
+  }
+}

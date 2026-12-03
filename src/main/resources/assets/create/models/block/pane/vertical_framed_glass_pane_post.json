@@ -1,0 +1,8 @@
+{
+ "parent": "block/pane_post",
+ "textures": {
+  "particle": "create:block/glass/framed_glass_vertical",
+  "pane": "create:block/glass/framed_glass_vertical",
+  "edge": "create:block/glass/vertical_framed_glass_pane_edge"
+ }
+}

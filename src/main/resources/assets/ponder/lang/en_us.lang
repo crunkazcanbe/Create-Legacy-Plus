@@ -1,0 +1,9 @@
+ponder.itemTooltip=Hold [%s] to Ponder
+ponder.title=Pondering about...
+ponder.ui.identify=Identify
+ponder.ui.previous=Previous Scene
+ponder.ui.next=Next Scene
+ponder.ui.close=Close
+ponder.ui.replay=Replay
+ponder.ui.slow_text=Comfy Reading
+ponder.ui.identify_mode=Identify mode active.\nUnpause with [%s]

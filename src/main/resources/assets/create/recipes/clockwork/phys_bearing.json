@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "T",
+    "M",
+    "C"
+  ],
+  "key": {
+    "T": {
+      "item": "create:turntable"
+    },
+    "M": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "create:phys_bearing"
+  }
+}

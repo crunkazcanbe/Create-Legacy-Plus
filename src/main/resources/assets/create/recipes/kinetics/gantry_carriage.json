@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P",
+    "C",
+    "G"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:wooden_slab",
+      "data": 0
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "G": {
+      "item": "create:cogwheel_small"
+    }
+  },
+  "result": {
+    "item": "create:gantry_carriage"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "GGG",
+    "III"
+  ],
+  "key": {
+    "G": {
+      "item": "create:overcharged_gold"
+    },
+    "I": {
+      "item": "create:overcharged_iron"
+    }
+  },
+  "result": {
+    "item": "create:layered_magnet",
+    "count": 4
+  }
+}

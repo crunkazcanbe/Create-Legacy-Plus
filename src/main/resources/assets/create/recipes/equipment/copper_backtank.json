@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AGA",
+    "PBP",
+    " P "
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "G": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "type": "forge:ore_dict",
+      "ore": "blockCopper"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "ingotCopper"
+    }
+  },
+  "result": {
+    "item": "create:copper_backtank",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "create:block/loconautics/turntable_top",
+    "side": "create:block/loconautics/industrial_bolted_casing",
+    "bottom": "create:block/loconautics/industrial_bolted_casing"
+  }
+}

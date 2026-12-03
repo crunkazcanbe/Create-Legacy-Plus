@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:cogwheel_large"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "nuggetIron"
+    }
+  ],
+  "result": {
+    "item": "create:large_flanged_cogwheel"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "S"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:stone_button"
+    },
+    "S": {
+      "item": "create:metal",
+      "data": 1
+    }
+  },
+  "result": {
+    "item": "create:desk_bell"
+  }
+}

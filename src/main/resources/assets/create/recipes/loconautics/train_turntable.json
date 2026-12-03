@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "valkyrienskies"
+    }
+  ],
+  "pattern": [
+    "SSS",
+    "CPC",
+    "III"
+  ],
+  "key": {
+    "S": {
+      "item": "create:industrial_iron_sheet"
+    },
+    "C": {
+      "item": "create:cogwheel_large"
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "I": {
+      "type": "forge:ore_dict",
+      "ore": "ingotIron"
+    }
+  },
+  "result": {
+    "item": "create:train_turntable"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:lp/nozzle"
+    },
+    "facing=down": {
+      "model": "create:lp/nozzle",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:lp/nozzle",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "create:lp/nozzle",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:lp/nozzle",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:lp/nozzle",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

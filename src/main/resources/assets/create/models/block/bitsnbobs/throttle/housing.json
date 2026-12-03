@@ -1,0 +1,117 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "body": "create:block/throttle_lever_body",
+    "handle": "create:block/throttle_lever_handle",
+    "particle": "create:block/throttle_lever_body"
+  },
+  "elements": [
+    {
+      "from": [
+        2.75,
+        0,
+        0.275
+      ],
+      "to": [
+        13.25,
+        1,
+        15.725
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "south": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        },
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        1,
+        1
+      ],
+      "to": [
+        13,
+        9,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "south": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        },
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        2.75,
+        1,
+        0.275
+      ],
+      "to": [
+        13.25,
+        9.5,
+        15.725
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body"
+        },
+        "south": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        3.125,
+        1,
+        4
+      ],
+      "to": [
+        12.875,
+        7.978,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

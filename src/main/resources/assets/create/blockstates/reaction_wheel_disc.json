@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:clockwork/reaction_wheel_disc"
+    },
+    "facing=east": {
+      "model": "create:clockwork/reaction_wheel_disc",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:clockwork/reaction_wheel_disc",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:clockwork/reaction_wheel_disc",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:clockwork/reaction_wheel_disc",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "create:clockwork/reaction_wheel_disc",
+      "x": 90
+    }
+  }
+}

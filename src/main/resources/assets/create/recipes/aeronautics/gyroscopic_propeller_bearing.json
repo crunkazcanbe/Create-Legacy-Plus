@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M",
+    "B"
+  ],
+  "key": {
+    "M": {
+      "item": "create:gyro_mechanism"
+    },
+    "B": {
+      "item": "create:propeller_bearing"
+    }
+  },
+  "result": {
+    "item": "create:gyroscopic_propeller_bearing"
+  }
+}

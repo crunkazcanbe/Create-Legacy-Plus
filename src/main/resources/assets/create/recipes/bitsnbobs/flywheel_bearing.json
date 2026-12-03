@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "ACA",
+    " G "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:wooden_slab",
+      "data": 32767
+    },
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 2
+    },
+    "G": {
+      "item": "create:cogwheel_large"
+    }
+  },
+  "result": {
+    "item": "create:flywheel_bearing"
+  }
+}

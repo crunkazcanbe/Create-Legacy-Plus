@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:overcharged_diamond_wire_block"
+    }
+  ],
+  "result": {
+    "item": "create:overcharged_diamond_wire",
+    "count": 4
+  }
+}

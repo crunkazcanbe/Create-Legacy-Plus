@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "axis=x,open=true": {
+      "model": "create:clockwork/valve_duct_open",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,open=false": {
+      "model": "create:clockwork/valve_duct_closed",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,open=true": {
+      "model": "create:clockwork/valve_duct_open"
+    },
+    "axis=y,open=false": {
+      "model": "create:clockwork/valve_duct_closed"
+    },
+    "axis=z,open=true": {
+      "model": "create:clockwork/valve_duct_open",
+      "x": 90
+    },
+    "axis=z,open=false": {
+      "model": "create:clockwork/valve_duct_closed",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:portable_storage_interface/psi"
+    },
+    "facing=down": {
+      "model": "create:portable_storage_interface/psi",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:portable_storage_interface/psi",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "create:portable_storage_interface/psi",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:portable_storage_interface/psi",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:portable_storage_interface/psi",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

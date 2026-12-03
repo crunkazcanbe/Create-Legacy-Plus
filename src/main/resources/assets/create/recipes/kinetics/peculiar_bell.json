@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "create:metal",
+      "data": 3
+    }
+  },
+  "result": {
+    "item": "create:peculiar_bell"
+  }
+}

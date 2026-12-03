@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "H"
+  ],
+  "key": {
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "H": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "item": "create:portable_storage_interface"
+  }
+}

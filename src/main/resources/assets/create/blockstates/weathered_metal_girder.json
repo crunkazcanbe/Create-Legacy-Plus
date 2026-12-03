@@ -1,0 +1,47 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "y"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/weathered_metal_girder/girder_pole"
+      }
+    },
+    {
+      "when": {
+        "x": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/weathered_metal_girder/girder_beam_x"
+      }
+    },
+    {
+      "when": {
+        "z": "true"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/weathered_metal_girder/girder_beam_x",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "top": "true",
+        "axis": "x|z"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/weathered_metal_girder/girder_top"
+      }
+    },
+    {
+      "when": {
+        "bottom": "true",
+        "axis": "x|z"
+      },
+      "apply": {
+        "model": "create:bitsnbobs/weathered_metal_girder/girder_bottom"
+      }
+    }
+  ]
+}

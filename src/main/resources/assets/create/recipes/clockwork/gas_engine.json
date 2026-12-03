@@ -1,0 +1,14 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "create:duct"
+    }
+  ],
+  "result": {
+    "item": "create:gas_engine"
+  }
+}

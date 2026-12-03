@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["CC", "CC"], "key": {"C": {"item": "create:train_sliding_door"}}, "result": {"item": "create:train_trapdoor", "count": 2}}

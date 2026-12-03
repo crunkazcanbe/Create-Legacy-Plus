@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/fluid_tank/block_single_window",
+  "textures": {
+    "0": "create:block/dyed/magenta_fluid_tank_top",
+    "1": "create:block/dyed/magenta_fluid_tank",
+    "4": "create:block/dyed/magenta_fluid_tank_inner",
+    "5": "create:block/dyed/magenta_fluid_tank_window_single",
+    "particle": "create:block/dyed/magenta_fluid_tank"
+  }
+}

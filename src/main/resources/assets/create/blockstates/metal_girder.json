@@ -1,0 +1,47 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "axis": "y"
+   },
+   "apply": {
+    "model": "create:girder/pole"
+   }
+  },
+  {
+   "when": {
+    "x": "true"
+   },
+   "apply": {
+    "model": "create:girder/beam_x"
+   }
+  },
+  {
+   "when": {
+    "z": "true"
+   },
+   "apply": {
+    "model": "create:girder/beam_x",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "top": "true",
+    "axis": "x|z"
+   },
+   "apply": {
+    "model": "create:girder/top"
+   }
+  },
+  {
+   "when": {
+    "bottom": "true",
+    "axis": "x|z"
+   },
+   "apply": {
+    "model": "create:girder/bottom"
+   }
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "I I",
+    "HRH",
+    "PMP"
+  ],
+  "key": {
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "H": {
+      "item": "create:ingredient",
+      "data": 9
+    },
+    "R": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "M": {
+      "item": "create:mechanical_pump"
+    }
+  },
+  "result": {
+    "item": "create:gravitron"
+  }
+}

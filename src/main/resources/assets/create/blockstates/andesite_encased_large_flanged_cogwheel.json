@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "axis=x,bottom_shaft=false,top_shaft=false": {
+      "model": "create:encased_cogwheel/andesite_nn",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=false,top_shaft=true": {
+      "model": "create:encased_cogwheel/andesite_tn",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=true,top_shaft=false": {
+      "model": "create:encased_cogwheel/andesite_nb",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,bottom_shaft=true,top_shaft=true": {
+      "model": "create:encased_cogwheel/andesite_tb",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,bottom_shaft=false,top_shaft=false": {
+      "model": "create:encased_cogwheel/andesite_nn"
+    },
+    "axis=y,bottom_shaft=false,top_shaft=true": {
+      "model": "create:encased_cogwheel/andesite_tn"
+    },
+    "axis=y,bottom_shaft=true,top_shaft=false": {
+      "model": "create:encased_cogwheel/andesite_nb"
+    },
+    "axis=y,bottom_shaft=true,top_shaft=true": {
+      "model": "create:encased_cogwheel/andesite_tb"
+    },
+    "axis=z,bottom_shaft=false,top_shaft=false": {
+      "model": "create:encased_cogwheel/andesite_nn",
+      "x": 270
+    },
+    "axis=z,bottom_shaft=false,top_shaft=true": {
+      "model": "create:encased_cogwheel/andesite_tn",
+      "x": 270
+    },
+    "axis=z,bottom_shaft=true,top_shaft=false": {
+      "model": "create:encased_cogwheel/andesite_nb",
+      "x": 270
+    },
+    "axis=z,bottom_shaft=true,top_shaft=true": {
+      "model": "create:encased_cogwheel/andesite_tb",
+      "x": 270
+    }
+  }
+}

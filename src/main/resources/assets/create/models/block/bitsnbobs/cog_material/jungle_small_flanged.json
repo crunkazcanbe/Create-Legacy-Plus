@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/bitsnbobs/small_flanged_cogwheel",
+  "textures": {
+    "planks": "minecraft:blocks/planks_jungle",
+    "end": "create:block/cog_material/jungle_flanged_top",
+    "particle": "minecraft:blocks/planks_jungle"
+  }
+}

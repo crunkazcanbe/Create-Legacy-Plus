@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " T ",
+    "DCD",
+    "KPK"
+  ],
+  "key": {
+    "P": {
+      "item": "create:ingredient",
+      "data": 7
+    },
+    "T": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "K": {
+      "item": "minecraft:leather"
+    },
+    "C": {
+      "item": "create:industrial_iron_block"
+    },
+    "D": {
+      "item": "create:duct"
+    }
+  },
+  "result": {
+    "item": "create:gas_crafter"
+  }
+}

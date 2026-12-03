@@ -1,0 +1,26 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SDS",
+    "TCT",
+    "SDS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "D": {
+      "item": "create:duct"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "C": {
+      "item": "create:industrial_iron_block"
+    }
+  },
+  "result": {
+    "item": "create:gas_tank"
+  }
+}

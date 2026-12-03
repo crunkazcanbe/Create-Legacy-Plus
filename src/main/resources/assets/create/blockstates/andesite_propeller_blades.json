@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:aeronautics/andesite_propeller_blades"
+    },
+    "facing=east": {
+      "model": "create:aeronautics/andesite_propeller_blades",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:aeronautics/andesite_propeller_blades",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:aeronautics/andesite_propeller_blades",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:aeronautics/andesite_propeller_blades",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "create:aeronautics/andesite_propeller_blades",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=up,powered=false": {
+      "model": "create:lp/repackager"
+    },
+    "facing=up,powered=true": {
+      "model": "create:lp/repackager"
+    },
+    "facing=down,powered=false": {
+      "model": "create:lp/repackager"
+    },
+    "facing=down,powered=true": {
+      "model": "create:lp/repackager"
+    },
+    "facing=north,powered=false": {
+      "model": "create:lp/repackager"
+    },
+    "facing=north,powered=true": {
+      "model": "create:lp/repackager"
+    },
+    "facing=east,powered=false": {
+      "model": "create:lp/repackager"
+    },
+    "facing=east,powered=true": {
+      "model": "create:lp/repackager"
+    },
+    "facing=south,powered=false": {
+      "model": "create:lp/repackager"
+    },
+    "facing=south,powered=true": {
+      "model": "create:lp/repackager"
+    },
+    "facing=west,powered=false": {
+      "model": "create:lp/repackager"
+    },
+    "facing=west,powered=true": {
+      "model": "create:lp/repackager"
+    }
+  }
+}

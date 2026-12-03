@@ -1,0 +1,28 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " D ",
+    "BMB",
+    " H "
+  ],
+  "key": {
+    "D": {
+      "item": "create:drill"
+    },
+    "B": {
+      "item": "create:ingredient",
+      "data": 23
+    },
+    "M": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "H": {
+      "item": "create:ingredient",
+      "data": 9
+    }
+  },
+  "result": {
+    "item": "create:handheld_drill"
+  }
+}

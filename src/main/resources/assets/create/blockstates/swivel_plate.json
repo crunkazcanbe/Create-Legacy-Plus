@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:aeronautics/swivel_plate"
+    },
+    "facing=down": {
+      "model": "create:aeronautics/swivel_plate",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:aeronautics/swivel_plate",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "create:aeronautics/swivel_plate",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:aeronautics/swivel_plate",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:aeronautics/swivel_plate",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

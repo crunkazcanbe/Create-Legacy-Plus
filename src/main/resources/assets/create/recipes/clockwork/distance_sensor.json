@@ -1,0 +1,14 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "create:content_observer"
+    },
+    {
+      "item": "create:goggles"
+    }
+  ],
+  "result": {
+    "item": "create:distance_sensor"
+  }
+}

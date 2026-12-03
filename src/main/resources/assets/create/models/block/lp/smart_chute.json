@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "create:block/brass_casing",
+    "north": "create:block/lp/smart_chute_side",
+    "south": "create:block/lp/smart_chute_side",
+    "east": "create:block/lp/smart_chute_side",
+    "west": "create:block/lp/smart_chute_side",
+    "up": "create:block/lp/smart_chute_top",
+    "down": "create:block/lp/smart_chute_top"
+  }
+}

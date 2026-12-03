@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BPB",
+    "PKP",
+    " A "
+  ],
+  "key": {
+    "B": {
+      "item": "create:ingredient",
+      "data": 23
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "K": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "A": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:rcs_thruster",
+    "count": 1
+  }
+}

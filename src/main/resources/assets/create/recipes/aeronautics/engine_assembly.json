@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CAC",
+    "SGS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "G": {
+      "item": "create:cogwheel_small"
+    }
+  },
+  "result": {
+    "item": "create:engine_assembly"
+  }
+}

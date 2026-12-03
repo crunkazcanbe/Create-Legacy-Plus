@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "R",
+    "B",
+    "I"
+  ],
+  "key": {
+    "R": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "B": {
+      "item": "create:casing",
+      "data": 2
+    },
+    "I": {
+      "item": "minecraft:observer"
+    }
+  },
+  "result": {
+    "item": "create:content_observer"
+  }
+}

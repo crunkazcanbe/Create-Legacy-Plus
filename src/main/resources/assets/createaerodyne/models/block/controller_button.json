@@ -1,0 +1,77 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "knob_red": "createaerodyne:blocks/knob_red",
+    "particle": "createaerodyne:blocks/knob_red"
+  },
+  "elements": [
+    {
+      "from": [
+        11.2,
+        14.8,
+        11.2
+      ],
+      "to": [
+        11.8,
+        15.3,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#knob_red"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#knob_red"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#knob_red"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#knob_red"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#knob_red"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#knob_red"
+        }
+      }
+    }
+  ]
+}

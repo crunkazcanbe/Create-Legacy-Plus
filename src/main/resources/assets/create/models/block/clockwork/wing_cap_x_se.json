@@ -1,0 +1,44 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/clockwork/wing_top",
+    "top": "create:block/clockwork/wing_top",
+    "bottom": "create:block/clockwork/wing_bottom",
+    "edge": "create:block/clockwork/wing_edge",
+    "cap": "create:block/clockwork/wing_cap"
+  },
+  "elements": [
+    {
+      "from": [
+        5.5,
+        13,
+        13
+      ],
+      "to": [
+        10.5,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cap"
+        },
+        "south": {
+          "texture": "#cap"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    }
+  ]
+}

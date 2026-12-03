@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "valkyrienskies"
+    }
+  ],
+  "pattern": [
+    "SPS",
+    " B "
+  ],
+  "key": {
+    "S": {
+      "item": "create:industrial_iron_sheet"
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "B": {
+      "item": "create:small_bogey"
+    }
+  },
+  "result": {
+    "item": "create:physics_bogey"
+  }
+}

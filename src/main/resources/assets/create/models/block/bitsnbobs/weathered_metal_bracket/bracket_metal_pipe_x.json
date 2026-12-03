@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/bracket/metal_pipe_x",
+  "textures": {
+    "particle": "create:block/deco/weathered_metal_bracket",
+    "0": "create:block/deco/weathered_metal_bracket"
+  }
+}

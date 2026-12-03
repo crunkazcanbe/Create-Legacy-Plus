@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " L ",
+    "LDL",
+    " S "
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "D": {
+      "item": "create:duct"
+    },
+    "S": {
+      "item": "create:ingredient",
+      "data": 24
+    }
+  },
+  "result": {
+    "item": "create:extendon_hose",
+    "count": 2
+  }
+}

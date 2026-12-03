@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " K ",
+    "NPN",
+    "DC "
+  ],
+  "key": {
+    "P": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "N": {
+      "item": "create:ingredient",
+      "data": 20
+    },
+    "K": {
+      "item": "minecraft:leather"
+    },
+    "C": {
+      "item": "create:industrial_iron_block"
+    },
+    "D": {
+      "item": "create:duct"
+    }
+  },
+  "result": {
+    "item": "create:hose_port"
+  }
+}

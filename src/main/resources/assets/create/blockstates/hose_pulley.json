@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:hose_pulley/block"
+    },
+    "facing=east": {
+      "model": "create:hose_pulley/block",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:hose_pulley/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:hose_pulley/block",
+      "y": 270
+    }
+  }
+}

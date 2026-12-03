@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/newage/heater",
+  "textures": {
+    "top": "create:block/newage/heater_top_2"
+  }
+}

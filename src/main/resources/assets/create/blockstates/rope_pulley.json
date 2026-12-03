@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "create:rope_pulley/block", "y": 90}, "facing=south": {"model": "create:rope_pulley/block", "y": 90}, "facing=east": {"model": "create:rope_pulley/block"}, "facing=west": {"model": "create:rope_pulley/block"}}}

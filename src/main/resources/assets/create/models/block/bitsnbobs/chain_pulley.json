@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/rope_pulley/block",
+  "textures": {
+    "1": "create:block/chain_pulley"
+  }
+}

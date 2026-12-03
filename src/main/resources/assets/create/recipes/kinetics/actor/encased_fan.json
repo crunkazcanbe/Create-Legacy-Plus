@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:casing",
+      "data": 0
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "propeller"
+    }
+  ],
+  "result": {
+    "item": "create:encased_fan"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "C",
+    "P"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:slime_ball"
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 13
+    }
+  },
+  "result": {
+    "item": "create:package_frogport"
+  }
+}

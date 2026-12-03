@@ -1,0 +1,23 @@
+{
+  "ctm": {
+    "ctm_version": 1,
+    "type": "CTM",
+    "layer": "SOLID",
+    "textures": [
+      "create:block/casing/casing_copper_ctm"
+    ],
+    "extra": {
+      "connect_to": [
+        {
+          "block": "create:casing",
+          "predicate": {
+            "variant": "copper"
+          }
+        },
+        {
+          "block": "create:encased_fluid_pipe"
+        }
+      ]
+    }
+  }
+}

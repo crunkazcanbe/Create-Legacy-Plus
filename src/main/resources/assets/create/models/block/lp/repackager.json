@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "create:block/brass_casing",
+    "north": "create:block/lp/repackager_side",
+    "south": "create:block/lp/repackager_side",
+    "east": "create:block/lp/repackager_side",
+    "west": "create:block/lp/repackager_side",
+    "up": "create:block/brass_casing",
+    "down": "create:block/brass_casing"
+  }
+}

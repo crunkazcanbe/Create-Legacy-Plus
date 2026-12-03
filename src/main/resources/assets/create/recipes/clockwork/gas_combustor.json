@@ -1,0 +1,26 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "ICI",
+    "PB ",
+    "ICI"
+  ],
+  "key": {
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "C": {
+      "item": "create:industrial_iron_block"
+    },
+    "P": {
+      "item": "create:duct"
+    },
+    "B": {
+      "item": "create:coal_burner"
+    }
+  },
+  "result": {
+    "item": "create:gas_combustor"
+  }
+}

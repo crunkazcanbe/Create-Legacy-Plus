@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "DBS",
+    "CPS",
+    "DBS"
+  ],
+  "key": {
+    "D": {
+      "item": "create:duct"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "S": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "C": {
+      "item": "create:industrial_iron_block"
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 7
+    }
+  },
+  "result": {
+    "item": "create:gas_thruster"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "item.sandpaper.used": {
+    "category": "players",
+    "subtitle": "subtitle.item.sandpaper.used",
+    "sounds": [
+      {
+        "name": "create:sanding_short"
+      },
+      {
+        "name": "create:sanding_short_1"
+      }
+    ]
+  },
+  "block.cog.ambient": {
+    "category": "blocks",
+    "subtitle": "subtitle.block.cogwheel.ambient",
+    "sounds": [
+      {
+        "name": "create:cogs"
+      }
+    ]
+  },
+  "block.cog.ambient2": {
+    "category": "blocks",
+    "subtitle": "subtitle.block.cogwheel.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:dig/wood1"
+      },
+      {
+        "name": "minecraft:dig/wood3"
+      }
+    ]
+  },
+  "block.press.activate": {
+    "category": "blocks",
+    "subtitle": "subtitle.block.press.activate",
+    "sounds": [
+      {
+        "name": "minecraft:random/anvil_land"
+      }
+    ]
+  },
+  "item.wrench.used.rotate": {
+    "category": "blocks",
+    "subtitle": "subtitle.item.wrench.used",
+    "sounds": [
+      {
+        "name": "minecraft:block/wooden_trapdoor/open1"
+      },
+      {
+        "name": "minecraft:block/wooden_trapdoor/open2"
+      },
+      {
+        "name": "minecraft:block/wooden_trapdoor/open3"
+      },
+      {
+        "name": "minecraft:block/wooden_trapdoor/open4"
+      },
+      {
+        "name": "minecraft:block/wooden_trapdoor/open5"
+      }
+    ]
+  },
+  "item.wrench.used.dismantle": {
+    "category": "blocks",
+    "sounds": [
+      {
+        "name": "minecraft:random/pop"
+      }
+    ]
+  },
+  "block.millstone.ambient": {
+    "category": "blocks",
+    "subtitle": "subtitle.block.millstone.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:dig/stone3"
+      },
+      {
+        "name": "minecraft:dig/gravel3"
+      },
+      {
+        "name": "minecraft:step/stone6"
+      }
+    ]
+  },
+  "contraption.assemble": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.wooden_trapdoor.open"
+      }
+    ],
+    "subtitle": "subtitle.contraption.assemble"
+  },
+  "contraption.assemble.compound": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.chest.open"
+      }
+    ]
+  },
+  "contraption.disassemble": {
+    "sounds": [
+      {
+        "type": "event",
+        "name": "minecraft:block.iron_trapdoor.close"
+      }
+    ],
+    "subtitle": "subtitle.contraption.disassemble"
+  },
+  "block.whistle": {
+    "category": "blocks",
+    "sounds": [
+      {
+        "name": "create:whistle",
+        "stream": false
+      }
+    ]
+  },
+  "block.whistle.high": {
+    "category": "blocks",
+    "sounds": [
+      {
+        "name": "create:whistle_high",
+        "stream": false
+      }
+    ]
+  },
+  "block.whistle.low": {
+    "category": "blocks",
+    "sounds": [
+      {
+        "name": "create:whistle_low",
+        "stream": false
+      }
+    ]
+  },
+  "spouting": {
+    "category": "block",
+    "subtitle": "create.subtitle.spout",
+    "sounds": [
+      "create:spout_1",
+      "create:spout_2",
+      "create:spout_3"
+    ]
+  },
+  "desk_bell": {
+    "category": "block",
+    "sounds": [
+      "create:desk_bell"
+    ]
+  },
+  "haunted_bell_use": {
+    "category": "block",
+    "sounds": [
+      "create:haunted_bell_use"
+    ]
+  },
+  "newage.geiger_counter": {
+    "category": "players",
+    "subtitle": "subtitle.create.newage.geiger_counter",
+    "sounds": [
+      {
+        "name": "create:newage/geiger_counter"
+      }
+    ]
+  }
+}

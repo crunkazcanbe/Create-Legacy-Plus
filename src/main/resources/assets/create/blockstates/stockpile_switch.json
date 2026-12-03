@@ -1,0 +1,142 @@
+{
+  "variants": {
+    "facing=north,level=0": {
+      "model": "create:stockpile_switch/block_0"
+    },
+    "facing=north,level=1": {
+      "model": "create:stockpile_switch/block_1"
+    },
+    "facing=north,level=2": {
+      "model": "create:stockpile_switch/block_2"
+    },
+    "facing=north,level=3": {
+      "model": "create:stockpile_switch/block_3"
+    },
+    "facing=north,level=4": {
+      "model": "create:stockpile_switch/block_4"
+    },
+    "facing=north,level=5": {
+      "model": "create:stockpile_switch/block_5"
+    },
+    "facing=south,level=0": {
+      "model": "create:stockpile_switch/block_0",
+      "y": 180
+    },
+    "facing=south,level=1": {
+      "model": "create:stockpile_switch/block_1",
+      "y": 180
+    },
+    "facing=south,level=2": {
+      "model": "create:stockpile_switch/block_2",
+      "y": 180
+    },
+    "facing=south,level=3": {
+      "model": "create:stockpile_switch/block_3",
+      "y": 180
+    },
+    "facing=south,level=4": {
+      "model": "create:stockpile_switch/block_4",
+      "y": 180
+    },
+    "facing=south,level=5": {
+      "model": "create:stockpile_switch/block_5",
+      "y": 180
+    },
+    "facing=east,level=0": {
+      "model": "create:stockpile_switch/block_0",
+      "y": 90
+    },
+    "facing=east,level=1": {
+      "model": "create:stockpile_switch/block_1",
+      "y": 90
+    },
+    "facing=east,level=2": {
+      "model": "create:stockpile_switch/block_2",
+      "y": 90
+    },
+    "facing=east,level=3": {
+      "model": "create:stockpile_switch/block_3",
+      "y": 90
+    },
+    "facing=east,level=4": {
+      "model": "create:stockpile_switch/block_4",
+      "y": 90
+    },
+    "facing=east,level=5": {
+      "model": "create:stockpile_switch/block_5",
+      "y": 90
+    },
+    "facing=west,level=0": {
+      "model": "create:stockpile_switch/block_0",
+      "y": 270
+    },
+    "facing=west,level=1": {
+      "model": "create:stockpile_switch/block_1",
+      "y": 270
+    },
+    "facing=west,level=2": {
+      "model": "create:stockpile_switch/block_2",
+      "y": 270
+    },
+    "facing=west,level=3": {
+      "model": "create:stockpile_switch/block_3",
+      "y": 270
+    },
+    "facing=west,level=4": {
+      "model": "create:stockpile_switch/block_4",
+      "y": 270
+    },
+    "facing=west,level=5": {
+      "model": "create:stockpile_switch/block_5",
+      "y": 270
+    },
+    "facing=up,level=0": {
+      "model": "create:stockpile_switch/block_0",
+      "x": 270
+    },
+    "facing=up,level=1": {
+      "model": "create:stockpile_switch/block_1",
+      "x": 270
+    },
+    "facing=up,level=2": {
+      "model": "create:stockpile_switch/block_2",
+      "x": 270
+    },
+    "facing=up,level=3": {
+      "model": "create:stockpile_switch/block_3",
+      "x": 270
+    },
+    "facing=up,level=4": {
+      "model": "create:stockpile_switch/block_4",
+      "x": 270
+    },
+    "facing=up,level=5": {
+      "model": "create:stockpile_switch/block_5",
+      "x": 270
+    },
+    "facing=down,level=0": {
+      "model": "create:stockpile_switch/block_0",
+      "x": 90
+    },
+    "facing=down,level=1": {
+      "model": "create:stockpile_switch/block_1",
+      "x": 90
+    },
+    "facing=down,level=2": {
+      "model": "create:stockpile_switch/block_2",
+      "x": 90
+    },
+    "facing=down,level=3": {
+      "model": "create:stockpile_switch/block_3",
+      "x": 90
+    },
+    "facing=down,level=4": {
+      "model": "create:stockpile_switch/block_4",
+      "x": 90
+    },
+    "facing=down,level=5": {
+      "model": "create:stockpile_switch/block_5",
+      "x": 90
+    }
+  }
+}

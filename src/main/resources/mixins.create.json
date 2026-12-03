@@ -1,0 +1,33 @@
+{
+  "compatibilityLevel": "JAVA_8",
+  "package": "nl.melonstudios.create.mixins",
+  "refmap": "refmap.create.json",
+  "target": "@env(DEFAULT)",
+  "mixins": [
+    "MixinBlock",
+    "MixinContraptionInteraction",
+    "MixinEntity",
+    "MixinEntityTrackerEntry",
+    "MixinFMLEventChannel",
+    "MixinForgeEventFactory",
+    "MixinInventoryPlayer",
+    "MixinMobSpawnerBaseLogic",
+    "MixinTileEntity",
+    "MixinTileEntityHopper",
+    "MixinWorld"
+  ],
+  "client": [
+    "MixinChunkRenderContainer",
+    "MixinCPacketSyncTE",
+    "MixinEntityRenderer",
+    "MixinGuiNewChat",
+    "MixinGuiPonder",
+    "MixinMinecraft",
+    "MixinPonderScene",
+    "MixinRenderGlobal",
+    "MixinRenderList",
+    "MixinTileEntityRendererDispatcher",
+    "MixinVboRenderList"
+  ],
+  "server": []
+}

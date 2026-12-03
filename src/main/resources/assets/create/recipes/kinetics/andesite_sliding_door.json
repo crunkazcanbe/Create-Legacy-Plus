@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "D"
+  ],
+  "key": {
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "D": {
+      "item": "minecraft:wooden_door"
+    }
+  },
+  "result": {
+    "item": "create:andesite_sliding_door"
+  }
+}

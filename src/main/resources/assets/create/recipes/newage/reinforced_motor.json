@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DPD",
+    "CRS",
+    "DPD"
+  ],
+  "key": {
+    "C": {
+      "item": "create:casing",
+      "data": 2
+    },
+    "D": {
+      "item": "create:overcharged_diamond"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "blockRedstone"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create:reinforced_motor"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "create:block/lp/bound_cardboard_block_side",
+    "north": "create:block/lp/bound_cardboard_block_side",
+    "south": "create:block/lp/bound_cardboard_block_side",
+    "east": "create:block/lp/bound_cardboard_block_top",
+    "west": "create:block/lp/bound_cardboard_block_top",
+    "up": "create:block/lp/bound_cardboard_block_top",
+    "down": "create:block/lp/bound_cardboard_block_top"
+  }
+}

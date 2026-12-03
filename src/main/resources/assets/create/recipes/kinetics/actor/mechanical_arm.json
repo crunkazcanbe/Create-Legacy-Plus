@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "H",
+    "P",
+    "C"
+  ],
+  "key": {
+    "H": {
+      "item": "create:ingredient",
+      "data": 9
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "create:mechanical_arm"
+  }
+}

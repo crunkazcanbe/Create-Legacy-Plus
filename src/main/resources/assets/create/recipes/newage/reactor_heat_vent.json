@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:reactor_casing"
+    },
+    {
+      "item": "create:reactor_casing"
+    },
+    {
+      "item": "create:heat_pipe"
+    },
+    {
+      "item": "create:heat_pipe"
+    }
+  ],
+  "result": {
+    "item": "create:reactor_heat_vent"
+  }
+}

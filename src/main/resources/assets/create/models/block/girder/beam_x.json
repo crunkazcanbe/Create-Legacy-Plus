@@ -1,0 +1,59 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "particle": "create:block/deco/girder_side",
+  "side": "create:block/deco/girder_side",
+  "top": "create:block/deco/girder_top",
+  "pole": "create:block/deco/girder_pole",
+  "end": "create:block/deco/girder_end",
+  "cap": "create:block/deco/girder_pole_top"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    2,
+    4
+   ],
+   "to": [
+    16,
+    14,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#end",
+     "cullface": "east",
+     "uv": [
+      4,
+      2,
+      12,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#end",
+     "cullface": "west",
+     "uv": [
+      4,
+      2,
+      12,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#top"
+    },
+    "down": {
+     "texture": "#top"
+    }
+   }
+  }
+ ]
+}

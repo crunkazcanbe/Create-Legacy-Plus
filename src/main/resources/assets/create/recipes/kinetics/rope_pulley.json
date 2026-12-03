@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "W",
+    "S"
+  ],
+  "key": {
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "W": {
+      "item": "minecraft:wool",
+      "data": 0
+    },
+    "S": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "create:rope_pulley"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "create:track/ascending.obj"
+    },
+    "facing=west": {
+      "model": "create:track/ascending.obj",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "create:track/ascending.obj",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "create:track/ascending.obj",
+      "y": 270
+    }
+  }
+}

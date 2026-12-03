@@ -1,0 +1,44 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/clockwork/flap_top",
+    "top": "create:block/clockwork/flap_top",
+    "bottom": "create:block/clockwork/flap_bottom",
+    "edge": "create:block/clockwork/flap_edge",
+    "cap": "create:block/clockwork/flap_cap"
+  },
+  "elements": [
+    {
+      "from": [
+        5.5,
+        0,
+        13
+      ],
+      "to": [
+        10.5,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cap"
+        },
+        "south": {
+          "texture": "#cap"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    }
+  ]
+}

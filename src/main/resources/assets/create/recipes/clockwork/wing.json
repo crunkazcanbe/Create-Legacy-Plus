@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "WB",
+    "BO"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:wool",
+      "data": 32767
+    },
+    "B": {
+      "item": "create:ingredient",
+      "data": 21
+    },
+    "O": {
+      "item": "create:ingredient",
+      "data": 24
+    }
+  },
+  "result": {
+    "item": "create:wing",
+    "count": 4
+  }
+}

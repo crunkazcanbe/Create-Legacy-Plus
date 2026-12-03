@@ -1,0 +1,82 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "north": "create:block/stockpile_switch_back",
+    "south": "create:block/stockpile_switch_front_5",
+    "east": "create:block/stockpile_switch_side",
+    "west": "create:block/stockpile_switch_side",
+    "up": "create:block/stockpile_switch_side",
+    "down": "create:block/stockpile_switch_side",
+    "particle": "create:block/stockpile_switch_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#north"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#south"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#east"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#up"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#down"
+        }
+      }
+    }
+  ]
+}

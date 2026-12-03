@@ -1,0 +1,11 @@
+# Blender MTL File: 'Bogey.blend'
+# Material Count: 3
+
+newmtl Bogey_Body
+map_Kd create:block/bogey/frame
+
+newmtl Bogey_Body_2
+map_Kd create:block/bogey/frame2
+
+newmtl wheel_Large
+map_Kd create:block/bogey/wheel

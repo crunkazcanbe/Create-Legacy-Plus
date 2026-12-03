@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "facing=up,on=false": {
+      "model": "create:bitsnbobs/brass_lamp/lamp"
+    },
+    "facing=up,on=true": {
+      "model": "create:bitsnbobs/brass_lamp/lamp_on"
+    },
+    "facing=down,on=false": {
+      "model": "create:bitsnbobs/brass_lamp/lamp",
+      "x": 180
+    },
+    "facing=down,on=true": {
+      "model": "create:bitsnbobs/brass_lamp/lamp_on",
+      "x": 180
+    },
+    "facing=north,on=false": {
+      "model": "create:bitsnbobs/brass_lamp/lamp",
+      "x": 90
+    },
+    "facing=north,on=true": {
+      "model": "create:bitsnbobs/brass_lamp/lamp_on",
+      "x": 90
+    },
+    "facing=south,on=false": {
+      "model": "create:bitsnbobs/brass_lamp/lamp",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,on=true": {
+      "model": "create:bitsnbobs/brass_lamp/lamp_on",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east,on=false": {
+      "model": "create:bitsnbobs/brass_lamp/lamp",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,on=true": {
+      "model": "create:bitsnbobs/brass_lamp/lamp_on",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,on=false": {
+      "model": "create:bitsnbobs/brass_lamp/lamp",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,on=true": {
+      "model": "create:bitsnbobs/brass_lamp/lamp_on",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

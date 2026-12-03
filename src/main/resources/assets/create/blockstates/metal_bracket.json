@@ -1,0 +1,160 @@
+{
+ "variants": {
+  "axis=x,facing=down,kind=shaft": {
+   "model": "create:bracket/metal_shaft_x",
+   "x": 180
+  },
+  "axis=x,facing=down,kind=pipe": {
+   "model": "create:bracket/metal_pipe_x",
+   "x": 180
+  },
+  "axis=y,facing=down,kind=shaft": {
+   "model": "create:bracket/metal_shaft_z",
+   "x": 180
+  },
+  "axis=y,facing=down,kind=pipe": {
+   "model": "create:bracket/metal_pipe_z",
+   "x": 180
+  },
+  "axis=z,facing=down,kind=shaft": {
+   "model": "create:bracket/metal_shaft_z",
+   "x": 180
+  },
+  "axis=z,facing=down,kind=pipe": {
+   "model": "create:bracket/metal_pipe_z",
+   "x": 180
+  },
+  "axis=x,facing=up,kind=shaft": {
+   "model": "create:bracket/metal_shaft_x"
+  },
+  "axis=x,facing=up,kind=pipe": {
+   "model": "create:bracket/metal_pipe_x"
+  },
+  "axis=y,facing=up,kind=shaft": {
+   "model": "create:bracket/metal_shaft_z"
+  },
+  "axis=y,facing=up,kind=pipe": {
+   "model": "create:bracket/metal_pipe_z"
+  },
+  "axis=z,facing=up,kind=shaft": {
+   "model": "create:bracket/metal_shaft_z"
+  },
+  "axis=z,facing=up,kind=pipe": {
+   "model": "create:bracket/metal_pipe_z"
+  },
+  "axis=x,facing=north,kind=shaft": {
+   "model": "create:bracket/metal_shaft_x",
+   "x": 90
+  },
+  "axis=x,facing=north,kind=pipe": {
+   "model": "create:bracket/metal_pipe_x",
+   "x": 90
+  },
+  "axis=y,facing=north,kind=shaft": {
+   "model": "create:bracket/metal_shaft_z",
+   "x": 90
+  },
+  "axis=y,facing=north,kind=pipe": {
+   "model": "create:bracket/metal_pipe_z",
+   "x": 90
+  },
+  "axis=z,facing=north,kind=shaft": {
+   "model": "create:bracket/metal_shaft_x",
+   "x": 90
+  },
+  "axis=z,facing=north,kind=pipe": {
+   "model": "create:bracket/metal_pipe_x",
+   "x": 90
+  },
+  "axis=x,facing=south,kind=shaft": {
+   "model": "create:bracket/metal_shaft_x",
+   "x": 90,
+   "y": 180
+  },
+  "axis=x,facing=south,kind=pipe": {
+   "model": "create:bracket/metal_pipe_x",
+   "x": 90,
+   "y": 180
+  },
+  "axis=y,facing=south,kind=shaft": {
+   "model": "create:bracket/metal_shaft_z",
+   "x": 90,
+   "y": 180
+  },
+  "axis=y,facing=south,kind=pipe": {
+   "model": "create:bracket/metal_pipe_z",
+   "x": 90,
+   "y": 180
+  },
+  "axis=z,facing=south,kind=shaft": {
+   "model": "create:bracket/metal_shaft_x",
+   "x": 90,
+   "y": 180
+  },
+  "axis=z,facing=south,kind=pipe": {
+   "model": "create:bracket/metal_pipe_x",
+   "x": 90,
+   "y": 180
+  },
+  "axis=x,facing=west,kind=shaft": {
+   "model": "create:bracket/metal_shaft_x",
+   "x": 90,
+   "y": 270
+  },
+  "axis=x,facing=west,kind=pipe": {
+   "model": "create:bracket/metal_pipe_x",
+   "x": 90,
+   "y": 270
+  },
+  "axis=y,facing=west,kind=shaft": {
+   "model": "create:bracket/metal_shaft_z",
+   "x": 90,
+   "y": 270
+  },
+  "axis=y,facing=west,kind=pipe": {
+   "model": "create:bracket/metal_pipe_z",
+   "x": 90,
+   "y": 270
+  },
+  "axis=z,facing=west,kind=shaft": {
+   "model": "create:bracket/metal_shaft_x",
+   "x": 90,
+   "y": 270
+  },
+  "axis=z,facing=west,kind=pipe": {
+   "model": "create:bracket/metal_pipe_x",
+   "x": 90,
+   "y": 270
+  },
+  "axis=x,facing=east,kind=shaft": {
+   "model": "create:bracket/metal_shaft_x",
+   "x": 90,
+   "y": 90
+  },
+  "axis=x,facing=east,kind=pipe": {
+   "model": "create:bracket/metal_pipe_x",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,facing=east,kind=shaft": {
+   "model": "create:bracket/metal_shaft_z",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,facing=east,kind=pipe": {
+   "model": "create:bracket/metal_pipe_z",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,facing=east,kind=shaft": {
+   "model": "create:bracket/metal_shaft_x",
+   "x": 90,
+   "y": 90
+  },
+  "axis=z,facing=east,kind=pipe": {
+   "model": "create:bracket/metal_pipe_x",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

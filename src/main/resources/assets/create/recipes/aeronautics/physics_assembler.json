@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M",
+    "C",
+    "S"
+  ],
+  "key": {
+    "M": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 2
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create:physics_assembler"
+  }
+}

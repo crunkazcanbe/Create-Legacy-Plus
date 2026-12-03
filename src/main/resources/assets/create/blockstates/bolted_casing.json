@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "color=white": {
+      "model": "create:loconautics/white_bolted_casing"
+    },
+    "color=orange": {
+      "model": "create:loconautics/orange_bolted_casing"
+    },
+    "color=magenta": {
+      "model": "create:loconautics/magenta_bolted_casing"
+    },
+    "color=light_blue": {
+      "model": "create:loconautics/light_blue_bolted_casing"
+    },
+    "color=yellow": {
+      "model": "create:loconautics/yellow_bolted_casing"
+    },
+    "color=lime": {
+      "model": "create:loconautics/lime_bolted_casing"
+    },
+    "color=pink": {
+      "model": "create:loconautics/pink_bolted_casing"
+    },
+    "color=gray": {
+      "model": "create:loconautics/gray_bolted_casing"
+    },
+    "color=silver": {
+      "model": "create:loconautics/silver_bolted_casing"
+    },
+    "color=cyan": {
+      "model": "create:loconautics/cyan_bolted_casing"
+    },
+    "color=purple": {
+      "model": "create:loconautics/purple_bolted_casing"
+    },
+    "color=blue": {
+      "model": "create:loconautics/blue_bolted_casing"
+    },
+    "color=brown": {
+      "model": "create:loconautics/brown_bolted_casing"
+    },
+    "color=green": {
+      "model": "create:loconautics/green_bolted_casing"
+    },
+    "color=red": {
+      "model": "create:loconautics/red_bolted_casing"
+    },
+    "color=black": {
+      "model": "create:loconautics/black_bolted_casing"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:loconautics/light_blue_dashboard"
+    },
+    "facing=east": {
+      "model": "create:loconautics/light_blue_dashboard",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:loconautics/light_blue_dashboard",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:loconautics/light_blue_dashboard",
+      "y": 270
+    }
+  }
+}

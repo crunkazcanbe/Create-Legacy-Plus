@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "create:clockwork/gas_engine",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "create:clockwork/gas_engine"
+    },
+    "axis=z": {
+      "model": "create:clockwork/gas_engine",
+      "x": 90
+    }
+  }
+}

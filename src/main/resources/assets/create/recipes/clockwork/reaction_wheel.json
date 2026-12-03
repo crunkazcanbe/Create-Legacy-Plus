@@ -1,0 +1,15 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "create:flywheel"
+    },
+    {
+      "item": "create:casing",
+      "data": 3
+    }
+  ],
+  "result": {
+    "item": "create:reaction_wheel"
+  }
+}

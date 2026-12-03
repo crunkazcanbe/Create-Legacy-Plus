@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "RCR"
+  ],
+  "key": {
+    "X": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "create:ingredient",
+      "data": 14
+    }
+  },
+  "result": {
+    "item": "create:gimbal_sensor"
+  }
+}

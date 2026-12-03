@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GEG",
+    " R ",
+    " R "
+  ],
+  "key": {
+    "E": {
+      "item": "create:basic_energiser"
+    },
+    "G": {
+      "item": "create:overcharged_gold"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "ingotCopper"
+    }
+  },
+  "result": {
+    "item": "create:advanced_energiser"
+  }
+}

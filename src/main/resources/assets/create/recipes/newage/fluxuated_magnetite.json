@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GMG",
+    "MDM",
+    "GMG"
+  ],
+  "key": {
+    "D": {
+      "item": "create:overcharged_diamond"
+    },
+    "G": {
+      "item": "create:overcharged_gold"
+    },
+    "M": {
+      "item": "create:magnetite_block"
+    }
+  },
+  "result": {
+    "item": "create:fluxuated_magnetite",
+    "count": 2
+  }
+}

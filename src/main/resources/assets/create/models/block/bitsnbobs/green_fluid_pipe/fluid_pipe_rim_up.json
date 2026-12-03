@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/fluid_pipe/rim/up",
+  "textures": {
+    "0": "create:block/dyed/green_pipes",
+    "particle": "create:block/dyed/green_pipes"
+  }
+}

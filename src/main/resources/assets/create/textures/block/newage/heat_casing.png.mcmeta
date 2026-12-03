@@ -1,0 +1,20 @@
+{
+  "ctm": {
+    "ctm_version": 1,
+    "type": "CTM",
+    "layer": "SOLID",
+    "textures": [
+      "create:block/newage/heat_casing_ctm"
+    ],
+    "extra": {
+      "connect_to": [
+        {
+          "block": "create:heat_casing"
+        },
+        {
+          "block": "create:encased_heat_pipe"
+        }
+      ]
+    }
+  }
+}

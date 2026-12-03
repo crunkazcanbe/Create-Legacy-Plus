@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:clockwork/gyro_core"
+    },
+    "facing=east": {
+      "model": "create:clockwork/gyro_core"
+    },
+    "facing=south": {
+      "model": "create:clockwork/gyro_core"
+    },
+    "facing=west": {
+      "model": "create:clockwork/gyro_core"
+    },
+    "facing=up": {
+      "model": "create:clockwork/gyro_core"
+    },
+    "facing=down": {
+      "model": "create:clockwork/gyro_core"
+    }
+  }
+}

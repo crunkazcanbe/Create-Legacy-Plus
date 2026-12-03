@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PTP"
+  ],
+  "key": {
+    "P": {
+      "item": "create:heat_pipe"
+    },
+    "T": {
+      "item": "create:thorium"
+    }
+  },
+  "result": {
+    "item": "create:heat_pump",
+    "count": 4
+  }
+}

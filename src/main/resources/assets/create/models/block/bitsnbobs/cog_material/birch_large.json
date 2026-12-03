@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/cogwheel_large",
+  "textures": {
+    "4": "create:block/cog_material/birch_large_cogwheel",
+    "particle": "create:block/cog_material/birch_large_cogwheel"
+  }
+}

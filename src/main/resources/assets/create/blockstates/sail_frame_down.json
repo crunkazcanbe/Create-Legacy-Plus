@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "normal": {
+      "model": "create:lp/sail_frame",
+      "x": 90
+    }
+  }
+}

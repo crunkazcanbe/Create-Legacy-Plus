@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "shape=single": {
+      "model": "create:bitsnbobs/orange_fluid_tank/fluid_tank_block_single_window"
+    },
+    "shape=bottom": {
+      "model": "create:bitsnbobs/orange_fluid_tank/fluid_tank_block_bottom_window"
+    },
+    "shape=middle": {
+      "model": "create:bitsnbobs/orange_fluid_tank/fluid_tank_block_middle_window"
+    },
+    "shape=top": {
+      "model": "create:bitsnbobs/orange_fluid_tank/fluid_tank_block_top_window"
+    }
+  }
+}

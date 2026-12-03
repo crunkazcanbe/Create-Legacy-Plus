@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:bitsnbobs/gigantic/particle"
+    },
+    "facing=down": {
+      "model": "create:bitsnbobs/gigantic/particle"
+    },
+    "facing=north": {
+      "model": "create:bitsnbobs/gigantic/particle"
+    },
+    "facing=south": {
+      "model": "create:bitsnbobs/gigantic/particle"
+    },
+    "facing=east": {
+      "model": "create:bitsnbobs/gigantic/particle"
+    },
+    "facing=west": {
+      "model": "create:bitsnbobs/gigantic/particle"
+    }
+  }
+}

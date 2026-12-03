@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "create:copper_shingles"
+    }
+  },
+  "result": {
+    "item": "create:copper_shingle_stairs",
+    "count": 4
+  }
+}

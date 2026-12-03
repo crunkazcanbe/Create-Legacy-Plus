@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["E", "C", "T"],
+  "key": {
+    "E": {"item": "create:ingredient", "data": 10},
+    "C": {"item": "create:casing", "data": 2},
+    "T": {"item": "minecraft:crafting_table"}
+  },
+  "result": {"item": "create:crafter", "count": 3}
+}

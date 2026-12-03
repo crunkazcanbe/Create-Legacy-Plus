@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:aeronautics/docking_connector"
+    },
+    "facing=down": {
+      "model": "create:aeronautics/docking_connector",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:aeronautics/docking_connector",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "create:aeronautics/docking_connector",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:aeronautics/docking_connector",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:aeronautics/docking_connector",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

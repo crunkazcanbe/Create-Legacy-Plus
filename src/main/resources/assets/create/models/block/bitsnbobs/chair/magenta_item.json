@@ -1,0 +1,382 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "cushion": "create:block/chair/magenta_cushion",
+    "wood": "minecraft:blocks/planks_spruce",
+    "particle": "create:block/chair/magenta_cushion"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cushion"
+        },
+        "east": {
+          "texture": "#cushion"
+        },
+        "south": {
+          "texture": "#cushion"
+        },
+        "west": {
+          "texture": "#cushion"
+        },
+        "up": {
+          "texture": "#cushion"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8.225,
+        13.25
+      ],
+      "to": [
+        16,
+        20.225,
+        17.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            0,
+            16,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            0,
+            4.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            0,
+            16,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#cushion",
+          "uv": [
+            12.0,
+            0,
+            16,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            12.0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            0,
+            16,
+            4.0
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          8,
+          15
+        ]
+      }
+    },
+    {
+      "from": [
+        1,
+        7,
+        15
+      ],
+      "to": [
+        15,
+        9,
+        17
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0,
+            7,
+            2,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            1,
+            7,
+            15,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#wood",
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            1,
+            0,
+            15,
+            2
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          8,
+          15
+        ]
+      }
+    },
+    {
+      "from": [
+        13,
+        7,
+        4
+      ],
+      "to": [
+        17.995,
+        12,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            4,
+            4.995,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#cushion",
+          "uv": [
+            1,
+            4,
+            12,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#cushion",
+          "uv": [
+            11.005,
+            4,
+            16,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#cushion",
+          "uv": [
+            4,
+            4,
+            15,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#cushion",
+          "uv": [
+            11.005,
+            4,
+            16,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#cushion",
+          "uv": [
+            11.005,
+            1,
+            16,
+            12
+          ]
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          15.5,
+          9.5,
+          9.5
+        ]
+      }
+    },
+    {
+      "from": [
+        -1.9457,
+        6.9982,
+        4
+      ],
+      "to": [
+        3.0493,
+        11.9982,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cushion",
+          "uv": [
+            11.005,
+            4.0018,
+            16,
+            9.0018
+          ]
+        },
+        "east": {
+          "texture": "#cushion",
+          "uv": [
+            1,
+            4.0018,
+            12,
+            9.0018
+          ]
+        },
+        "south": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            4.0018,
+            4.995,
+            9.0018
+          ]
+        },
+        "west": {
+          "texture": "#cushion",
+          "uv": [
+            4,
+            4.0018,
+            15,
+            9.0018
+          ]
+        },
+        "up": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            4,
+            4.995,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            1,
+            4.995,
+            12
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          0.5,
+          9.5,
+          9.5
+        ]
+      }
+    }
+  ]
+}

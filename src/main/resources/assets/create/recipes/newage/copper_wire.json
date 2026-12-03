@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:copper_wire_block"
+    }
+  ],
+  "result": {
+    "item": "create:copper_wire",
+    "count": 4
+  }
+}

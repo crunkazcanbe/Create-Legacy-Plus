@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:clockwork/impact_sensor"
+    },
+    "facing=east": {
+      "model": "create:clockwork/impact_sensor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:clockwork/impact_sensor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:clockwork/impact_sensor",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:clockwork/impact_sensor",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "create:clockwork/impact_sensor",
+      "x": 90
+    }
+  }
+}

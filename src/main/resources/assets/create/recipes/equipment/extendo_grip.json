@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "SPS",
+    " H "
+  ],
+  "key": {
+    "B": {
+      "type": "forge:ore_dict",
+      "ore": "ingotBrass"
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "stickWood"
+    },
+    "H": {
+      "item": "create:ingredient",
+      "data": 9
+    }
+  },
+  "result": {
+    "item": "create:extendo_grip",
+    "count": 1
+  }
+}

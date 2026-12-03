@@ -1,0 +1,110 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "cushion": "create:block/chair/cyan_cushion",
+    "wood": "minecraft:blocks/planks_spruce",
+    "particle": "create:block/chair/cyan_cushion"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        10,
+        11.975
+      ],
+      "to": [
+        16,
+        22,
+        15.975
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            0,
+            16,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#cushion",
+          "uv": [
+            0.025,
+            0,
+            4.025,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            0,
+            16,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#cushion",
+          "uv": [
+            11.975,
+            0,
+            15.975,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            11.975,
+            16,
+            15.975
+          ]
+        },
+        "down": {
+          "texture": "#cushion",
+          "uv": [
+            0,
+            0.025,
+            16,
+            4.025
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        8,
+        13
+      ],
+      "to": [
+        15,
+        10,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    }
+  ]
+}

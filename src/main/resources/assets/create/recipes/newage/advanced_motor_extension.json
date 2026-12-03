@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "CMD",
+    "SSS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:copper_circuit"
+    },
+    "D": {
+      "item": "create:overcharged_diamond"
+    },
+    "M": {
+      "item": "create:reinforced_motor"
+    },
+    "S": {
+      "item": "create:overcharged_iron_sheet"
+    }
+  },
+  "result": {
+    "item": "create:advanced_motor_extension"
+  }
+}

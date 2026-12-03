@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:clockwork/phys_bearing_top"
+    },
+    "facing=east": {
+      "model": "create:clockwork/phys_bearing_top",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:clockwork/phys_bearing_top",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:clockwork/phys_bearing_top",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:clockwork/phys_bearing_top",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "create:clockwork/phys_bearing_top",
+      "x": 90
+    }
+  }
+}

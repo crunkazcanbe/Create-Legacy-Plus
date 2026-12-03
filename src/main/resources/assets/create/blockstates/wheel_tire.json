@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "create:aeronautics/wheel_tire"
+    },
+    "facing=south": {
+      "model": "create:aeronautics/wheel_tire",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "create:aeronautics/wheel_tire",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "create:aeronautics/wheel_tire",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:aeronautics/wheel_tire",
+      "x": 90
+    },
+    "facing=down": {
+      "model": "create:aeronautics/wheel_tire",
+      "x": 90
+    }
+  }
+}

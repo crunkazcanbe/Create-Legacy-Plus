@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:clockwork/alt_meter"
+    },
+    "facing=east": {
+      "model": "create:clockwork/alt_meter"
+    },
+    "facing=south": {
+      "model": "create:clockwork/alt_meter"
+    },
+    "facing=west": {
+      "model": "create:clockwork/alt_meter"
+    },
+    "facing=up": {
+      "model": "create:clockwork/alt_meter"
+    },
+    "facing=down": {
+      "model": "create:clockwork/alt_meter"
+    }
+  }
+}

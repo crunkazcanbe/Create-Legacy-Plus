@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:steam_engine/block"
+    },
+    "facing=down": {
+      "model": "create:steam_engine/block",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:steam_engine/block",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "create:steam_engine/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:steam_engine/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:steam_engine/block",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

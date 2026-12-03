@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["WWW", " S ", " S "],
+  "key": {
+    "W": {"type": "forge:ore_dict", "ore": "slabWood"},
+    "S": {"item": "minecraft:stone_slab", "data": 0}
+  },
+  "result": {"item": "create:schematic_table"}
+}

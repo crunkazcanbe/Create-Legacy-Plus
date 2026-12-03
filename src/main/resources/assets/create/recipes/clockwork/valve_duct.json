@@ -1,0 +1,15 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    {
+      "item": "create:duct"
+    }
+  ],
+  "result": {
+    "item": "create:valve_duct"
+  }
+}

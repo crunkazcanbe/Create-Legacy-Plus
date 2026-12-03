@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "create:clockwork/coal_burner_false"
+    },
+    "lit=true": {
+      "model": "create:clockwork/coal_burner_true"
+    }
+  }
+}

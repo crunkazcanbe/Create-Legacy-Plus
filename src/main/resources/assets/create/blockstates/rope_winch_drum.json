@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "create:aeronautics/rope_winch_drum"
+    },
+    "facing=south": {
+      "model": "create:aeronautics/rope_winch_drum",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "create:aeronautics/rope_winch_drum",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "create:aeronautics/rope_winch_drum",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:aeronautics/rope_winch_drum",
+      "x": 90
+    },
+    "facing=down": {
+      "model": "create:aeronautics/rope_winch_drum",
+      "x": 90
+    }
+  }
+}

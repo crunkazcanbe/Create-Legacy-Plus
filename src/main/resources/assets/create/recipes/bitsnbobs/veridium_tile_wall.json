@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:tiles",
+      "data": 9
+    }
+  },
+  "result": {
+    "item": "create:veridium_tile_wall",
+    "count": 6
+  }
+}

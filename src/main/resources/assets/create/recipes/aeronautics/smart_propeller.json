@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "BPB",
+    " E "
+  ],
+  "key": {
+    "B": {
+      "item": "create:ingredient",
+      "data": 23
+    },
+    "P": {
+      "item": "create:andesite_propeller"
+    },
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    }
+  },
+  "result": {
+    "item": "create:smart_propeller"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AMA",
+    "HKH",
+    "S S"
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "M": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "H": {
+      "item": "createaerodyne:thrust_chamber"
+    },
+    "K": {
+      "item": "create:casing",
+      "data": 1
+    },
+    "S": {
+      "item": "create:ingredient",
+      "data": 6
+    }
+  },
+  "result": {
+    "item": "createaerodyne:bell_rocket_engine",
+    "count": 1
+  }
+}

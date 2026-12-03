@@ -1,0 +1,27 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "particle": "create:block/casing/casing_copper",
+  "0": "create:block/casing/casing_copper"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#0",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

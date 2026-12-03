@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "create:nixie_tube/tube"
+    },
+    "facing=west": {
+      "model": "create:nixie_tube/tube",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "create:nixie_tube/tube",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "create:nixie_tube/tube",
+      "y": 270
+    }
+  }
+}
