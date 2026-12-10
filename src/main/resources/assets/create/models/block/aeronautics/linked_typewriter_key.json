@@ -1,0 +1,84 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/aeronautics/typewriter_body",
+    "body": "create:block/aeronautics/typewriter_body",
+    "bed": "create:block/aeronautics/typewriter_bed",
+    "key": "create:block/aeronautics/typewriter_key",
+    "roller": "create:block/aeronautics/typewriter_roller",
+    "paper": "create:block/aeronautics/typewriter_paper",
+    "ant": "create:block/aeronautics/typewriter_antenna"
+  },
+  "elements": [
+    {
+      "from": [
+        -0.575,
+        0,
+        -0.575
+      ],
+      "to": [
+        0.575,
+        0.45,
+        0.575
+      ],
+      "faces": {
+        "north": {
+          "texture": "#key"
+        },
+        "east": {
+          "texture": "#key"
+        },
+        "south": {
+          "texture": "#key"
+        },
+        "west": {
+          "texture": "#key"
+        },
+        "up": {
+          "texture": "#key",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#key"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.2,
+        -2.2,
+        -0.2
+      ],
+      "to": [
+        0.2,
+        0,
+        0.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#roller"
+        },
+        "east": {
+          "texture": "#roller"
+        },
+        "south": {
+          "texture": "#roller"
+        },
+        "west": {
+          "texture": "#roller"
+        },
+        "up": {
+          "texture": "#roller"
+        },
+        "down": {
+          "texture": "#roller"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "createBoilerBodyRibbed"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dyeLightBlue"
+    }
+  ],
+  "result": {
+    "item": "create:light_blue_ribbed_boiler_body"
+  }
+}

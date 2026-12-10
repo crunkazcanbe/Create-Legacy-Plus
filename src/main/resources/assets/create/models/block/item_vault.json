@@ -1,9 +1,11 @@
 {
  "parent": "block/block",
  "textures": {
-  "end": "create:block/vault/vault_front_small",
-  "side": "create:block/vault/vault_side_small",
-  "particle": "create:block/vault/vault_side_small"
+  "0": "create:block/vault/vault_bottom_small",
+  "1": "create:block/vault/vault_front_small",
+  "2": "create:block/vault/vault_side_small",
+  "3": "create:block/vault/vault_top_small",
+  "particle": "create:block/vault/vault_top_small"
  },
  "elements": [
   {
@@ -18,50 +20,16 @@
     16
    ],
    "faces": {
-    "up": {
-     "texture": "#end",
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "cullface": "up"
-    },
-    "down": {
-     "texture": "#end",
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "cullface": "down"
-    },
     "north": {
-     "texture": "#side",
      "uv": [
       0,
       0,
       16,
       16
      ],
-     "rotation": 90,
-     "cullface": "north"
-    },
-    "south": {
-     "texture": "#side",
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "rotation": 90,
-     "cullface": "south"
+     "texture": "#1"
     },
     "east": {
-     "texture": "#side",
      "uv": [
       0,
       0,
@@ -69,10 +37,18 @@
       16
      ],
      "rotation": 90,
-     "cullface": "east"
+     "texture": "#2"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#1"
     },
     "west": {
-     "texture": "#side",
      "uv": [
       0,
       0,
@@ -80,9 +56,46 @@
       16
      ],
      "rotation": 90,
-     "cullface": "west"
+     "texture": "#2"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#3"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#0"
     }
    }
   }
- ]
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    135,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  }
+ }
 }

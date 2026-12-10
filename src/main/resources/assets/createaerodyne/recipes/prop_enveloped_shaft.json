@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "E",
+    "S"
+  ],
+  "key": {
+    "E": {
+      "item": "createaerodyne:prop_envelope",
+      "data": 0
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_enveloped_shaft",
+    "count": 1
+  }
+}

@@ -314,6 +314,9 @@ public final class BlockInit {
     public static final BlockBeltStraight BELT_STRAIGHT = (BlockBeltStraight)
             registerBlock(new BlockBeltStraight()
             .setRegistryName("belt_straight").setUnlocalizedName("create.belt"));
+    public static final nl.melonstudios.create.block.actor.BlockBeltDiagonal BELT_DIAGONAL = (nl.melonstudios.create.block.actor.BlockBeltDiagonal)
+            registerBlock(new nl.melonstudios.create.block.actor.BlockBeltDiagonal()
+            .setRegistryName("belt_diagonal").setUnlocalizedName("create.belt"));
 
     public static final BlockItemDrain ITEM_DRAIN = (BlockItemDrain)
             registerBlockWithItem(new BlockItemDrain()
@@ -325,6 +328,12 @@ public final class BlockInit {
     public static final BlockFunnelWall FUNNEL_BRASS_WALL = (BlockFunnelWall)
             registerBlock(new BlockFunnelWall("brass", true)
             .setRegistryName("funnel_brass_wall").setUnlocalizedName("create.funnel_brass"));
+    public static final nl.melonstudios.create.block.funnel.BlockFunnelVertical FUNNEL_ANDESITE_VERTICAL = (nl.melonstudios.create.block.funnel.BlockFunnelVertical)
+            registerBlock(new nl.melonstudios.create.block.funnel.BlockFunnelVertical("andesite", false)
+            .setRegistryName("funnel_andesite_vertical").setUnlocalizedName("create.funnel_andesite"));
+    public static final nl.melonstudios.create.block.funnel.BlockFunnelVertical FUNNEL_BRASS_VERTICAL = (nl.melonstudios.create.block.funnel.BlockFunnelVertical)
+            registerBlock(new nl.melonstudios.create.block.funnel.BlockFunnelVertical("brass", true)
+            .setRegistryName("funnel_brass_vertical").setUnlocalizedName("create.funnel_brass"));
     // Belt tunnels (Create Legacy+)
     public static final BlockBeltTunnel ANDESITE_TUNNEL = registerBlockWithItem(new BlockBeltTunnel("andesite", MapColor.STONE));
     public static final BlockBrassTunnel BRASS_TUNNEL = registerBlockWithItem(new BlockBrassTunnel());

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  A",
+    " AB",
+    "AC "
+  ],
+  "key": {
+    "A": {
+      "item": "create:industrial_iron_rod"
+    },
+    "B": {
+      "item": "create:cogwheel_large"
+    },
+    "C": {
+      "item": "create:factory_gauge"
+    }
+  },
+  "result": {
+    "item": "create:valve_gear"
+  }
+}

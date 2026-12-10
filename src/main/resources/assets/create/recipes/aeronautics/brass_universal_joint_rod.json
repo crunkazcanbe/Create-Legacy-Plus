@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " s ",
+    "bpb",
+    " s "
+  ],
+  "key": {
+    "s": {
+      "item": "create:shaft"
+    },
+    "b": {
+      "item": "create:ingredient",
+      "data": 23
+    },
+    "p": {
+      "item": "create:aero_spring"
+    }
+  },
+  "result": {
+    "item": "create:brass_universal_joint_rod"
+  }
+}

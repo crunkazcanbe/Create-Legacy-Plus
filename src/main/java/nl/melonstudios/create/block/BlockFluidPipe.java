@@ -175,14 +175,15 @@ public class BlockFluidPipe extends Block implements IPipe, IWrenchable {
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand,
                                     EnumFacing facing, float hitX, float hitY, float hitZ) {
         ItemStack held = player.getHeldItem(hand);
-        if (player.isSneaking() || held.isEmpty() || !(held.getItem() instanceof ItemBlock)
-                || ((ItemBlock) held.getItem()).getBlock() != BlockInit.CASING || held.getMetadata() != BlockCasing.Variant.COPPER.getID())
+        Block bolted = player.isSneaking() ? null : nl.melonstudios.create.loconautics.LocoExtras.boltedPipeFor(held);   // Loconautics bolted casings
+        if (bolted == null && (player.isSneaking() || held.isEmpty() || !(held.getItem() instanceof ItemBlock)
+                || ((ItemBlock) held.getItem()).getBlock() != BlockInit.CASING || held.getMetadata() != BlockCasing.Variant.COPPER.getID()))
             return false;
         if (!world.isRemote) {
             int mask = 0;
             for (EnumFacing f : EnumFacing.VALUES) if (linkTo(world, pos, f) != Link.NONE) mask |= 1 << f.getIndex();
             this.dropBracket(world, pos, state);
-            world.setBlockState(pos, BlockInit.ENCASED_FLUID_PIPE.getDefaultState(), 3);
+            world.setBlockState(pos, (bolted != null ? bolted : BlockInit.ENCASED_FLUID_PIPE).getDefaultState(), 3);
             BlockEncasedFluidPipe.setMask(world, pos, mask);
             world.playSound(null, pos, SoundType.METAL.getPlaceSound(), SoundCategory.BLOCKS, 1.0F, 0.8F);
         }

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "AAA"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_wing",
+    "count": 4
+  }
+}

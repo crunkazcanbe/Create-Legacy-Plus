@@ -14,21 +14,21 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import nl.melonstudios.create.tileentity.TileEntityItemVault;
 
 /**
- * One lock wheel per vault end, like Create's large vault fronts: the controller draws a width x width wheel
- * (vault_wheel_1/2/3.png, our own art) just in front of both end faces; the block model's ends are the plain frame.
+ * Create's vault ends: a 1-wide vault uses the block model's vault_front_small; 2- and 3-wide vaults get Create's one-piece
+ * vault_front_medium / vault_front_large drawn by the controller just in front of both end faces (over the CTM frame).
  */
 @SideOnly(Side.CLIENT)
 public class TESRItemVault extends TileEntitySpecialRenderer<TileEntityItemVault> {
     private static final ResourceLocation[] WHEEL = {
-            new ResourceLocation("create", "textures/block/vault/vault_wheel_1.png"),
-            new ResourceLocation("create", "textures/block/vault/vault_wheel_2.png"),
-            new ResourceLocation("create", "textures/block/vault/vault_wheel_3.png")};
+            null,
+            new ResourceLocation("create", "textures/block/vault/vault_front_medium.png"),
+            new ResourceLocation("create", "textures/block/vault/vault_front_large.png")};
     private static final double OUT = 0.003;
 
     @Override
     public void render(TileEntityItemVault te, double x, double y, double z, float pt, int destroyStage, float alpha) {
         TileEntityItemVault.Group g = te.group();
-        if (g == null || !g.controller().equals(te.getPos())) return;
+        if (g == null || !g.controller().equals(te.getPos()) || g.width < 2) return;
         BlockPos o = te.getPos();
         double ox = x - o.getX(), oy = y - o.getY(), oz = z - o.getZ();     // world -> camera offset
         net.minecraft.client.Minecraft.getMinecraft().getTextureManager().bindTexture(WHEEL[Math.min(3, g.width) - 1]);   // renderers.put: no dispatcher set

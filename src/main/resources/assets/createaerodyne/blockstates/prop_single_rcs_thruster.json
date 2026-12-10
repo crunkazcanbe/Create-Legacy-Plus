@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "createaerodyne:propulsion/single_rcs_thruster",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "createaerodyne:propulsion/single_rcs_thruster",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "createaerodyne:propulsion/single_rcs_thruster",
+   "x": 90,
+   "y": 270
+  },
+  "facing=east": {
+   "model": "createaerodyne:propulsion/single_rcs_thruster",
+   "x": 90,
+   "y": 90
+  },
+  "facing=up": {
+   "model": "createaerodyne:propulsion/single_rcs_thruster"
+  },
+  "facing=down": {
+   "model": "createaerodyne:propulsion/single_rcs_thruster",
+   "x": 180
+  }
+ }
+}

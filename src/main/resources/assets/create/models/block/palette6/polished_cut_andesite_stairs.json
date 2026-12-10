@@ -1,0 +1,8 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "bottom": "create:block/palette/polished_cut_andesite",
+    "top": "create:block/palette/polished_cut_andesite",
+    "side": "create:block/palette/polished_cut_andesite"
+  }
+}

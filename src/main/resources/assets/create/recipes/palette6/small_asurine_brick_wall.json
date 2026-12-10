@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:palette_small_bricks",
+      "data": 1
+    }
+  },
+  "result": {
+    "item": "create:small_asurine_brick_wall",
+    "count": 6
+  }
+}

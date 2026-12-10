@@ -34,7 +34,7 @@ public class TESRTrackCurve extends TileEntitySpecialRenderer<TileEntityTrackCur
         List<Vec3d> line = new ArrayList<>();
         line.add(c.subtract(d1.getFrontOffsetX() * 0.5, 0, d1.getFrontOffsetZ() * 0.5));
         line.add(c);
-        line.addAll(TrackPath.arc(te.getPos(), s));
+        line.addAll(TrackPath.arc(te.getPos(), s, te.radius));
         Vec3d e = line.get(line.size() - 1);
         line.add(e.addVector(d2.getFrontOffsetX() * 0.5, 0, d2.getFrontOffsetZ() * 0.5));
         for (int i = 0; i < line.size(); i++) line.set(i, line.get(i).subtract(origin).addVector(0, -0.5, 0));

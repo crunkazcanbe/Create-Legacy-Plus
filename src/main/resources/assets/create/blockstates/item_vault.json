@@ -1,16 +1,15 @@
 {
-  "variants": {
-    "axis=y": {
-      "model": "create:item_vault"
-    },
-    "axis=z": {
-      "model": "create:item_vault",
-      "x": 90
-    },
-    "axis=x": {
-      "model": "create:item_vault",
-      "x": 90,
-      "y": 90
-    }
+ "variants": {
+  "axis=z": {
+   "model": "create:item_vault"
+  },
+  "axis=x": {
+   "model": "create:item_vault",
+   "y": 90
+  },
+  "axis=y": {
+   "model": "create:item_vault",
+   "x": 90
   }
+ }
 }

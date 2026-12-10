@@ -1,6 +1,5 @@
 package nl.melonstudios.create.tileentity.actor;
 
-import com.melonstudios.melonlib.misc.StackUtil;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
@@ -76,56 +75,67 @@ public class TileEntityBeltStraight extends TileEntityBeltBase implements IDepot
         return true;
     }
 
-    //TODO: Redo the inventory so this will work
+    /** the stack a processor above works on: the one held at the centre, else the one nearest the centre (within a quarter block) */
+    @javax.annotation.Nullable
+    private TransportedItemStack presented() {
+        if (this.getSpeed() == 0.0F) return null;
+        TransportedItemStack best = null;
+        float bestDist = 0.25F;
+        for (TransportedItemStack t : this.items) {
+            if (t.stack.isEmpty()) continue;
+            if (t.locked) return t;
+            float d = Math.abs(t.beltPosition - 0.5F);
+            if (d <= bestDist) {
+                bestDist = d;
+                best = t;
+            }
+        }
+        return best;
+    }
 
     @Override
     public ItemStack getPresentedItem() {
-        if (this.getSpeed() == 0.0F) return ItemStack.EMPTY;
-        if (this.getFlag()) {
-            return this.leftPos == 1.0 ? this.left : ItemStack.EMPTY;
-        } else {
-            return this.rightPos == 0.0 ? this.right : ItemStack.EMPTY;
-        }
+        TransportedItemStack t = this.presented();
+        return t == null ? ItemStack.EMPTY : t.stack;
     }
 
     @Override
     public void setPresentedItem(ItemStack stack) {
-        if (this.getSpeed() == 0.0F) return;
-        if (this.getFlag()) {
-            this.left = stack;
-        } else {
-            this.right = stack;
-        }
+        TransportedItemStack t = this.presented();
+        if (t == null) return;
+        t.stack = stack;
+        if (stack.isEmpty()) this.items.remove(t);
         this.sync();
     }
 
+    /** Create's processing hand-off: one of the held stack is used up, the result continues from the centre */
     @Override
     public void decreasePresentedAndAddOutput(ItemStack output) {
-        if (this.getSpeed() == 0.0F) throw new UnsupportedOperationException("How did this even happen?");
-        if (this.getFlag()) {
-            boolean flag = true;
-            this.left.shrink(1);
-            if (this.left.isEmpty()) this.left = ItemStack.EMPTY;
-            if (this.right.isEmpty()) this.right = output.copy();
-            else if (ItemStack.areItemsEqual(this.right, output) && ItemStack.areItemStackTagsEqual(this.right, output)) {
-                this.right.grow(output.getCount());
-                flag = false;
-            } else StackUtil.spawnItemWithVelocity(this.world,
-                    this.pos.getX() + 0.5, this.pos.getY() + 1.0, this.pos.getZ() + 0.5,
-                    output, this.world.rand.nextGaussian(), 0.4, this.world.rand.nextGaussian());
-            if (flag) this.rightPos = this.rightPosOld = 0.0;
-        } else {
-            boolean flag = true;
-            this.right.shrink(1);
-            if (this.right.isEmpty()) this.right = ItemStack.EMPTY;
-            if (this.left.isEmpty()) this.left = output.copy();
-            else if (ItemStack.areItemsEqual(this.left, output) && ItemStack.areItemStackTagsEqual(this.left, output)) {
-                this.left.grow(output.getCount());
-                flag = false;
-            } else StackUtil.spawnItemWithVelocity(this.world,
-                    this.pos.getX() + 0.5, this.pos.getY() + 1.0, this.pos.getZ() + 0.5,
-                    output, this.world.rand.nextGaussian(), 0.4, this.world.rand.nextGaussian());
-            if (flag) this.leftPos = this.leftPosOld = 1.0;
+        TransportedItemStack held = this.presented();
+        output = output.copy();
+        if (held != null) {
+            held.stack.shrink(1);
+            if (held.stack.isEmpty()) this.items.remove(held);
+        }
+        if (!output.isEmpty()) {
+            float at = 0.5F + (this.getFlag() ? 1 : -1) / 512.0F;
+            for (TransportedItemStack t : this.items) {   // stack onto the previous result while it hasn't left yet
+                if (t.locked || Math.abs(t.beltPosition - at) > 0.25F || !ItemStack.areItemsEqual(t.stack, output)
+                        || !ItemStack.areItemStackTagsEqual(t.stack, output) || t.stack.getCount() + output.getCount() > t.stack.getMaxStackSize()) continue;
+                t.stack.grow(output.getCount());
+                output = ItemStack.EMPTY;
+                break;
+            }
+            if (!output.isEmpty()) {
+                TransportedItemStack t = new TransportedItemStack(output);
+                t.beltPosition = t.prevBeltPosition = at;
+                if (held != null) {
+                    t.angle = held.angle;
+                    t.sideOffset = t.prevSideOffset = held.sideOffset;
+                }
+                t.insertedAt = this.pos.toLong();
+                this.items.add(t);
+            }
         }
         this.sync();
     }
@@ -142,9 +152,12 @@ public class TileEntityBeltStraight extends TileEntityBeltBase implements IDepot
 
     @Override
     public ItemStack takePresented(int count) {
-        if (this.getSpeed() == 0.0F) return ItemStack.EMPTY;
+        TransportedItemStack t = this.presented();
+        if (t == null) return ItemStack.EMPTY;
+        ItemStack out = t.stack.splitStack(count);
+        if (t.stack.isEmpty()) this.items.remove(t);
         this.sync();
-        return this.getFlag() ? this.left.splitStack(count) : this.right.splitStack(count);
+        return out;
     }
 
     @Override

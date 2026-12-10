@@ -2,74 +2,11 @@
  "multipart": [
   {
    "when": {
-    "north": "true"
+    "down": "false"
    },
    "apply": {
-    "model": "create:encased_fluid_pipe/open_north"
-   }
-  },
-  {
-   "when": {
-    "north": "false"
-   },
-   "apply": {
-    "model": "create:encased_fluid_pipe/closed_north"
-   }
-  },
-  {
-   "when": {
-    "south": "true"
-   },
-   "apply": {
-    "model": "create:encased_fluid_pipe/open_south"
-   }
-  },
-  {
-   "when": {
-    "south": "false"
-   },
-   "apply": {
-    "model": "create:encased_fluid_pipe/closed_south"
-   }
-  },
-  {
-   "when": {
-    "east": "true"
-   },
-   "apply": {
-    "model": "create:encased_fluid_pipe/open_east"
-   }
-  },
-  {
-   "when": {
-    "east": "false"
-   },
-   "apply": {
-    "model": "create:encased_fluid_pipe/closed_east"
-   }
-  },
-  {
-   "when": {
-    "west": "true"
-   },
-   "apply": {
-    "model": "create:encased_fluid_pipe/open_west"
-   }
-  },
-  {
-   "when": {
-    "west": "false"
-   },
-   "apply": {
-    "model": "create:encased_fluid_pipe/closed_west"
-   }
-  },
-  {
-   "when": {
-    "up": "true"
-   },
-   "apply": {
-    "model": "create:encased_fluid_pipe/open_up"
+    "model": "create:encased_fluid_pipe/block_flat",
+    "x": 270
    }
   },
   {
@@ -77,7 +14,43 @@
     "up": "false"
    },
    "apply": {
-    "model": "create:encased_fluid_pipe/closed_up"
+    "model": "create:encased_fluid_pipe/block_flat",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "north": "false"
+   },
+   "apply": {
+    "model": "create:encased_fluid_pipe/block_flat",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "false"
+   },
+   "apply": {
+    "model": "create:encased_fluid_pipe/block_flat"
+   }
+  },
+  {
+   "when": {
+    "west": "false"
+   },
+   "apply": {
+    "model": "create:encased_fluid_pipe/block_flat",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "false"
+   },
+   "apply": {
+    "model": "create:encased_fluid_pipe/block_flat",
+    "y": 270
    }
   },
   {
@@ -85,15 +58,52 @@
     "down": "true"
    },
    "apply": {
-    "model": "create:encased_fluid_pipe/open_down"
+    "model": "create:encased_fluid_pipe/block_open",
+    "x": 270
    }
   },
   {
    "when": {
-    "down": "false"
+    "up": "true"
    },
    "apply": {
-    "model": "create:encased_fluid_pipe/closed_down"
+    "model": "create:encased_fluid_pipe/block_open",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "create:encased_fluid_pipe/block_open",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "create:encased_fluid_pipe/block_open"
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "create:encased_fluid_pipe/block_open",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "create:encased_fluid_pipe/block_open",
+    "y": 270
    }
   }
  ]

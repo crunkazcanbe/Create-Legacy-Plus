@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "AAA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "create:boiler_tubes"
+  }
+}

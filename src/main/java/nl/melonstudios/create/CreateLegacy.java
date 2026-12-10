@@ -28,7 +28,7 @@ public class CreateLegacy {
     public static final String MODID = "create";
     public static final String NAME = "Create Legacy";
     public static final String VERSION = "26w45b";
-    static final String DEPENDENCIES = "required-after:melonlib@[1.11.3,);required-after:mixinbooter" + (inIDE ? "" : ";required-after-client:ctm");
+    static final String DEPENDENCIES = "required-after:melonlib@[1.11.3,);required-after:mixinbooter" + (inIDE ? "" : ";required-after-client:ctm;required-after:valkyrienskies");   // Aeronautics (AeroBlocks.HelmTE) implements VS / Rifted Valkyrium classes: without it Forge crashed with NoClassDefFoundError instead of naming the missing mod
 
     @SidedProxy(
             serverSide = "nl.melonstudios.create.proxy.CommonProxy",

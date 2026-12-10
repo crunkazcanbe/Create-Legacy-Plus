@@ -1,0 +1,8 @@
+{
+  "parent": "block/half_slab",
+  "textures": {
+    "bottom": "create:block/palette/small_asurine_bricks",
+    "top": "create:block/palette/small_asurine_bricks",
+    "side": "create:block/palette/small_asurine_bricks"
+  }
+}

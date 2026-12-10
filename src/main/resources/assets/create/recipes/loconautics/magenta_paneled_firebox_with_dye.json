@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "createFireboxPaneled"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dyeMagenta"
+    }
+  ],
+  "result": {
+    "item": "create:magenta_paneled_firebox"
+  }
+}

@@ -205,6 +205,9 @@ public final class AeroForces {
                     IBlockState n = world.getBlockState(te.getPos().offset(f));
                     boolean nozzle = n.getBlock() instanceof BlockNozzle && n.getValue(net.minecraft.block.BlockDirectional.FACING) == f;
                     found.add(new FanSource((TileEntityEncasedFan) te, f, nozzle));
+                } else if (te instanceof nl.melonstudios.create.tileentity.actor.TileEntityBearing && !(te instanceof Source)) {
+                    BearingWings bw = BearingWings.of((nl.melonstudios.create.tileentity.actor.TileEntityBearing) te);
+                    if (bw != null) found.add(bw);
                 } else if (te instanceof Throttle.TE) lever = Math.max(lever, ((Throttle.TE) te).power);
                 else if (te instanceof AeroBlocks.HelmTE) {
                     IBlockState s = world.getBlockState(te.getPos());
@@ -280,6 +283,62 @@ public final class AeroForces {
             if (speed == 0 || this.fan.isInvalid()) return;
             double n = speed * AeroContent.Cfg.fanThrustPerRpm * this.factor * p.throttle();
             p.pushLocal(this.at, new Vector3d(this.dir).mul(n));
+        }
+    }
+
+    // ------------------------------------------------------------------ wings on a plain bearing
+    /**
+     * Sable gives every block on a moving body air resistance; our ships only get it where we add it. A plain Create
+     * Mechanical Bearing on a ship whose contraption carries Clockwork Wings / Flaps (or sails) gets their lift/drag at
+     * the bearing's current angle - so a Torsion Spring swinging a bearing works as an aileron / elevator / rudder.
+     */
+    static final class BearingWings implements Source {
+        private final nl.melonstudios.create.tileentity.actor.TileEntityBearing bearing;
+        private final double[][] wings;
+        private final EnumFacing facing;
+
+        private BearingWings(nl.melonstudios.create.tileentity.actor.TileEntityBearing b, double[][] wings, EnumFacing f) {
+            this.bearing = b;
+            this.wings = wings;
+            this.facing = f;
+        }
+
+        @Nullable
+        static BearingWings of(nl.melonstudios.create.tileentity.actor.TileEntityBearing b) {
+            if (!b.isAssembled() || b.attachedContraptionEntity == null || b.attachedContraptionEntity.contraption == null) return null;
+            List<double[]> out = new ArrayList<>();
+            for (Map.Entry<BlockPos, IBlockState> e : b.attachedContraptionEntity.contraption.blocks.entrySet()) {
+                IBlockState s = e.getValue();
+                BlockPos p = e.getKey();
+                if (s.getBlock() instanceof nl.melonstudios.create.clockwork.CwAero.Wing)
+                    out.add(new double[]{p.getX(), p.getY(), p.getZ(), s.getValue(nl.melonstudios.create.clockwork.CwAero.AXIS).ordinal(), 0.6});
+            }
+            return out.isEmpty() ? null : new BearingWings(b, out.toArray(new double[0][]), b.getFacing());
+        }
+
+        @Override
+        public void physics(Phys p) {
+            if (this.bearing.isInvalid() || !this.bearing.isAssembled()) return;
+            nl.melonstudios.create.clockwork.CwAero.Air air = nl.melonstudios.create.clockwork.CwAero.Air.of(p.ship);
+            if (air == null) return;
+            EnumFacing f = this.facing;
+            Vector3d axis = new Vector3d(f.getAxis() == EnumFacing.Axis.X ? 1 : 0, f.getAxis() == EnumFacing.Axis.Y ? 1 : 0, f.getAxis() == EnumFacing.Axis.Z ? 1 : 0);   // bearings turn about the + axis (TESR)
+            double rad = Math.toRadians(this.bearing.angle);
+            BlockPos anchor = this.bearing.getPos().offset(f);
+            Vector3d base = new Vector3d(anchor.getX() + 0.5, anchor.getY() + 0.5, anchor.getZ() + 0.5);
+            Vector3d sum = new Vector3d(), centre = new Vector3d();
+            double weight = 0;
+            for (double[] w : this.wings) {
+                Vector3d at = new Vector3d(w[0], w[1], w[2]).rotateAxis(rad, axis.x, axis.y, axis.z).add(base);
+                EnumFacing.Axis a = EnumFacing.Axis.values()[(int) w[3]];
+                Vector3d n = new Vector3d(a == EnumFacing.Axis.X ? 1 : 0, a == EnumFacing.Axis.Y ? 1 : 0, a == EnumFacing.Axis.Z ? 1 : 0).rotateAxis(rad, axis.x, axis.y, axis.z);
+                Vector3d force = air.surface(at, n, 1.0, false);
+                double m = force.length() + 1e-3;
+                sum.add(force);
+                centre.add(new Vector3d(at).mul(m));
+                weight += m;
+            }
+            if (weight > 0) p.push(centre.div(weight), sum);
         }
     }
 

@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "create:block/palette/cap_andesite",
+    "side": "create:block/palette/andesite_pillar"
+  }
+}

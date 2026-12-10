@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:bolted_casing",
+      "data": 2
+    },
+    {
+      "item": "create:cogwheel_small"
+    }
+  ],
+  "result": {
+    "item": "create:magenta_bolted_encased_cogwheel"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBT",
+    "BBB",
+    "GPG"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:stone_button"
+    },
+    "T": {
+      "item": "create:ingredient",
+      "data": 11
+    },
+    "G": {
+      "item": "create:ingredient",
+      "data": 25
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 14
+    }
+  },
+  "result": {
+    "item": "create:linked_typewriter"
+  }
+}

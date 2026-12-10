@@ -3,12 +3,12 @@
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
-		"back": "create:block/funnel_back",
-		"base": "create:block/funnel_andesite",
-		"direction": "create:block/funnel_andesite_pull",
-		"redstone": "create:block/funnel_andesite_unpowered",
-		"particle": "create:block/block_andesite_alloy",
-		"block": "create:block/block_andesite_alloy"
+		"back": "create:block/funnel/funnel_back",
+		"base": "create:block/funnel/andesite_funnel",
+		"direction": "create:block/funnel/andesite_funnel_pull",
+		"redstone": "create:block/funnel/andesite_funnel_unpowered",
+		"particle": "create:block/andesite_block",
+		"block": "create:block/andesite_block"
 	},
 	"elements": [
 		{

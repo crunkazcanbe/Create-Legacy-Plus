@@ -1,9 +1,9 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "create:block/shaft",
-		"1": "create:block/shaft_top",
-		"particle": "create:block/shaft"
+		"0": "create:block/axis",
+		"1": "create:block/axis_top",
+		"particle": "create:block/axis"
 	},
 	"elements": [
 		{

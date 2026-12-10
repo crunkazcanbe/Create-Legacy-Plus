@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L",
+    "B",
+    "T"
+  ],
+  "key": {
+    "L": {
+      "item": "create:ingredient",
+      "data": 11
+    },
+    "B": {
+      "item": "create:industrial_iron_block"
+    },
+    "T": {
+      "item": "create:gearshift"
+    }
+  },
+  "result": {
+    "item": "create:transmission"
+  }
+}

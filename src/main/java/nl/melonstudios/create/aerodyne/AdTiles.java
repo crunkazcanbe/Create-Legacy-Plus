@@ -128,7 +128,7 @@ public final class AdTiles {
             if (s == exhaust || need <= 0) continue;
             BlockPos o = pos.offset(s);
             TileEntity te = world.getTileEntity(o);
-            if (te == null || te instanceof EngineTE || te instanceof FanPartTE) continue;
+            if (te == null || te instanceof EngineTE || te instanceof FanPartTE || te instanceof Airliner.Shell.TE) continue;
             if (te instanceof FuelTankTE) {
                 for (FuelTankTE t : group(world, o)) {
                     if (!done.add(t)) continue;

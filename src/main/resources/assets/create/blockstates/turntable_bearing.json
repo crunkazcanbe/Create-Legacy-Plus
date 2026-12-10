@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:loconautics/turntable_bearing"
+    },
+    "facing=down": {
+      "model": "create:loconautics/turntable_bearing"
+    },
+    "facing=north": {
+      "model": "create:loconautics/turntable_bearing"
+    },
+    "facing=south": {
+      "model": "create:loconautics/turntable_bearing"
+    },
+    "facing=east": {
+      "model": "create:loconautics/turntable_bearing"
+    },
+    "facing=west": {
+      "model": "create:loconautics/turntable_bearing"
+    }
+  }
+}

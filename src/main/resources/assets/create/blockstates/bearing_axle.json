@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "axis=x,upside_down=false": {
+      "model": "create:loconautics/bearing_axle",
+      "y": 90
+    },
+    "axis=x,upside_down=true": {
+      "model": "create:loconautics/bearing_axle",
+      "y": 90,
+      "x": 180
+    },
+    "axis=z,upside_down=false": {
+      "model": "create:loconautics/bearing_axle"
+    },
+    "axis=z,upside_down=true": {
+      "model": "create:loconautics/bearing_axle",
+      "x": 180
+    }
+  }
+}

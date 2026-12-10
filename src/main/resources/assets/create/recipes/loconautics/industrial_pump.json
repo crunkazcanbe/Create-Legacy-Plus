@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AB"
+  ],
+  "key": {
+    "A": {
+      "item": "create:cogwheel_small"
+    },
+    "B": {
+      "item": "create:industrial_pipe"
+    }
+  },
+  "result": {
+    "item": "create:industrial_pump"
+  }
+}

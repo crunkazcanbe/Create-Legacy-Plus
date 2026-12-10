@@ -152,6 +152,10 @@ public class EntityContraptionTrain extends EntityContraptionBase {
         while (k < this.path.size() - 1 && this.cum.get(k) < this.head - 1e-3) k++;
         if (k < 1) return;
         Vec3d last = this.pointAt(this.head), prev = this.path.get(k - 1);
+        // only trim on plain track: stopped inside a curve's cell or on its arc, the cell under the nose is not one the path can
+        // be rebuilt from (the train sat there forever with "end of the line" - found with two trains on a figure-8)
+        BlockPos cell = new BlockPos(MathHelper.floor(last.x), MathHelper.floor(last.y), MathHelper.floor(last.z));
+        if (!(this.world.getBlockState(cell).getBlock() instanceof nl.melonstudios.create.block.train.BlockTrack)) return;
         while (this.path.size() > k) { this.path.remove(this.path.size() - 1); this.cum.remove(this.cum.size() - 1); }
         this.addPoint(last);
         Vec3d d = last.subtract(prev);
@@ -748,6 +752,7 @@ public class EntityContraptionTrain extends EntityContraptionBase {
                 if (copy != null) { copy.validate(); this.world.setTileEntity(pos, copy); copy.markDirty(); }
             }
         }
+        nl.melonstudios.create.entity.EntityGlueBox.respawn(this.world, this.contraption.glueBoxes, q -> BlockRotationHelper.transform(self, EnumFacing.Axis.Y, rot, q));
         for (GluedSurface surface : this.contraption.gluedSurfaces) {
             EntityGlue glue = new EntityGlue(this.world, new GluedSurface(BlockRotationHelper.transform(self, EnumFacing.Axis.Y, rot, surface.pos),
                     BlockRotationHelper.rotate(surface.side, EnumFacing.Axis.Y, rot)));

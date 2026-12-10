@@ -139,6 +139,7 @@ public class EntityContraptionGantry extends EntityContraptionBase {
                 if (copy != null) { copy.validate(); this.world.setTileEntity(at, copy); copy.markDirty(); }
             }
         }
+        nl.melonstudios.create.entity.EntityGlueBox.respawn(this.world, this.contraption.glueBoxes, self::add);
         for (GluedSurface g : this.contraption.gluedSurfaces) {
             EntityGlue glue = new EntityGlue(this.world, new GluedSurface(self.add(g.pos), g.side));
             glue.wasCovered = true;

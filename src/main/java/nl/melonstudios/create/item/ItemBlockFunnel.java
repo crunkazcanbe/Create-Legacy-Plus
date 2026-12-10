@@ -43,6 +43,19 @@ public class ItemBlockFunnel extends Item implements IBypassBlockUse {
         ItemStack held = player.getHeldItem(hand);
         if (!held.isEmpty() && player.canPlayerEdit(pos, facing, held)) {
             FunnelSet set = FunnelSets.get(this.set);
+            if (facing.getAxis().isVertical()) {   // Create: on a floor (facing up) or under a block (facing down)
+                IBlockState placed = set.getVertical().getDefaultState()
+                        .withProperty(nl.melonstudios.create.block.funnel.BlockFunnelVertical.FACING, facing)
+                        .withProperty(BlockFunnelWall.POWERED, BlockKineticBase.isPosPowered(worldIn, pos))
+                        .withProperty(BlockFunnelWall.FUNNEL_STATE, player.isSneaking() ? EnumFunnelState.INSERTING : EnumFunnelState.EXTRACTING);
+                if (worldIn.mayPlace(placed.getBlock(), pos, false, facing, player) && worldIn.setBlockState(pos, placed, 11)) {
+                    IBlockState state = worldIn.getBlockState(pos);
+                    SoundType soundType = state.getBlock().getSoundType(state, worldIn, pos, player);
+                    worldIn.playSound(player, pos, soundType.getPlaceSound(), SoundCategory.BLOCKS, (soundType.getVolume() + 1.0F) * 0.5F, soundType.getPitch() * 0.8F);
+                    held.shrink(1);
+                    return EnumActionResult.SUCCESS;
+                }
+            }
             if (facing.getAxis().isHorizontal()) {
                 IBlockState placed = set.getWall().getDefaultState()
                         .withProperty(BlockFunnelWall.FACING, facing)
@@ -66,6 +79,12 @@ public class ItemBlockFunnel extends Item implements IBypassBlockUse {
 
     public boolean placeBlockAt(ItemStack stack, EntityPlayer player, World world, BlockPos pos, EnumFacing side, float hitX, float hitY, float hitZ, IBlockState newState) {
         FunnelSet set = FunnelSets.get(this.set);
+        if (side.getAxis().isVertical()) {
+            return world.setBlockState(pos, set.getVertical().getDefaultState()
+                    .withProperty(nl.melonstudios.create.block.funnel.BlockFunnelVertical.FACING, side)
+                    .withProperty(BlockFunnelWall.POWERED, BlockKineticBase.isPosPowered(world, pos))
+                    .withProperty(BlockFunnelWall.FUNNEL_STATE, player.isSneaking() ? EnumFunnelState.INSERTING : EnumFunnelState.EXTRACTING), 11);
+        }
         if (side.getAxis().isHorizontal()) {
             return world.setBlockState(pos, set.getWall().getDefaultState()
                     .withProperty(BlockFunnelWall.FACING, side)

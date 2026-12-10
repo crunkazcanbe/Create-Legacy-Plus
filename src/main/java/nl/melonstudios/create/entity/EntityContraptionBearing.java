@@ -286,6 +286,7 @@ public class EntityContraptionBearing extends EntityContraptionBase implements I
                 }
             }
         }
+        nl.melonstudios.create.entity.EntityGlueBox.respawn(this.world, this.contraption.glueBoxes, q -> BlockRotationHelper.transform(self, axis, rotation, q));
         for (GluedSurface surface : this.contraption.gluedSurfaces) {
             BlockPos pos = BlockRotationHelper.transform(self, axis, rotation, surface.pos); // self.add(surface.pos);
             EntityGlue entityGlue = new EntityGlue(this.world, new GluedSurface(pos, BlockRotationHelper.rotate(surface.side, axis, rotation)));

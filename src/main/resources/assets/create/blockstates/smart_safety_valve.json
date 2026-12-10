@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:loconautics/smart_safety_valve"
+    },
+    "facing=down": {
+      "model": "create:loconautics/smart_safety_valve",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:loconautics/smart_safety_valve",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "create:loconautics/smart_safety_valve",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "create:loconautics/smart_safety_valve",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "create:loconautics/smart_safety_valve",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

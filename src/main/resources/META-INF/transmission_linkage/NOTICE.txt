@@ -1,0 +1,6 @@
+Pneumatic Connection Head, Pneumatic Regulator, Pneumatic / Creative Pneumatic Rod, Universal Joint Head, the
+Brass / Andesite Universal Joint Rods and the Kinetic Conversion Bearing are ported from "Create Aeronautics: Transmission & Linkage" by enxv233
+(https://github.com/userenxv/aeronautics-utility-objects), licensed CC BY-NC 4.0
+(https://creativecommons.org/licenses/by-nc/4.0/). Its textures and models are used with credit (namespace
+changed, assets/create/textures|models/block/aeronautics/tl); the code is our own 1.12 rewrite for Valkyrien
+Skies. NON-COMMERCIAL: this part of Create Legacy+ may not be sold or used commercially.

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " s ",
+    "dpd",
+    " b "
+  ],
+  "key": {
+    "s": {
+      "item": "create:shaft"
+    },
+    "d": {
+      "item": "minecraft:slime_ball"
+    },
+    "p": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "b": {
+      "item": "create:casing",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "create:universal_joint_head"
+  }
+}

@@ -57,7 +57,7 @@ public abstract class BlockCopycat extends Block implements ITileEntityProvider,
         @Override public String valueToString(IBlockState value) { return value.toString(); }
     };
 
-    BlockCopycat(String name) {
+    protected BlockCopycat(String name) {
         super(Material.IRON, MapColor.GRAY);
         this.setRegistryName(name);
         this.setUnlocalizedName("create." + name);

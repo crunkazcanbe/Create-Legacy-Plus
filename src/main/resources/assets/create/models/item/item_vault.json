@@ -1,6 +1,3 @@
 {
-  "parent": "create:block/item_vault",
-  "textures": {
-    "end": "create:block/vault/vault_front_item"
-  }
+ "parent": "create:block/item_vault"
 }

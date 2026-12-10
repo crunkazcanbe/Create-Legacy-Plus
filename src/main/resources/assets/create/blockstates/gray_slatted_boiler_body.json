@@ -1,0 +1,48 @@
+{
+  "variants": {
+    "axis=z,neg=false,pos=false": {
+      "model": "create:loconautics/boiler_body_slatted"
+    },
+    "axis=z,neg=true,pos=false": {
+      "model": "create:loconautics/boiler_body_slatted"
+    },
+    "axis=z,neg=false,pos=true": {
+      "model": "create:loconautics/boiler_body_slatted"
+    },
+    "axis=z,neg=true,pos=true": {
+      "model": "create:loconautics/boiler_body_slatted"
+    },
+    "axis=x,neg=false,pos=false": {
+      "model": "create:loconautics/boiler_body_slatted",
+      "y": 90
+    },
+    "axis=x,neg=true,pos=false": {
+      "model": "create:loconautics/boiler_body_slatted",
+      "y": 90
+    },
+    "axis=x,neg=false,pos=true": {
+      "model": "create:loconautics/boiler_body_slatted",
+      "y": 90
+    },
+    "axis=x,neg=true,pos=true": {
+      "model": "create:loconautics/boiler_body_slatted",
+      "y": 90
+    },
+    "axis=y,neg=false,pos=false": {
+      "model": "create:loconautics/boiler_body_slatted",
+      "x": 90
+    },
+    "axis=y,neg=true,pos=false": {
+      "model": "create:loconautics/boiler_body_slatted",
+      "x": 90
+    },
+    "axis=y,neg=false,pos=true": {
+      "model": "create:loconautics/boiler_body_slatted",
+      "x": 90
+    },
+    "axis=y,neg=true,pos=true": {
+      "model": "create:loconautics/boiler_body_slatted",
+      "x": 90
+    }
+  }
+}

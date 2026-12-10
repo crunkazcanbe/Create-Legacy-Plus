@@ -23,14 +23,18 @@ public class TESRBearingBase<T extends TileEntityBearingBase> extends TESRKineti
     protected void render(T te, float pt, float alpha) {
         EnumFacing facing = te.getFacing();
         this.spinHalfShaft(te, te.speed, facing.getOpposite(), pt);
-        if (te.isAssembled()) {
+        if (te.isAssembled()) {   // idle: the top is baked into the block model; assembled: the turning top is drawn here
             {
                 GlStateManager.pushMatrix();
-                IBlockState state = BlockRender.byEnum(EnumRenderPart.getBearingPlate(facing));
+                IBlockState state = BlockRender.byEnum(this.plate(facing));
                 IBakedModel model = this.mc.getBlockRendererDispatcher().getModelForState(state);
                 this.rotateModel((float)MathHelper.clampedLerp(te.angleOld, te.angle, pt), facing.getAxis(), model, state, 1.0F);
                 GlStateManager.popMatrix();
             }
         }
+    }
+
+    protected EnumRenderPart plate(EnumFacing facing) {
+        return EnumRenderPart.getBearingPlate(facing);
     }
 }

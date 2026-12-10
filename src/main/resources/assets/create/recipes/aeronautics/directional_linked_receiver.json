@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A",
+    "B",
+    "C"
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 11
+    },
+    "B": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "create:directional_linked_receiver"
+  }
+}

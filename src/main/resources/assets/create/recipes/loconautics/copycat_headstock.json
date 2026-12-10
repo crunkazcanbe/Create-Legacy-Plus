@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AA"
+  ],
+  "key": {
+    "A": {
+      "type": "forge:ore_dict",
+      "ore": "ingotZinc"
+    }
+  },
+  "result": {
+    "item": "create:copycat_headstock",
+    "count": 4
+  }
+}

@@ -112,7 +112,7 @@ public class TileEntityPress extends TileEntityKinetic implements IHaltBeltConte
                                             this.pos.getZ() + 0.5,
                                             depot
                                     );
-                                    stack = SequenceRecipe.advance(stack).copy();
+                                    stack = stack.copy(); stack.setCount(1); stack = SequenceRecipe.advance(stack).copy();   // one item per press; advance() mutated the presented stack and output all of it (dupe)
                                     depot.decreasePresentedAndAddOutput(stack);
                                     flag = true;
                                 }

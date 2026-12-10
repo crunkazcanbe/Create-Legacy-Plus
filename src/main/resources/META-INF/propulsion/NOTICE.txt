@@ -1,0 +1,37 @@
+Create: Aerodyne Propulsion - Create Propulsion port
+====================================================
+
+Parts of Create: Aerodyne Propulsion (inside the Create Legacy+ jar, modid createaerodyne, registry names
+createaerodyne:prop_*) are a 1.12.2 / Valkyrien Skies 1 port of:
+
+1. Create: Propulsion (Create + Valkyrien Skies 2 add-on, 1.20.1)
+   https://github.com/chj990707/Create-Propulsion  -  MIT License, Copyright (c) 2025 Sergey Feduk
+   (LICENSE-Create-Propulsion-MIT.txt). Code ideas/logic AND art (models, textures, the thruster loop sound) used:
+   thruster, creative thruster, ion thruster, hot air burner, hot air pump, envelopes, enveloped shaft, redstone
+   magnet, optical sensor, inline optical sensor, tilt adapter, wing, tempered wing, liquid / solid burner,
+   Stirling engine, reaction wheel, lodestone tracker, optical lens.
+
+2. Create Propulsion: Simulated (NeoForge 1.21.1)
+   https://github.com/Propulsion-Team/create-propulsion-simulated
+   Code: GNU GPL v3.0 or later (GPL-3.0-or-later.txt). Art: Creative Commons BY-NC-SA 4.0 (CC-BY-NC-SA-4.0.txt) with
+   the additional distribution permission in LICENSE-Create-Propulsion-Simulated.md.
+   Used: vector thruster (+ moving nozzle model), RCS thruster (single + full), solid fuel thruster models and
+   textures (textures/block/propulsion/{vector_thruster,liquid_vector_thruster,creative_vector_thruster,rcs,
+   solid_fuel_thruster_open,solid_fuel_thruster_closed}.png and the matching models), sounds
+   propulsion/ion_thruster_loop.ogg and propulsion/rcs_loop.ogg. The Java that follows the Simulated behaviour
+   (vector / RCS / solid fuel thrusters in PropTiles, PropBlocks, PropClient) is GPL-3.0-or-later.
+
+   NOT FOR SALE: the CC BY-NC-SA 4.0 art may not be used commercially (except as the LICENSE's additional
+   permission allows: free downloads on mod platforms with creator rewards). Adaptations of that art stay
+   CC BY-NC-SA 4.0 (share-alike).
+
+Credits (from the Create Propulsion: Simulated page)
+  Developers: kyivsec (programming, GUI design, documentation), snowylol_ (programming), Djrag (artwork)
+  Original developers (1.20.1): DeltaSF (creator), Tronco_78, Bunting_chj
+  Programming: reset300, justatypicalpotato, central_c44, Cubester
+  3D design: FoxyFox909, proto_narrator, CosmicDustix, TechpriestAntharann, PacificCyan, Xtraflux, enderrenderer
+  Artwork: FoxyFox909, proto_narrator, CosmicDustix, TechpriestAntharann, PacificCyan, Sipgeraf, Xtraflux, red.king.,
+           enderrenderer, naturers
+  Sound: hotrod_spider
+
+Port: crunkazcanbe (Create Legacy+ / Pride). Not an official Create Propulsion release.

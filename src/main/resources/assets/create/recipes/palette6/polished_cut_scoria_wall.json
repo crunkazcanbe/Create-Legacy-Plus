@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:palette_polished_cut",
+      "data": 8
+    }
+  },
+  "result": {
+    "item": "create:polished_cut_scoria_wall",
+    "count": 6
+  }
+}

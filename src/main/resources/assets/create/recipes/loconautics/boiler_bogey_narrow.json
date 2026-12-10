@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:boiler_bogey"
+    },
+    {
+      "item": "create:industrial_iron_sheet"
+    }
+  ],
+  "result": {
+    "item": "create:boiler_bogey_narrow"
+  }
+}

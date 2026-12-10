@@ -259,6 +259,7 @@ public final class RecipeInit {
                     300
             );
         }
+        nl.melonstudios.create.palette.Palette6.cutting(recipes);   // Create 6 palette (cut / polished cut / cut bricks / small bricks ...)
 
         recipes.addRecipe("create:efficient_oak",
                 Ingredient.of(new ItemStack(Blocks.LOG, 1, 0), false),

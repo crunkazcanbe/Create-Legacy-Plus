@@ -33,29 +33,45 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 public class BlockFluidTank extends Block implements ITileEntityProvider {
+    /** Create's FluidTankBlock.Shape: which window (if any) this block of the tank shows */
     public enum Shape implements IStringSerializable {
-        SINGLE, BOTTOM, MIDDLE, TOP;
+        PLAIN, WINDOW, WINDOW_NW, WINDOW_SW, WINDOW_NE, WINDOW_SE;
         @Override public String getName() { return this.name().toLowerCase(); }
     }
     public static final PropertyEnum<Shape> SHAPE = PropertyEnum.create("shape", Shape.class);
+    public static final net.minecraft.block.properties.PropertyBool TOP = net.minecraft.block.properties.PropertyBool.create("top"),
+            BOTTOM = net.minecraft.block.properties.PropertyBool.create("bottom");
 
     public BlockFluidTank() {
         super(Material.IRON, MapColor.ADOBE);
         this.setHardness(1.5F);
         this.setSoundType(SoundType.METAL);
-        this.setDefaultState(this.blockState.getBaseState().withProperty(SHAPE, Shape.SINGLE));
+        this.setDefaultState(this.blockState.getBaseState().withProperty(SHAPE, Shape.WINDOW).withProperty(TOP, true).withProperty(BOTTOM, true));
     }
 
     @Override
-    protected BlockStateContainer createBlockState() { return new BlockStateContainer(this, SHAPE); }
+    protected BlockStateContainer createBlockState() { return new BlockStateContainer(this, SHAPE, TOP, BOTTOM); }
 
     @Override
     public int getMetaFromState(IBlockState state) { return 0; }
 
+    /** Create's FluidTankBlockEntity.setWindows: 1 wide = windows all round, 2x2 = a corner window per block, 3x3 = windows on the edge middles */
     @Override
     public IBlockState getActualState(IBlockState state, IBlockAccess world, BlockPos pos) {
-        boolean up = world.getBlockState(pos.up()).getBlock() == this, down = world.getBlockState(pos.down()).getBlock() == this;
-        return state.withProperty(SHAPE, up && down ? Shape.MIDDLE : up ? Shape.BOTTOM : down ? Shape.TOP : Shape.SINGLE);
+        int[] sq = nl.melonstudios.create.tileentity.TileEntityFluidTank.square(world, pos);
+        int ox = pos.getX() - sq[1], oz = pos.getZ() - sq[2];
+        Shape shape = Shape.PLAIN;
+        if (sq[0] == 1) shape = Shape.WINDOW;
+        else if (sq[0] == 2) shape = ox == 0 ? oz == 0 ? Shape.WINDOW_NW : Shape.WINDOW_SW : oz == 0 ? Shape.WINDOW_NE : Shape.WINDOW_SE;
+        else if (Math.abs(ox - oz) == 1) shape = Shape.WINDOW;
+        boolean top = !this.sameTank(world, pos.up(), sq), bottom = !this.sameTank(world, pos.down(), sq);
+        return state.withProperty(SHAPE, shape).withProperty(TOP, top).withProperty(BOTTOM, bottom);
+    }
+
+    private boolean sameTank(IBlockAccess world, BlockPos p, int[] sq) {
+        if (world.getBlockState(p).getBlock() != this) return false;
+        int[] o = nl.melonstudios.create.tileentity.TileEntityFluidTank.square(world, p);
+        return o[0] == sq[0] && o[1] == sq[1] && o[2] == sq[2];
     }
 
     @Nullable

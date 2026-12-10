@@ -36,10 +36,8 @@ public class BlockCreativeMotor extends BlockKineticDirectionalBase implements I
             TileEntity te = worldIn.getTileEntity(pos);
             if (te instanceof TileEntityCreativeMotor) {
                 TileEntityCreativeMotor motor = (TileEntityCreativeMotor) te;
-                if (playerIn.isSneaking()) motor.speedIndex = Math.max(motor.speedIndex - 1, 0);
-                else motor.speedIndex = Math.min(motor.speedIndex + 1, 17);
-                motor.updateGeneratedRotation();
-                motor.sync();
+                if (worldIn.isRemote) return true;
+                motor.change(playerIn, playerIn.isSneaking() ? -1 : 1);
             }
             return true;
         }

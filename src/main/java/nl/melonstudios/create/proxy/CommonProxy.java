@@ -134,6 +134,8 @@ public class CommonProxy {
         this.registerTE(TileEntityItemDrain.class, "item_drain");
         this.registerTE(TileEntityFunnelWall.class, "funnel_wall");
         this.registerTE(TileEntityFunnelWallAdvanced.class, "funnel_wall_advanced");
+        this.registerTE(nl.melonstudios.create.tileentity.funnel.TileEntityFunnelVertical.class, "funnel_vertical");
+        this.registerTE(nl.melonstudios.create.tileentity.funnel.TileEntityFunnelVerticalAdvanced.class, "funnel_vertical_advanced");
         this.registerTE(nl.melonstudios.create.tileentity.TileEntityBeltTunnel.class, "andesite_tunnel");
         this.registerTE(nl.melonstudios.create.tileentity.TileEntityBrassTunnel.class, "brass_tunnel");
         this.registerTE(nl.melonstudios.create.tileentity.TileEntityEncasedCogwheel.class, "encased_cogwheel");
@@ -162,6 +164,10 @@ public class CommonProxy {
     }
 
     public void spawnSoul(net.minecraft.world.World world, double x, double y, double z) {}
+    /** Create AirFlowParticle for the encased fan at fanPos */
+    public void spawnAirFlow(net.minecraft.world.World world, net.minecraft.util.math.BlockPos fanPos, double x, double y, double z) {}
+    /** small cyan soul fire flame (1.12 has no SOUL_FIRE_FLAME particle) */
+    public void spawnSoulFlame(net.minecraft.world.World world, double x, double y, double z, double mx, double my, double mz) {}
 
     public void spawnRedstoneFX(double x, double y, double z, double mx, double my, double mz, float size, float r, float g, float b) {
 

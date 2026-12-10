@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "T  ",
+    "TT ",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:cut_orestone",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "create:cut_limestone_stairs",
+    "count": 4
+  }
+}

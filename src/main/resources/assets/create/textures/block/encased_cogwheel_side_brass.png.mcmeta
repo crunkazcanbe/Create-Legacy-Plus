@@ -1,0 +1,18 @@
+{
+  "ctm": {
+    "ctm_version": 1,
+    "type": "CTM",
+    "layer": "SOLID",
+    "textures": [
+      "create:block/encased_cogwheel_side_brass_ctm"
+    ],
+    "extra": {
+      "connect_to": [
+        { "block": "create:brass_encased_cogwheel" },
+        { "block": "create:brass_encased_large_cogwheel" },
+        { "block": "create:brass_encased_flanged_cogwheel" },
+        { "block": "create:brass_encased_large_flanged_cogwheel" }
+      ]
+    }
+  }
+}

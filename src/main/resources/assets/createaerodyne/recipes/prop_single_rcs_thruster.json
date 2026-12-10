@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "P"
+  ],
+  "key": {
+    "B": {
+      "item": "create:ingredient",
+      "data": 23
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_single_rcs_thruster",
+    "count": 2
+  }
+}

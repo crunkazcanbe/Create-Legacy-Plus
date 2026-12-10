@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IFI",
+    "BBB"
+  ],
+  "key": {
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "B": {
+      "item": "minecraft:brick_block"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_solid_burner",
+    "count": 1
+  }
+}

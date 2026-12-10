@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:aeronautics/tl/hydraulic_hinge_sleeve"
+    },
+    "facing=down": {
+      "model": "create:aeronautics/tl/hydraulic_hinge_sleeve"
+    },
+    "facing=north": {
+      "model": "create:aeronautics/tl/hydraulic_hinge_sleeve"
+    },
+    "facing=east": {
+      "model": "create:aeronautics/tl/hydraulic_hinge_sleeve"
+    },
+    "facing=south": {
+      "model": "create:aeronautics/tl/hydraulic_hinge_sleeve"
+    },
+    "facing=west": {
+      "model": "create:aeronautics/tl/hydraulic_hinge_sleeve"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "SAS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "createaerodyne:prop_single_rcs_thruster"
+    },
+    "A": {
+      "item": "create:casing",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_rcs_thruster",
+    "count": 1
+  }
+}

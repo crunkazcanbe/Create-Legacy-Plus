@@ -1,0 +1,6 @@
+{
+ "parent": "createaerodyne:block/propulsion/inline_optical_sensor_base",
+ "textures": {
+  "0": "createaerodyne:block/propulsion/inline_optical_sensor_powered"
+ }
+}

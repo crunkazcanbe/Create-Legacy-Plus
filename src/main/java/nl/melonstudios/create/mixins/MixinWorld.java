@@ -33,8 +33,10 @@ public abstract class MixinWorld implements IExtensionWorld {
     @Shadow
     public abstract void removeEntity(Entity entityIn);
 
+    /** concurrent: Valkyrien Skies removes ship tile entities while another thread adds some (a 4.5 kt ship deletion
+     *  crashed the server with a ConcurrentModificationException in removeIf below) */
     @Unique
-    private final Set<ITileEntityWithContraption> create$contraptionTileEntities = new HashSet<>();
+    private final Set<ITileEntityWithContraption> create$contraptionTileEntities = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     @Override
     public Set<ITileEntityWithContraption> create$getContraptionTileEntities() {

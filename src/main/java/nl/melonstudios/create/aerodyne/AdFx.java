@@ -188,6 +188,7 @@ public final class AdFx {
         if (s < 0.03 && !igniting) return;
         SoundEvent ev;
         switch (te.kind) {
+            case AIRLINER: ev = te instanceof Airliner.AirlinerTE && ((Airliner.AirlinerTE) te).cRev > 0.6F ? AdContent.sAirlinerReverse : AdContent.sAirliner; break;
             case TURBOJET: ev = AdContent.sJet; break;
             case ROCKET: ev = AdContent.sRocket; break;
             case BEAM: ev = AdContent.sBeam; break;
@@ -200,6 +201,55 @@ public final class AdFx {
         Loop l = new Loop(te, ev);
         te.loopSound = l;
         Minecraft.getMinecraft().getSoundHandler().playSound(l);
+    }
+
+    /**
+     * airliner: heat shimmer behind the core + bypass, light grey exhaust haze at high power, condensation wisps in the
+     * inlet at take-off power, and reverser efflux blowing forward-outward from the open cascades.
+     */
+    static void airlinerTick(Airliner.AirlinerTE te) {
+        World w = te.getWorld();
+        float s = Math.abs(te.cSpool);
+        loop(te, s, false);
+        if (s < 0.05) return;
+        EnumFacing f = te.facing();
+        Vector3d e = new Vector3d(f.getFrontOffsetX(), f.getFrontOffsetY(), f.getFrontOffsetZ());
+        EnumFacing[] ax = EngineTE.gimbalAxes(f);
+        BlockPos o = te.getPos();
+        double cx = o.getX() + 0.5, cy = o.getY() + 0.5, cz = o.getZ() + 0.5;
+        if (te.cRev > 0.5) {
+            for (int i = 0; i < 2 + Math.round(3 * s); i++) {          // out of the cascades, radially + forward
+                double a = R.nextDouble() * Math.PI * 2;
+                double ux = Math.cos(a), vx = Math.sin(a);
+                double rx = ax[0].getFrontOffsetX() * ux + ax[1].getFrontOffsetX() * vx;
+                double ry = ax[0].getFrontOffsetY() * ux + ax[1].getFrontOffsetY() * vx;
+                double rz = ax[0].getFrontOffsetZ() * ux + ax[1].getFrontOffsetZ() * vx;
+                double px = cx + e.x * 0.3 + rx * 1.5, py = cy + e.y * 0.3 + ry * 1.5, pz = cz + e.z * 0.3 + rz * 1.5;
+                double v = 0.25 + 0.35 * s;
+                spawn(w, o, px, py, pz, (rx * 0.7 - e.x * 0.7) * v, (ry * 0.7 - e.y * 0.7) * v + 0.01, (rz * 0.7 - e.z * 0.7) * v, PUFF, 2.2F);
+            }
+            return;
+        }
+        double exit = 2.55;
+        for (int i = 0; i < 2 + Math.round(4 * s); i++) {               // heat shimmer: core (hot) + bypass ring (cool)
+            boolean core = R.nextFloat() < 0.6;
+            double rad = core ? R.nextDouble() * 0.5 : 0.9 + R.nextDouble() * 0.4;
+            double a = R.nextDouble() * Math.PI * 2;
+            double ox = (ax[0].getFrontOffsetX() * Math.cos(a) + ax[1].getFrontOffsetX() * Math.sin(a)) * rad;
+            double oy = (ax[0].getFrontOffsetY() * Math.cos(a) + ax[1].getFrontOffsetY() * Math.sin(a)) * rad;
+            double oz = (ax[0].getFrontOffsetZ() * Math.cos(a) + ax[1].getFrontOffsetZ() * Math.sin(a)) * rad;
+            double d = exit + R.nextDouble() * 5 * s;
+            double v = 0.15 + 0.5 * s;
+            spawn(w, o, cx + e.x * d + ox, cy + e.y * d + oy, cz + e.z * d + oz, e.x * v, e.y * v + 0.01, e.z * v, SHIMMER, core ? 3.0F : 2.4F);
+        }
+        if (s > 0.45 && R.nextFloat() < s * 0.8) {                        // thin exhaust haze
+            double d = exit + 1 + R.nextDouble() * 6 * s;
+            spawn(w, o, cx + e.x * d + rnd(0.5), cy + e.y * d + rnd(0.5), cz + e.z * d + rnd(0.5), e.x * 0.35 * s, e.y * 0.35 * s + 0.015, e.z * 0.35 * s, SMOKE, 3.2F);
+        }
+        if (s > 0.85 && R.nextInt(3) == 0) {                             // inlet vortex wisp at take-off power
+            double d = -2.7 - R.nextDouble() * 1.5;
+            spawn(w, o, cx + e.x * d + rnd(0.6), cy + e.y * d + rnd(0.6), cz + e.z * d + rnd(0.6), e.x * 0.2, e.y * 0.2, e.z * 0.2, MIST, 1.6F);
+        }
     }
 
     static void loopBooster(AdTiles.BoosterTE te, float s) {
@@ -259,7 +309,13 @@ public final class AdFx {
             float s = this.level();
             if (this.te.isInvalid() || s < 0.02F) { this.donePlaying = true; return; }
             this.place();
-            boolean big = this.event == AdContent.sRocket || this.event == AdContent.sBooster || this.event == AdContent.sAfterburner;
+            boolean big = this.event == AdContent.sRocket || this.event == AdContent.sBooster || this.event == AdContent.sAfterburner
+                    || this.event == AdContent.sAirliner || this.event == AdContent.sAirlinerReverse;
+            if (this.event == AdContent.sAirliner) {          // big fan: loud, pitch follows N1 from a low idle hum
+                this.volume = 3.0F * (0.3F + 0.7F * s);
+                this.pitch = 0.5F + 0.75F * s;
+                return;
+            }
             this.volume = (big ? 2.5F : 1.4F) * (0.25F + 0.75F * s);
             this.pitch = (this.event == AdContent.sJet || this.event == AdContent.sFan) ? 0.55F + 0.7F * s : 0.85F + 0.25F * s;
         }

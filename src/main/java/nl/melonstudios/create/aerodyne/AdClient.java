@@ -56,6 +56,7 @@ public final class AdClient {
             for (Item i : AdContent.ITEMS)
                 ModelLoader.setCustomModelResourceLocation(i, 0, new ModelResourceLocation(i.getRegistryName(), "inventory"));
             ClientRegistry.bindTileEntitySpecialRenderer(EngineTE.class, new EngineRenderer());
+            ClientRegistry.bindTileEntitySpecialRenderer(Airliner.AirlinerTE.class, new AirlinerRenderer());
             ClientRegistry.bindTileEntitySpecialRenderer(AdTiles.FanPartTE.class, new FanRenderer());
             ClientRegistry.bindTileEntitySpecialRenderer(AdTiles.BoosterTE.class, new BoosterRenderer());
             ClientRegistry.bindTileEntitySpecialRenderer(AdTiles.ControllerTE.class, new ControllerRenderer());
@@ -406,5 +407,82 @@ public final class AdClient {
             EnumFacing f = s.getValue(nl.melonstudios.create.block.BlockKineticDirectionalBase.FACING);
             this.spinHalfShaft(te, te.getSpeed(), f.getOpposite(), pt);
         }
+    }
+
+    // ================================================================== airliner turbofan
+    /**
+     * The whole 3x3x5 nacelle is drawn here (the blocks are invisible): static cowl / core parts, the translating
+     * reverser sleeve (slides 8 px aft and opens the cascades), 22 fan blades + the swirl spinner turning with N1,
+     * the hot core glow (no flame: a high-bypass exhaust is only heat shimmer, see AdFx.airlinerTick). Model space = exhaust NORTH, parts shifted by Part.oz px.
+     */
+    @SideOnly(Side.CLIENT)
+    static final class AirlinerRenderer extends TileEntitySpecialRenderer<Airliner.AirlinerTE> {
+        static IBakedModel part(Airliner.Part p) {
+            return Minecraft.getMinecraft().getBlockRendererDispatcher().getModelForState(AdContent.AIRLINER_PART.getDefaultState().withProperty(Airliner.PART, p));
+        }
+
+        static void at(Airliner.Part p, double extraZ) {
+            GlStateManager.pushMatrix();
+            GlStateManager.translate(0, 0, (p.oz + extraZ) / 16.0);
+            Draw.solid(part(p));
+            GlStateManager.popMatrix();
+        }
+
+        @Override
+        public void render(Airliner.AirlinerTE te, double x, double y, double z, float pt, int destroyStage, float alpha) {
+            if (te.getWorld() == null) return;
+            IBlockState st = te.getWorld().getBlockState(te.getPos());
+            if (st.getBlock() != AdContent.AIRLINER) return;
+            EnumFacing f = st.getValue(AdBlocks.FACING);
+            float s = Math.abs(Draw.lerp(te.prevSpool, te.cSpool, pt));
+            float rev = Draw.lerp(te.prevRev, te.cRev, pt);
+            float rot = te.blade < te.prevBlade ? te.blade + 360 : te.blade;
+            rot = Draw.lerp(te.prevBlade, rot, pt);
+            Draw.begin(x, y, z);
+            Draw.faceNorthBased(f);
+            at(Airliner.Part.AL_FRONT, 0);
+            at(Airliner.Part.AL_MID, 0);
+            at(Airliner.Part.AL_CASCADE, 0);
+            at(Airliner.Part.AL_TAIL, 0);
+            at(Airliner.Part.AL_SLEEVE, -8 * rev);
+            // fan: 22 blades + spinner about the engine axis (block centre in x/y)
+            GlStateManager.pushMatrix();
+            GlStateManager.translate(0.5, 0.5, 0);
+            GlStateManager.rotate(rot, 0, 0, 1);
+            GlStateManager.translate(-0.5, -0.5, 0);
+            at(Airliner.Part.AL_SPINNER, 0);
+            IBakedModel blade = part(Airliner.Part.AL_BLADE);
+            for (int i = 0; i < 22; i++) {
+                GlStateManager.pushMatrix();
+                GlStateManager.translate(0.5, 0.5, Airliner.Part.AL_BLADE.oz / 16.0);
+                GlStateManager.rotate(i * (360F / 22F), 0, 0, 1);
+                GlStateManager.translate(-0.5, -0.5, 0);
+                Draw.solid(blade);
+                GlStateManager.popMatrix();
+            }
+            GlStateManager.popMatrix();
+            if (s > 0.05) {
+                // hot turbine glow + faint core / bypass plume (airliners do not flame: mostly shimmer)
+                GlStateManager.pushMatrix();
+                GlStateManager.translate(0, 0, Airliner.Part.AL_GLOW.oz / 16.0);
+                GlStateManager.disableLighting();
+                GlStateManager.enableBlend();
+                GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
+                GlStateManager.depthMask(false);
+                float lx = OpenGlHelper.lastBrightnessX, ly = OpenGlHelper.lastBrightnessY;
+                OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240, 240);
+                Draw.model(part(Airliner.Part.AL_GLOW), ((int) (40 + 150 * s) << 24) | 0xFFFFFF);   // turbine glow deep in the nozzle
+                OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lx, ly);
+                GlStateManager.depthMask(true);
+                GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+                GlStateManager.disableBlend();
+                GlStateManager.enableLighting();
+                GlStateManager.popMatrix();
+            }
+            Draw.end();
+        }
+
+        @Override
+        public boolean isGlobalRenderer(Airliner.AirlinerTE te) { return true; }
     }
 }

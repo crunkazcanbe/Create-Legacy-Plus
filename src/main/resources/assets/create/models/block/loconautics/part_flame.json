@@ -1,0 +1,49 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "blocks/fire_layer_0",
+    "t0": "blocks/fire_layer_0"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        8
+      ],
+      "to": [
+        14,
+        9,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t0"
+        },
+        "south": {
+          "texture": "#t0"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        3
+      ],
+      "to": [
+        8,
+        9,
+        13
+      ],
+      "faces": {
+        "east": {
+          "texture": "#t0"
+        },
+        "west": {
+          "texture": "#t0"
+        }
+      }
+    }
+  ]
+}

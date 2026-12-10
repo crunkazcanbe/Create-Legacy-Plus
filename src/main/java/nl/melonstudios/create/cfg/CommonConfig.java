@@ -12,4 +12,9 @@ public class CommonConfig {
     public static boolean generateOres = true;
     @Config.Comment("Whether orestones (crimsite, veridium, etc.) should generate.")
     public static boolean generateStones = true;
+
+    @Config.Comment({"Display Boards need rotation (>= 30 RPM, like Create 6) to flip to new text; unpowered boards freeze.",
+            "Boards placed before this update (and any with NBT Static:1b) keep showing their text without power until first powered.",
+            "false = every board shows its text instantly without power."})
+    public static boolean displayBoardsNeedRotation = true;
 }

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:aeronautics/tl/hydraulic_rod"
+    },
+    "facing=down": {
+      "model": "create:aeronautics/tl/hydraulic_rod"
+    },
+    "facing=north": {
+      "model": "create:aeronautics/tl/hydraulic_rod"
+    },
+    "facing=east": {
+      "model": "create:aeronautics/tl/hydraulic_rod"
+    },
+    "facing=south": {
+      "model": "create:aeronautics/tl/hydraulic_rod"
+    },
+    "facing=west": {
+      "model": "create:aeronautics/tl/hydraulic_rod"
+    }
+  }
+}

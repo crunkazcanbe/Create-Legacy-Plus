@@ -1,0 +1,40 @@
+{
+ "textures": {
+  "0": "create:block/pipes_connected",
+  "particle": "create:block/copper_casing"
+ },
+ "elements": [
+  {
+   "faces": {
+    "down": {
+     "texture": "#0",
+     "uv": [
+      4.0,
+      0.0,
+      0.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "#0",
+     "uv": [
+      4.0,
+      4.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "from": [
+    4,
+    4,
+    4
+   ],
+   "to": [
+    12,
+    12,
+    12
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "createaerodyne:engine_pylon"
+  },
+  "facing=south": {
+   "model": "createaerodyne:engine_pylon",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "createaerodyne:engine_pylon",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "createaerodyne:engine_pylon",
+   "y": 270
+  }
+ }
+}

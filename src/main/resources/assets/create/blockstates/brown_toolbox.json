@@ -1,20 +1,19 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "create:toolbox_brown",
-      "y": 0
-    },
-    "facing=east": {
-      "model": "create:toolbox_brown",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "create:toolbox_brown",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "create:toolbox_brown",
-      "y": 270
-    }
+ "variants": {
+  "facing=north": {
+   "model": "create:brown_toolbox"
+  },
+  "facing=east": {
+   "model": "create:brown_toolbox",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "create:brown_toolbox",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "create:brown_toolbox",
+   "y": 270
   }
+ }
 }

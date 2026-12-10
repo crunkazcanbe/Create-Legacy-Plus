@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:cut_orestone",
+      "data": 1
+    }
+  },
+  "result": {
+    "item": "create:cut_crimsite_wall",
+    "count": 6
+  }
+}

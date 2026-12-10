@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:aeronautics/tl/hydraulic_connection_head"
+    },
+    "facing=down": {
+      "model": "create:aeronautics/tl/hydraulic_connection_head",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:aeronautics/tl/hydraulic_connection_head",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "create:aeronautics/tl/hydraulic_connection_head",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:aeronautics/tl/hydraulic_connection_head",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:aeronautics/tl/hydraulic_connection_head",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

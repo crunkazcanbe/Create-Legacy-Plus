@@ -1,0 +1,8 @@
+{
+  "parent": "block/half_slab",
+  "textures": {
+    "bottom": "create:block/palette/cut_veridium_bricks",
+    "top": "create:block/palette/cut_veridium_bricks",
+    "side": "create:block/palette/cut_veridium_bricks"
+  }
+}

@@ -106,13 +106,13 @@ public final class CwAero {
     }
 
     /** physics-thread view of one point on a ship: velocity + world frame */
-    static final class Air {
+    public static final class Air {
         final PhysicsObject ship;
         final PhysicsCalculations calc;
         final ShipTransform t;
 
         @Nullable
-        static Air of(@Nullable PhysicsObject ship) {
+        public static Air of(@Nullable PhysicsObject ship) {
             if (ship == null) return null;
             PhysicsCalculations c = ship.getPhysicsCalculations();
             ShipTransform t = ship.getShipTransformationManager().getCurrentPhysicsTransform();
@@ -145,7 +145,7 @@ public final class CwAero {
 
         /** the lift/drag of a surface at a ship-space point with a ship-space normal; camber only for flat-lying WINGS
          *  (flaps are control surfaces: symmetric, so a tail of flaps does not lift the tail and tip the nose down) */
-        Vector3d surface(Vector3dc shipPoint, Vector3dc shipNormal, double area, boolean cambered) {
+        public Vector3d surface(Vector3dc shipPoint, Vector3dc shipNormal, double area, boolean cambered) {
             Vector3d n = this.dir(shipNormal).normalize();
             double camber = cambered && Math.abs(shipNormal.y()) > 0.7 ? Math.toRadians(CwContent.Cfg.wingCamber) * Math.signum(shipNormal.y()) : 0;
             Vector3d v = this.velocity(shipPoint);

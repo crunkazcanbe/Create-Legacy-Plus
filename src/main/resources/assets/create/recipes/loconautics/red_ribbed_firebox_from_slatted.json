@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "createFireboxSlatted"
+    },
+    {
+      "item": "create:industrial_iron_rod"
+    }
+  ],
+  "result": {
+    "item": "create:red_ribbed_firebox"
+  }
+}

@@ -1,18 +1,18 @@
 {
  "variants": {
   "facing=north": {
-   "model": "create:ladder/copper"
+   "model": "create:copper_ladder"
   },
   "facing=east": {
-   "model": "create:ladder/copper",
+   "model": "create:copper_ladder",
    "y": 90
   },
   "facing=south": {
-   "model": "create:ladder/copper",
+   "model": "create:copper_ladder",
    "y": 180
   },
   "facing=west": {
-   "model": "create:ladder/copper",
+   "model": "create:copper_ladder",
    "y": 270
   }
  }

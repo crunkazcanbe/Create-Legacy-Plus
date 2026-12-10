@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "W",
+    "A",
+    "C"
+  ],
+  "key": {
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wool"
+    },
+    "A": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "C": {
+      "item": "create:cogwheel_small"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_hot_air_pump",
+    "count": 1
+  }
+}

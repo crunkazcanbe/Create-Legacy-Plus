@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "createFireboxPaneled"
+    },
+    {
+      "item": "create:industrial_iron_sheet"
+    }
+  ],
+  "result": {
+    "item": "create:industrial_paneled_firebox"
+  }
+}

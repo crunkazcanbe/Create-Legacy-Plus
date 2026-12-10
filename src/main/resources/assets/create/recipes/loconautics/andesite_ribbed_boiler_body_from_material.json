@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "createBoilerBodyRibbed"
+    },
+    {
+      "item": "create:ingredient",
+      "data": 15
+    }
+  ],
+  "result": {
+    "item": "create:andesite_ribbed_boiler_body"
+  }
+}

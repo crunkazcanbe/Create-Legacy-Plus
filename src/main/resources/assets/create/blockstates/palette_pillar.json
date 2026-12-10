@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "axis=y,stone=andesite": {
+      "model": "create:palette6/andesite_pillar"
+    },
+    "axis=x,stone=andesite": {
+      "model": "create:palette6/andesite_pillar",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,stone=andesite": {
+      "model": "create:palette6/andesite_pillar",
+      "x": 90
+    },
+    "axis=y,stone=diorite": {
+      "model": "create:palette6/diorite_pillar"
+    },
+    "axis=x,stone=diorite": {
+      "model": "create:palette6/diorite_pillar",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,stone=diorite": {
+      "model": "create:palette6/diorite_pillar",
+      "x": 90
+    },
+    "axis=y,stone=granite": {
+      "model": "create:palette6/granite_pillar"
+    },
+    "axis=x,stone=granite": {
+      "model": "create:palette6/granite_pillar",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z,stone=granite": {
+      "model": "create:palette6/granite_pillar",
+      "x": 90
+    }
+  }
+}

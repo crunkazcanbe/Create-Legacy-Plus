@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " s ",
+    "apa",
+    " s "
+  ],
+  "key": {
+    "s": {
+      "item": "create:shaft"
+    },
+    "a": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "p": {
+      "item": "create:aero_spring"
+    }
+  },
+  "result": {
+    "item": "create:andesite_universal_joint_rod"
+  }
+}

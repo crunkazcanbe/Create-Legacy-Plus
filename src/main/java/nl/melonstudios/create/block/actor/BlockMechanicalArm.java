@@ -29,7 +29,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
  */
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class BlockMechanicalArm extends BlockKineticBase implements ITileEntityProvider {
+public class BlockMechanicalArm extends BlockKineticBase implements ITileEntityProvider, nl.melonstudios.create.util.interfaces.ICogwheel {
     private static final AxisAlignedBB BOX = new AxisAlignedBB(0, 0, 0, 1, 6 / 16.0, 1);
 
     public BlockMechanicalArm(Material material, MapColor color) {
@@ -44,7 +44,7 @@ public class BlockMechanicalArm extends BlockKineticBase implements ITileEntityP
 
     @Override
     public boolean hasShaftTowards(World world, BlockPos pos, IBlockState state, EnumFacing side) {
-        return side == EnumFacing.DOWN;
+        return false;   // Create ArmBlock: driven through its base cogwheel only
     }
 
     @Override

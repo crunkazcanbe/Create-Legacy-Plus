@@ -5,6 +5,7 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.block.model.IBakedModel;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumFacing;
 import net.minecraftforge.client.model.BakedItemModel;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -28,6 +29,7 @@ public class TESRCrafter extends TESRKineticBase<TileEntityCrafter> {
     @Override
     protected void render(TileEntityCrafter te, float pt, float alpha) {
         this.spinShaftlessCog(te, te.getSpeed(), te.getFacing().getAxis(), pt);
+        if (te.isOccupied() && te.crafterContext != null && te.getPointerCrafter() != null) this.animateBelt(te, pt);   // items on their way to the next crafter
 
         if (te.isOccupied()) {
             {
@@ -111,5 +113,43 @@ public class TESRCrafter extends TESRKineticBase<TileEntityCrafter> {
             GlStateManager.disableRescaleNormal();
             GlStateManager.disableBlend();
         }
+    }
+
+    /** Create's MechanicalCrafterRenderer: while items ride over to the next crafter the linking belt's texture steps
+     *  across crafter_thingies (4 frames); drawn over the baked belt, pulled forward in the depth buffer */
+    private void animateBelt(TileEntityCrafter te, float pt) {
+        net.minecraft.world.World w = te.getWorld();
+        IBlockState state = w.getBlockState(te.getPos()).getActualState(w, te.getPos());
+        IBakedModel model = this.mc.getBlockRendererDispatcher().getModelForState(state);
+        int frame = (int) (Math.max(16F, Math.abs(te.getSpeed())) / 64F * (w.getTotalWorldTime() + pt)) % 4;   // Create: countDownSpeed / 128 per tick
+        if (frame == 0) return;   // frame 0 is the baked one
+        int light = w.getCombinedLight(te.getPos(), 0);
+        net.minecraft.client.renderer.Tessellator tes = net.minecraft.client.renderer.Tessellator.getInstance();
+        net.minecraft.client.renderer.BufferBuilder bb = tes.getBuffer();
+        boolean any = false;
+        for (EnumFacing side : new EnumFacing[]{null, EnumFacing.DOWN, EnumFacing.UP, EnumFacing.NORTH, EnumFacing.SOUTH, EnumFacing.WEST, EnumFacing.EAST}) {
+            for (net.minecraft.client.renderer.block.model.BakedQuad q : model.getQuads(state, side, 0)) {
+                net.minecraft.client.renderer.texture.TextureAtlasSprite sp = q.getSprite();
+                if (sp == null || !sp.getIconName().endsWith("crafter_thingies")) continue;
+                int[] v = q.getVertexData().clone();
+                int stride = v.length / 4;
+                boolean outside = false;
+                for (int k = 0; k < 4; k++)
+                    for (int c = 0; c < 3; c++) { float f = Float.intBitsToFloat(v[k * stride + c]); if (f < -0.01F || f > 1.01F) outside = true; }
+                if (!outside) continue;   // the belt is the part that reaches past the block
+                if (!any) { bb.begin(org.lwjgl.opengl.GL11.GL_QUADS, net.minecraft.client.renderer.vertex.DefaultVertexFormats.BLOCK); any = true; }
+                float du = (sp.getMaxU() - sp.getMinU()) * frame / 4F;
+                for (int k = 0; k < 4; k++) v[k * stride + 4] = Float.floatToRawIntBits(Float.intBitsToFloat(v[k * stride + 4]) + du);
+                bb.addVertexData(v);
+                bb.putBrightness4(light, light, light, light);
+            }
+        }
+        if (!any) return;
+        GlStateManager.enablePolygonOffset();
+        GlStateManager.doPolygonOffset(-1.0F, -10.0F);
+        net.minecraft.client.renderer.RenderHelper.disableStandardItemLighting();
+        tes.draw();
+        net.minecraft.client.renderer.RenderHelper.enableStandardItemLighting();
+        GlStateManager.disablePolygonOffset();
     }
 }

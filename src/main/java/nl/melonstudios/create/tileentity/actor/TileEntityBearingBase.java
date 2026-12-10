@@ -38,8 +38,15 @@ public abstract class TileEntityBearingBase extends TileEntityKinetic implements
             this.enableAssembly();
             return true;
         }
-        return false;
+        // Pride: like Create 0.5+, a click assembles a standing bearing too (it sits still until its shaft turns) -
+        // a Torsion Spring only turns its bearing for a moment, so it could never be assembled otherwise
+        this.enableAssembly();
+        this.assembleStanding = true;
+        return true;
     }
+
+    /** set by a click on a standing bearing: assemble this tick even at 0 RPM */
+    protected boolean assembleStanding = false;
 
     public boolean isFlipped() {
         return false;
@@ -173,7 +180,7 @@ public abstract class TileEntityBearingBase extends TileEntityKinetic implements
         super.tick();
 
         if (this.assemblyHold > 0) { this.assemblyHold--; this.mightAssemble = false; }
-        if (this.mightAssemble && (this.getSpeed() != 0.0F || this.getBearingType() == BearingType.WINDMILL) && !this.isAssembled()) {
+        if (this.mightAssemble && (this.getSpeed() != 0.0F || this.assembleStanding || this.getBearingType() == BearingType.WINDMILL) && !this.isAssembled()) {
             this.assemble();
         }
         if (this.mightDisassemble && this.isAssembled()) {
@@ -181,6 +188,7 @@ public abstract class TileEntityBearingBase extends TileEntityKinetic implements
         }
 
         this.mightAssemble = this.mightDisassemble = false;
+        this.assembleStanding = false;
 
         if (this.attachedContraptionEntity != null && (this.attachedContraptionEntity.isDead || this.attachedContraptionEntity.world != this.world)) {
             CreateLegacy.logger.debug("gng {}", this.world.isRemote);

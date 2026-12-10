@@ -1,0 +1,8 @@
+{
+  "parent": "block/half_slab",
+  "textures": {
+    "bottom": "create:block/palette/polished_cut_scoria",
+    "top": "create:block/palette/polished_cut_scoria",
+    "side": "create:block/palette/polished_cut_scoria"
+  }
+}

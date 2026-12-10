@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "axis=z": {
+   "model": "createaerodyne:propulsion/reaction_wheel_full"
+  },
+  "axis=x": {
+   "model": "createaerodyne:propulsion/reaction_wheel_full",
+   "y": 90
+  },
+  "axis=y": {
+   "model": "createaerodyne:propulsion/reaction_wheel_full",
+   "x": 90
+  }
+ }
+}

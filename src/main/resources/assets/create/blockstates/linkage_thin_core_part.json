@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:aeronautics/tl/universal_joint_link_core0"
+    },
+    "facing=down": {
+      "model": "create:aeronautics/tl/universal_joint_link_core0"
+    },
+    "facing=north": {
+      "model": "create:aeronautics/tl/universal_joint_link_core0"
+    },
+    "facing=east": {
+      "model": "create:aeronautics/tl/universal_joint_link_core0"
+    },
+    "facing=south": {
+      "model": "create:aeronautics/tl/universal_joint_link_core0"
+    },
+    "facing=west": {
+      "model": "create:aeronautics/tl/universal_joint_link_core0"
+    }
+  }
+}

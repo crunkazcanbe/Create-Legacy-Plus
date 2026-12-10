@@ -100,6 +100,7 @@ public class CreateLegacyPacketManager {
         register(CreateLegacySPackets.LINKED_CONTROLLER, 5);
         register(CreateLegacyCPackets.STOCK_LIST, 0);
         register(CreateLegacyCPackets.TRAIN_STATE, 1);
+        register(CreateLegacyCPackets.FLUID_FX, 3);
         register(CreateLegacySPackets.THRESHOLD_SWITCH, 20);   // redstone/minecart group
         register(CreateLegacyCPackets.COUPLINGS, 20);
         register(CreateLegacySPackets.SCHEMATIC, 40);   // schematics group
@@ -122,6 +123,7 @@ public class CreateLegacyPacketManager {
         register(nl.melonstudios.create.loconautics.LocoPackets.KEYS, 120);   // Loconautics group
         register(nl.melonstudios.create.loconautics.LocoPackets.CLICK, 121);
         register(nl.melonstudios.create.relocate.RelocatePacket.INSTANCE, 140);   // train relocation + Creative Mover
+        register(nl.melonstudios.create.aeronautics.AeroFinish.Packets.INSTANCE, 160);   // Aeronautics: Linked Typewriter
     }
 
     /** Server-side sends run on the server thread (netty-thread handler replies hop there); the

@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "createaerodyne:airliner_empty"
+  },
+  "facing=south": {
+   "model": "createaerodyne:airliner_empty"
+  },
+  "facing=east": {
+   "model": "createaerodyne:airliner_empty"
+  },
+  "facing=west": {
+   "model": "createaerodyne:airliner_empty"
+  },
+  "facing=up": {
+   "model": "createaerodyne:airliner_empty"
+  },
+  "facing=down": {
+   "model": "createaerodyne:airliner_empty"
+  }
+ }
+}

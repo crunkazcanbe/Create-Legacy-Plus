@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CSG",
+    "APA",
+    "GSC"
+  ],
+  "key": {
+    "C": {
+      "item": "create:cogwheel_small"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "G": {
+      "item": "create:industrial_iron_sheet"
+    },
+    "A": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 7
+    }
+  },
+  "result": {
+    "item": "create:steam_takeoff"
+  }
+}

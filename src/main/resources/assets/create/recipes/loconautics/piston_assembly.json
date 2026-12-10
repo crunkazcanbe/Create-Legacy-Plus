@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A",
+    "B",
+    "C"
+  ],
+  "key": {
+    "A": {
+      "item": "create:industrial_iron_sheet"
+    },
+    "B": {
+      "item": "create:industrial_iron_rod"
+    },
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "nuggetIron"
+    }
+  },
+  "result": {
+    "item": "create:piston_assembly",
+    "count": 2
+  }
+}

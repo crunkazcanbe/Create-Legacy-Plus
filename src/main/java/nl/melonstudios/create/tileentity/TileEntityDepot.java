@@ -162,6 +162,7 @@ public class TileEntityDepot extends TileEntityOptimizedBase implements ITopOpen
         if (stack.isEmpty()) return ItemStack.EMPTY;
         if (!this.mainItem.isEmpty()) return stack;
         this.mainItem = stack.copy();
+        if (this.world != null && !this.world.isRemote) nl.melonstudios.create.util.CreateSounds.depotPlop(this.world, this.pos);
         this.sync();
         return ItemStack.EMPTY;
     }

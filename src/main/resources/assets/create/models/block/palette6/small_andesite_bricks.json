@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "create:block/palette/small_andesite_bricks"
+  }
+}

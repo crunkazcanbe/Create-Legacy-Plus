@@ -150,10 +150,10 @@ public class MixingRecipe {
         TileEntityBasin copy = basin.copyForTesting();
         if (!this.removeRequiredInput(copy)) throw new IllegalStateException("Required input not available?");
         for (ItemStack stack : this.itemOutputs) {
-            if (!basin.tryInsertItem(stack.copy()).isEmpty()) return false;
+            if (!copy.tryInsertItem(stack.copy()).isEmpty()) return false;   // the test copy - it filled the real basin with free outputs on every check
         }
         for (FluidStack stack : this.fluidOutputs) {
-            int amount = basin.fluid.fill(stack, true);
+            int amount = copy.fluid.fill(stack, true);
             if (amount < stack.amount) return false;
         }
         return true;

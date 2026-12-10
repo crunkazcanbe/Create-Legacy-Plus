@@ -1,0 +1,74 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "create:block/bars/andesite_bars",
+  "edge": "create:block/bars/andesite_bars_edge",
+  "bars": "create:block/bars/andesite_bars"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    0.05,
+    7
+   ],
+   "to": [
+    9,
+    0.05,
+    9
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ],
+     "texture": "#edge"
+    },
+    "up": {
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ],
+     "texture": "#edge"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    15.95,
+    7
+   ],
+   "to": [
+    9,
+    15.95,
+    9
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ],
+     "texture": "#edge"
+    },
+    "up": {
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ],
+     "texture": "#edge"
+    }
+   }
+  }
+ ]
+}

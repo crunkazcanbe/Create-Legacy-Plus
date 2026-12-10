@@ -64,6 +64,7 @@ public class Contraption implements IBlockAccess {
         this.blocks.clear();
         this.tileEntities.clear();
         this.gluedSurfaces.clear();
+        this.glueBoxes.clear();
         this.poufs.clear();
         this.actors.clear();
 
@@ -101,6 +102,11 @@ public class Contraption implements IBlockAccess {
             EnumFacing side = EnumFacing.VALUES[compound.getByte("side")];
 
             this.gluedSurfaces.add(new GluedSurface(pos, side));
+        }
+        NBTTagList boxList = nbt.getTagList("GlueBoxes", 10);
+        for (int i = 0; i < boxList.tagCount(); i++) {
+            NBTTagCompound c = boxList.getCompoundTagAt(i);
+            this.glueBoxes.add(new BlockPos[]{BlockPos.fromLong(c.getLong("Min")), BlockPos.fromLong(c.getLong("Max"))});
         }
 
         NBTTagList poufsList = nbt.getTagList("Poufs", 10);
@@ -148,6 +154,13 @@ public class Contraption implements IBlockAccess {
             gluedSurfacesList.appendTag(compound);
         }
         nbt.setTag("GluedSurfaces", gluedSurfacesList);
+        NBTTagList boxList = new NBTTagList();
+        for (BlockPos[] b : this.glueBoxes) {
+            NBTTagCompound c = new NBTTagCompound();
+            c.setLong("Min", b[0].toLong()); c.setLong("Max", b[1].toLong());
+            boxList.appendTag(c);
+        }
+        nbt.setTag("GlueBoxes", boxList);
 
         NBTTagList poufsList = new NBTTagList();
         for (TrackedPouf pouf : this.poufs) {
@@ -169,6 +182,8 @@ public class Contraption implements IBlockAccess {
     public final HashMap<BlockPos, IBlockState> blocks = new HashMap<>();
     public final HashMap<BlockPos, TileEntity> tileEntities = new HashMap<>();
     public final HashSet<GluedSurface> gluedSurfaces = new HashSet<>();
+    /** Create 6 glue boxes carried by this contraption, [min, max] relative to the anchor */
+    public final java.util.List<BlockPos[]> glueBoxes = new java.util.ArrayList<>();
     public final HashSet<TrackedPouf> poufs = new HashSet<>();
     public final HashSet<TileEntity> blacklistedForRendering = new HashSet<>();
     public final Object2IntOpenHashMap<BlockPos> lightSources = new Object2IntOpenHashMap<>();
@@ -322,6 +337,12 @@ public class Contraption implements IBlockAccess {
             contraption.gluedSurfaces.add(new GluedSurface(surface.pos.subtract(pos), surface.side));
         }
         glues.forEach(world::removeEntity);
+        for (nl.melonstudios.create.entity.EntityGlueBox g : new java.util.ArrayList<>(nl.melonstudios.create.entity.EntityGlueBox.all(world))) {
+            if (positions.stream().noneMatch(g::contains)) continue;   // Create 6 glue box rides along
+            contraption.glueBoxes.add(new BlockPos[]{g.min().subtract(pos), g.max().subtract(pos)});
+            world.removeEntity(g);
+        }
+        nl.melonstudios.create.entity.EntityGlueBox.invalidate();
         if (!world.isRemote) {
             for (TrackedPouf pouf : contraption.poufs) {
                 pouf.entity.setPosition(
@@ -403,6 +424,12 @@ public class Contraption implements IBlockAccess {
             contraption.gluedSurfaces.add(new GluedSurface(surface.pos.subtract(pos), surface.side));
         }
         glues.forEach(world::removeEntity);
+        for (nl.melonstudios.create.entity.EntityGlueBox g : new java.util.ArrayList<>(nl.melonstudios.create.entity.EntityGlueBox.all(world))) {
+            if (positions.stream().noneMatch(g::contains)) continue;   // Create 6 glue box rides along
+            contraption.glueBoxes.add(new BlockPos[]{g.min().subtract(pos), g.max().subtract(pos)});
+            world.removeEntity(g);
+        }
+        nl.melonstudios.create.entity.EntityGlueBox.invalidate();
         if (!world.isRemote) {
             for (TrackedPouf pouf : contraption.poufs) {
                 pouf.entity.setPosition(

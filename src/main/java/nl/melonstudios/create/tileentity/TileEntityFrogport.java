@@ -2,6 +2,7 @@ package nl.melonstudios.create.tileentity;
 
 import net.minecraft.init.SoundEvents;
 import net.minecraft.item.ItemStack;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntitySign;
@@ -33,6 +34,52 @@ public class TileEntityFrogport extends TileEntity implements ITickable {
             if (d < bd) { bd = d; best = p.toImmutable(); }
         }
         return best;
+    }
+
+    /** inside the frog's reach (the same box findConveyor searches) */
+    public static boolean inReach(BlockPos frog, BlockPos conveyor) {
+        return Math.abs(frog.getX() - conveyor.getX()) <= REACH && Math.abs(frog.getY() - conveyor.getY()) <= REACH
+                && Math.abs(frog.getZ() - conveyor.getZ()) <= REACH;
+    }
+
+    /** Create 6: right-click a chain conveyor with the frogport first to pick the chain it will serve */
+    @Nullable
+    public static BlockPos selectedTarget(World world, ItemStack stack) {
+        if (!stack.hasTagCompound() || !stack.getTagCompound().hasKey("FrogTarget")) return null;
+        BlockPos p = BlockPos.fromLong(stack.getTagCompound().getLong("FrogTarget"));
+        return world.getTileEntity(p) instanceof TileEntityChainConveyor ? p : null;
+    }
+
+    /** the conveyor a frog placed at pos with this stack links to (selected one if in reach, else the nearest) */
+    @Nullable
+    public static BlockPos conveyorFor(World world, BlockPos pos, ItemStack stack) {
+        BlockPos t = selectedTarget(world, stack);
+        if (t != null) return inReach(pos, t) ? t : null;
+        return findConveyor(world, pos);
+    }
+
+    public void setConveyor(@Nullable BlockPos c) {
+        if (c == null ? this.conveyor == null : c.equals(this.conveyor)) return;
+        this.conveyor = c;
+        this.markDirty();
+        if (this.world != null && !this.world.isRemote) {
+            IBlockState st = this.world.getBlockState(this.pos);
+            this.world.notifyBlockUpdate(this.pos, st, st, 3);
+        }
+    }
+
+    @Override
+    public NBTTagCompound getUpdateTag() { return this.writeToNBT(new NBTTagCompound()); }
+
+    @Nullable
+    @Override
+    public net.minecraft.network.play.server.SPacketUpdateTileEntity getUpdatePacket() {
+        return new net.minecraft.network.play.server.SPacketUpdateTileEntity(this.pos, 0, this.getUpdateTag());
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.NetworkManager net, net.minecraft.network.play.server.SPacketUpdateTileEntity pkt) {
+        this.readFromNBT(pkt.getNbtCompound());
     }
 
     public String address() {
@@ -83,7 +130,7 @@ public class TileEntityFrogport extends TileEntity implements ITickable {
         if (this.world.isRemote || this.world.getTotalWorldTime() % 20 != this.pos.toLong() % 20) return;
         TileEntityChainConveyor c = this.chain();
         if (c == null) {
-            this.conveyor = findConveyor(this.world, this.pos);
+            this.setConveyor(findConveyor(this.world, this.pos));
             if ((c = this.chain()) == null) return;
         }
         c.addPort(this.pos);

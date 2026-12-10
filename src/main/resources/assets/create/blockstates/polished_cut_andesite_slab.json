@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "create:palette6/polished_cut_andesite_slab"
+    },
+    "type=top": {
+      "model": "create:palette6/polished_cut_andesite_slab_top"
+    },
+    "type=double": {
+      "model": "create:palette6/polished_cut_andesite"
+    }
+  }
+}

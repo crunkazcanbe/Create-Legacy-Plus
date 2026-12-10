@@ -312,6 +312,7 @@ public class EntityContraptionPiston extends EntityContraptionBase implements IC
                 }
             }
         }
+        nl.melonstudios.create.entity.EntityGlueBox.respawn(this.world, this.contraption.glueBoxes, self::add);
         for (GluedSurface surface : this.contraption.gluedSurfaces) {
             BlockPos pos = self.add(surface.pos);
             EntityGlue glue = new EntityGlue(this.world, new GluedSurface(pos, surface.side));

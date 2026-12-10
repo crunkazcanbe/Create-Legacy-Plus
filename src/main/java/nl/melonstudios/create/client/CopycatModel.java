@@ -46,7 +46,7 @@ public final class CopycatModel implements IBakedModel {
         for (ModelResourceLocation key : new ArrayList<>(event.getModelRegistry().getKeys())) {
             if (!"create".equals(key.getResourceDomain()) || "inventory".equals(key.getVariant())) continue;
             String p = key.getResourcePath();
-            if (p.equals("copycat_panel") || p.equals("copycat_step") || p.equals("copycat_bars"))
+            if (p.equals("copycat_panel") || p.equals("copycat_step") || p.equals("copycat_bars") || p.equals("copycat_headstock"))
                 event.getModelRegistry().putObject(key, new CopycatModel(event.getModelRegistry().getObject(key)));
         }
     }
@@ -57,7 +57,7 @@ public final class CopycatModel implements IBakedModel {
             if (world == null || pos == null) return -1;
             IBlockState m = BlockCopycat.material(world, pos);
             return m == null ? -1 : Minecraft.getMinecraft().getBlockColors().colorMultiplier(m, world, pos, tint);
-        }, BlockInit.COPYCAT_PANEL, BlockInit.COPYCAT_STEP, BlockInit.COPYCAT_BARS);
+        }, BlockInit.COPYCAT_PANEL, BlockInit.COPYCAT_STEP, BlockInit.COPYCAT_BARS, nl.melonstudios.create.loconautics.LocoExtras.COPYCAT_HEADSTOCK);
     }
 
     @Override

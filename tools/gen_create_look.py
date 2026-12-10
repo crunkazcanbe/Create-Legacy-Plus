@@ -36,6 +36,9 @@ import os
 import random
 
 from PIL import Image, ImageDraw
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from create_ported import is_ported as _ported   # skip files that now come from Create
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'create')
 TEX = os.path.join(ROOT, 'textures')
@@ -83,13 +86,19 @@ def bolt(d, x, y):
     d.point((x, y + 1), fill=c4(ANDESITE[2]))
 
 
+# our old art that Create's ports replaced and nothing references any more
+_OBSOLETE = {'block/vault/vault_wheel_1', 'block/vault/vault_wheel_2', 'block/vault/vault_wheel_3', 'block/vault/vault_front_item'}
+
+
 def save(img, rel):
+    if _ported(os.path.join(TEX, rel + '.png')) or rel in _OBSOLETE: return   # now Create's own art (tools/create_ported.py)
     path = os.path.join(TEX, rel + '.png')
     os.makedirs(os.path.dirname(path), exist_ok=True)
     img.save(path)
 
 
 def model(rel, obj):
+    if _ported(os.path.join(MODELS, rel + '.json')): return
     path = os.path.join(MODELS, rel + '.json')
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w') as f:
@@ -586,7 +595,8 @@ def tex_vault():
     import gen_ctm
     for name, w in (('vault/vault_side_small', 2), ('vault/vault_front_small', 3)):
         base = Image.open(os.path.join(TEX, 'block', name + '.png')).convert('RGBA')
-        gen_ctm.sheet(base, w, 'clamp').save(os.path.join(TEX, 'block', name + '_ctm.png'))
+        if not _ported(os.path.join(TEX, 'block', name + '_ctm.png')):
+            gen_ctm.sheet(base, w, 'clamp').save(os.path.join(TEX, 'block', name + '_ctm.png'))
 
 
 def vault_wheel(n):
@@ -1080,13 +1090,13 @@ def gen_postbox():
             f.write('\n'.join(add) + '\n')
 
 
-COPPER = [(92, 44, 30), (140, 70, 44), (188, 104, 64), (224, 140, 92), (246, 186, 140)]
+COPPER_ROOF = [(92, 44, 30), (140, 70, 44), (188, 104, 64), (224, 140, 92), (246, 186, 140)]
 
 
 def gen_copper_roof():
     """Create 6 copper shingles + copper tiles (our own pixels): textures, block / slab / stairs models, blockstates,
     item models, crafting recipes, lang"""
-    sh, d = new(COPPER[2])                         # shingles: 4 staggered rows of rounded scales, lit from the top
+    sh, d = new(COPPER_ROOF[2])                         # shingles: 4 staggered rows of rounded scales, lit from the top
     for row in range(4):
         y0 = row * 4
         off = 0 if row % 2 == 0 else 2
@@ -1098,23 +1108,23 @@ def gen_copper_roof():
                 for y in range(y0, y0 + 4):
                     k = y - y0
                     edge = x == x0 + 3
-                    c = COPPER[3] if k == 0 else COPPER[2] if k < 2 else COPPER[1]
+                    c = COPPER_ROOF[3] if k == 0 else COPPER_ROOF[2] if k < 2 else COPPER_ROOF[1]
                     if k == 3 and (x == x0 or x == x0 + 3):
-                        c = COPPER[0]
+                        c = COPPER_ROOF[0]
                     if edge and k < 3:
-                        c = COPPER[1]
+                        c = COPPER_ROOF[1]
                     d.point((x, y), fill=c4(c))
-            d.point((max(0, min(15, x0 + 1)), y0), fill=c4(COPPER[4]))
+            d.point((max(0, min(15, x0 + 1)), y0), fill=c4(COPPER_ROOF[4]))
     noise(sh, 4, 960)
     save(sh, 'block/copper_shingles')
-    tl, d = new(COPPER[2])                         # tiles: 4x4 grid of bevelled square tiles
+    tl, d = new(COPPER_ROOF[2])                         # tiles: 4x4 grid of bevelled square tiles
     for ty in range(4):
         for tx in range(4):
             x0, y0 = tx * 4, ty * 4
-            bevel(d, x0, y0, x0 + 3, y0 + 3, COPPER[3], COPPER[0])
-            d.point((x0, y0), fill=c4(COPPER[4]))
+            bevel(d, x0, y0, x0 + 3, y0 + 3, COPPER_ROOF[3], COPPER_ROOF[0])
+            d.point((x0, y0), fill=c4(COPPER_ROOF[4]))
             if (tx + ty) % 3 == 0:
-                d.point((x0 + 1, y0 + 2), fill=c4(COPPER[1]))
+                d.point((x0 + 1, y0 + 2), fill=c4(COPPER_ROOF[1]))
     noise(tl, 4, 961)
     save(tl, 'block/copper_tiles')
     with open(os.path.join(ROOT, 'blockstates', 'andesite_tile_stairs.json')) as f:

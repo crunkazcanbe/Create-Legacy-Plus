@@ -1,5 +1,8 @@
 package nl.melonstudios.create.item;
 
+import nl.melonstudios.create.block.actor.BlockBeltBase;
+import nl.melonstudios.create.block.actor.BlockBeltDiagonal;
+
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
@@ -57,6 +60,7 @@ public class ItemBeltConnector extends Item {
             if (last.getX() != pos.getX()) mismatching++;
             if (last.getY() != pos.getY()) mismatching++;
             if (last.getZ() != pos.getZ()) mismatching++;
+            if (mismatching == 2 && last.getY() != pos.getY()) return this.placeSloped(player, worldIn, stack, last, pos, shaftFrom);
             if (mismatching != 1) return this.failed(player, "Cannot place diagonal belt", !worldIn.isRemote);
             for (BlockPos between : BlockPos.getAllInBox(last, pos)) {
                 IBlockState state = worldIn.getBlockState(between);
@@ -208,5 +212,35 @@ public class ItemBeltConnector extends Item {
         CreateLegacy.proxy.spawnRedstoneFX(x+0.75, y+0.75, z+0.25, 0, 0, 0, 1.0F, r, g, b);
         CreateLegacy.proxy.spawnRedstoneFX(x+0.25, y+0.75, z+0.75, 0, 0, 0, 1.0F, r, g, b);
         CreateLegacy.proxy.spawnRedstoneFX(x+0.75, y+0.75, z+0.75, 0, 0, 0, 1.0F, r, g, b);
+    }
+
+    /** Create: shafts as far apart vertically as along one horizontal axis get a 45 degree belt */
+    private EnumActionResult placeSloped(EntityPlayer player, World world, ItemStack stack, BlockPos a, BlockPos b, IBlockState shaft) {
+        int dx = b.getX() - a.getX(), dy = b.getY() - a.getY(), dz = b.getZ() - a.getZ();
+        EnumFacing.Axis axis = dx != 0 ? EnumFacing.Axis.X : EnumFacing.Axis.Z;
+        int run = axis == EnumFacing.Axis.X ? dx : dz;
+        if (Math.abs(run) != Math.abs(dy)) return this.failed(player, "Belt slope must be 45 degrees", !world.isRemote);
+        if (shaft.getValue(BlockShaft.AXIS) != (axis == EnumFacing.Axis.X ? EnumFacing.Axis.Z : EnumFacing.Axis.X))
+            return this.failed(player, "Invalid shaft orientation", !world.isRemote);
+        // walk from the end with the lower axis coordinate (the belt's START) to the other one
+        BlockPos from = run > 0 ? a : b;
+        int n = Math.abs(run);
+        boolean ascending = (run > 0 ? dy : -dy) > 0;
+        EnumFacing step = EnumFacing.getFacingFromAxis(EnumFacing.AxisDirection.POSITIVE, axis);
+        for (int i = 1; i < n; i++) {
+            BlockPos p = from.offset(step, i).offset(ascending ? EnumFacing.UP : EnumFacing.DOWN, i);
+            if (!world.getBlockState(p).getBlock().isReplaceable(world, p)) return this.failed(player, "Something occludes the belt", !world.isRemote);
+        }
+        if (!world.isRemote) {
+            IBlockState base = BlockInit.BELT_DIAGONAL.getDefaultState().withProperty(BlockBeltDiagonal.AXIS, axis)
+                    .withProperty(BlockBeltDiagonal.ASCENDING, ascending);
+            for (int i = 0; i <= n; i++) {
+                BlockPos p = from.offset(step, i).offset(ascending ? EnumFacing.UP : EnumFacing.DOWN, i);
+                world.setBlockState(p, base.withProperty(BlockBeltBase.PART, i == 0 ? EnumBeltPart.START : i == n ? EnumBeltPart.END : EnumBeltPart.MIDDLE));
+            }
+            if (!player.isCreative()) stack.shrink(1);
+            world.playSound(null, b, SoundEvents.BLOCK_CLOTH_PLACE, SoundCategory.BLOCKS, 1.0F, 0.9F + world.rand.nextFloat() * 0.2F);
+        }
+        return EnumActionResult.SUCCESS;
     }
 }

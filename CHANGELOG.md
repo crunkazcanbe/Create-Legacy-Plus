@@ -1,5 +1,28 @@
 # Changelog
 
+## 26w50a - 2026-12-09
+
+**PREVIEW 2 of Create Legacy+** — unofficial 1.12.2 port of Create (built on Siepert's Create Legacy) with ported Create add-ons.
+
+**This Create is much closer to the original mod and lots of stuff is functional.**
+
+**What's new since 26w45b**
+- **Real Create look:** Create 6 models and textures (Create MIT art, commit 6cd9c9be) for basins, depots, chutes, cogwheels, gearboxes, shafts, encased blocks, crafters, funnels, fluid pipes, gauges, display boards and more. Fan particles, sounds, rotation indicators and placement overlays work like Create.
+- **Belts rewritten:** items ride Create's TransportedItemStack model at Create's speed (rpm/480), the texture scrolls with them, and you can build **sloped belts**. Funnels and tunnels follow Create's rules. Andesite and brass **belt casing** gives encased belts. Processing no longer dupes items.
+- **Boilers and wide tanks:** Create's 1x1, 2x2 and 3x3 fluid tanks and steam boilers, with the gauge, whistle and boiler heat rules.
+- **Machines behave like Create:** basins pour their output like a spout, chutes and crushing wheels throttle, the encased fan does separate smoking and blasting, stress values match Create, and Display Boards spin small cogs.
+- **Loconautics 100%:** every Loconautics block and item is in (524 ids). That includes boilerworks (boiler bodies, see-through firebox doors, safety valve, stoker), boiler bogeys and train wheels, headlights, combustion engines, a transmission, a turntable bearing, hoses between physics cars so the tender feeds the loco, and gauge panels.
+- **NEW Gondola Swivel (our own):** keeps hanging cabins level on slopes. It works on trains, chain conveyors and physics ships, with damped sway and a Ponder scene.
+- **Aeronautics finished:** Torsion Spring, Linked Typewriter, Directional and Modulating Linked Receivers, dyed sails, plus a port of Transmission & Linkage (hydraulic rods, universal joints).
+- **Aerodyne Propulsion:** Airliner Turbofan (3x3x5) and Engine Pylon. Also merged in: the Create Propulsion thrusters, hot air burner and envelopes.
+- Many crash and bug fixes: a mixer particle crash, mechanical crafter desync, ghost items under chutes, trains stopping in curves, and funnels that never moved items.
+
+**Needs:** MelonLib, CTM, MixinBooter; Rifted Valkyrium 2.0.0 for physics trains/airships. Replaces Create Legacy (same mod id).
+
+**PREVIEW — expect bugs.** Please report them in Issues (attach `logs/latest.log`).
+
+**Credits:** Create Legacy by Siepert / Melon Studios (MIT). Create by simibubi & the Create team (MIT). Bits 'n' Bobs (MIT). Create: New Age (BSD-3). Loconautics (code MIT). Create Aeronautics (code MIT). Clockwork (Apache-2.0). Create Propulsion (MIT code, CC BY-NC-SA art). Transmission & Linkage (CC BY-NC 4.0). Where upstream art is ARR, this port uses its own art. Unofficial, and not made by the Create team. Made with AI (Claude Opus 5.5), directed by Josie.
+
 ## 26w45b - 2026-12-03
 
 First public **PREVIEW** of **Create Legacy+** — Create Legacy for Minecraft 1.12.2 (Forge / Cleanroom) plus ported Create add-ons. Unofficial: not made by the Create team.

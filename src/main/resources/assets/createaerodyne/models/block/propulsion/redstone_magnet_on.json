@@ -1,0 +1,7 @@
+{
+ "parent": "createaerodyne:block/propulsion/redstone_magnet_base",
+ "textures": {
+  "1": "createaerodyne:block/propulsion/magnet_on",
+  "particle": "createaerodyne:block/propulsion/magnet_off"
+ }
+}

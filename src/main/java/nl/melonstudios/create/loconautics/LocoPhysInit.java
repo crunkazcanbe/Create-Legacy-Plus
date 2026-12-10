@@ -69,6 +69,21 @@ public final class LocoPhysInit {
         return enabled() && LocoPhys.couplerClicked(w, pos, p);
     }
 
+    /** world-space centre of a block, also when it rides a physics car (hoses between cars) */
+    public static net.minecraft.util.math.Vec3d worldPos(World w, BlockPos p, boolean render) {
+        if (!inShipyard(p)) return new net.minecraft.util.math.Vec3d(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5);
+        return LocoPhys.toWorld(w, p, render);
+    }
+
+    @Nullable
+    public static BlockPos shipBlockNear(World w, net.minecraft.util.math.Vec3d p, Block kind) { return enabled() ? LocoPhys.shipBlockNear(w, p, kind) : null; }
+
+    /** heading (GL degrees about +y) of the ship a block rides on: Gondola Swivel yaw */
+    public static float worldYaw(World w, BlockPos p, boolean render) {
+        net.minecraft.util.math.Vec3d a = LocoPhys.toWorld(w, p, render), b = LocoPhys.toWorld(w, p.east(), render);
+        return (float) Math.toDegrees(Math.atan2(-(b.z - a.z), b.x - a.x));
+    }
+
     /** is this position inside Valkyrien Skies' shipyard (a block of a ship)? */
     public static boolean inShipyard(BlockPos pos) {
         return enabled() && LocoPhys.inShipyard(pos);

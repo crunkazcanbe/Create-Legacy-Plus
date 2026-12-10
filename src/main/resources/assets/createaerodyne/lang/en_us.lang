@@ -31,6 +31,12 @@ createaerodyne.status.tank=Fuel Tank: %1$s mB %2$s | group %3$s / %4$s mB
 createaerodyne.status.controller=Flight Controller: throttle %1$s%% | lever %2$s | stability assist %3$s | pilot %4$s
 createaerodyne.status.rcs=RCS Pod: %1$s rpm, %2$s nozzles firing
 createaerodyne.status.liquefier=Air Liquefier: %1$s rpm | %2$s mB liquid oxygen
+createaerodyne.status.airliner=Airliner Turbofan [%1$s]: N1 %2$s%%, %3$s kN | fuel %4$s mB %5$s | reverser %6$s%%
+createaerodyne.airliner.no_room=The Airliner Turbofan needs a free 3 x 3 x 5 space (the exhaust points at you, the inlet away from you)
+tile.createaerodyne.airliner_turbofan.name=Airliner Turbofan
+tile.createaerodyne.nacelle_shell.name=Turbofan Nacelle
+tile.createaerodyne.engine_pylon.name=Engine Pylon
+tile.createaerodyne.airliner_part.name=Airliner Turbofan Part
 createaerodyne.controller.taken=You have the controls: W/S throttle, Space/X climb/sink (lift engines hold altitude), Ctrl afterburner (+Space = fast climb), A/D yaw, Shift to leave
 createaerodyne.controller.lift_off_centre=Careful: every lift engine sits %1$s blocks %2$s the centre of mass. The ship will tip over and slide when it lifts. Put lift engines on both sides of the centre (front and back, left and right) so the flight controller can keep it level.
 createaerodyne.controller.lever=Throttle lever: %1$s / 15
@@ -74,3 +80,72 @@ createaerodyne.subtitle.booster_loop=Solid booster roars
 createaerodyne.rocket.bell_blocked=Bell Rocket Engine: the block below the exhaust must stay free - the bell hangs there
 createaerodyne.hud.title=Flight Controller
 createaerodyne.ponder.none=No Ponder scenes for %1$s
+
+# --- Create Propulsion port (ported from Create Propulsion, MIT, and Create Propulsion: Simulated, GPL-3.0 code / CC BY-NC-SA 4.0 art - see META-INF/propulsion)
+tile.createaerodyne.prop_thruster.name=Thruster
+tile.createaerodyne.prop_creative_thruster.name=Creative Thruster
+tile.createaerodyne.prop_ion_thruster.name=Ion Thruster
+tile.createaerodyne.prop_vector_thruster.name=Vector Thruster
+tile.createaerodyne.prop_solid_fuel_thruster.name=Solid Fuel Thruster
+tile.createaerodyne.prop_single_rcs_thruster.name=RCS Thruster (Single)
+tile.createaerodyne.prop_rcs_thruster.name=RCS Thruster
+tile.createaerodyne.prop_redstone_magnet.name=Redstone Magnet
+tile.createaerodyne.prop_optical_sensor.name=Optical Sensor
+tile.createaerodyne.prop_inline_optical_sensor.name=Inline Optical Sensor
+tile.createaerodyne.prop_hot_air_burner.name=Hot Air Burner (Propulsion)
+tile.createaerodyne.prop_hot_air_pump.name=Hot Air Pump
+tile.createaerodyne.prop_enveloped_shaft.name=Enveloped Shaft
+tile.createaerodyne.prop_tilt_adapter.name=Tilt Adapter
+tile.createaerodyne.prop_wing.name=Wing (Propulsion)
+tile.createaerodyne.prop_tempered_wing.name=Tempered Wing
+tile.createaerodyne.prop_liquid_burner.name=Liquid Burner
+tile.createaerodyne.prop_solid_burner.name=Solid Burner
+tile.createaerodyne.prop_stirling_engine.name=Stirling Engine
+tile.createaerodyne.prop_reaction_wheel.name=Reaction Wheel
+tile.createaerodyne.prop_lodestone_tracker.name=Lodestone Tracker
+tile.createaerodyne.prop_envelope.white.name=White Envelope
+tile.createaerodyne.prop_envelope.orange.name=Orange Envelope
+tile.createaerodyne.prop_envelope.magenta.name=Magenta Envelope
+tile.createaerodyne.prop_envelope.lightBlue.name=Light Blue Envelope
+tile.createaerodyne.prop_envelope.yellow.name=Yellow Envelope
+tile.createaerodyne.prop_envelope.lime.name=Lime Envelope
+tile.createaerodyne.prop_envelope.pink.name=Pink Envelope
+tile.createaerodyne.prop_envelope.gray.name=Gray Envelope
+tile.createaerodyne.prop_envelope.silver.name=Light Gray Envelope
+tile.createaerodyne.prop_envelope.cyan.name=Cyan Envelope
+tile.createaerodyne.prop_envelope.purple.name=Purple Envelope
+tile.createaerodyne.prop_envelope.blue.name=Blue Envelope
+tile.createaerodyne.prop_envelope.brown.name=Brown Envelope
+tile.createaerodyne.prop_envelope.green.name=Green Envelope
+tile.createaerodyne.prop_envelope.red.name=Red Envelope
+tile.createaerodyne.prop_envelope.black.name=Black Envelope
+item.createaerodyne.prop_optical_lens.name=Optical Lens
+createaerodyne.prop.credit=From Create Propulsion (Propulsion Team) - ported to 1.12.2
+createaerodyne.prop.tip.thruster=Burns liquid fuel (kerosene, fuel, diesel, ...). Redstone on any side = throttle 0-15; also follows a helm / Flight Controller. Blocks in its exhaust cut the thrust.
+createaerodyne.prop.tip.creative=No fuel. Right-click: more thrust, sneak right-click: less. Redstone = throttle.
+createaerodyne.prop.tip.ion=Runs on Forge Energy. Redstone = throttle. Weak but silent and clean.
+createaerodyne.prop.tip.vector=Liquid fuel thruster on a 2-axis gimbal: redstone on a side tilts the nozzle that way, a helm / Flight Controller steers it.
+createaerodyne.prop.tip.solid=Right-click / hopper: furnace fuel (blaze cake = best). A redstone pulse lights it, then it burns until empty and pulls the next item from an inventory behind it.
+createaerodyne.prop.tip.rcs=Small cold-gas thruster, no fuel. Redstone = throttle; fires by itself to turn the ship the way the helm asks.
+createaerodyne.prop.tip.magnet=Redstone = strength. Pulls or pushes other powered magnets (ship to ship, ship to ground). Empty-hand sneak right-click flips its pole (N/S): N faces pull S faces.
+createaerodyne.prop.tip.optical=Looks along its lens (a red beam). Analog output: the closer the hit, the stronger. Right-click: range +2 (wraps round). Right-click with a block: only that block counts. Sneak right-click: clear the filter, or range -2 when there is none.
+createaerodyne.prop.tip.inline=Small sensor: full signal when a block is within %s blocks in front of the lens.
+createaerodyne.prop.tip.burner=Heats the air above it: build Envelopes (or any Aeronautics envelope) over it. Furnace fuel by hand or hopper; empty hand +1 / sneak -1 output, redstone raises it.
+createaerodyne.prop.tip.pump=Blows hot air up into a balloon: needs heat below (Liquid/Solid Burner, fire, lava, magma, blaze burner) and rotation on any side; output follows the RPM.
+createaerodyne.prop.tip.tilt=Turns its output shaft to an angle set by redstone: left side = +, right side = -, 15 = full angle (config). Stops there and holds.
+createaerodyne.prop.tip.wing=Lifting surface: air flowing over it pushes along its normal (place against a face).
+createaerodyne.prop.tip.lburner=Burns liquid fuel to heat the block above (Hot Air Pump, Stirling Engine).
+createaerodyne.prop.tip.sburner=Burns furnace fuel to heat the block above (Hot Air Pump, Stirling Engine).
+createaerodyne.prop.tip.stirling=Sits on a lit burner: turns heat into rotation on its shaft (front). Redstone stops it.
+createaerodyne.prop.tip.wheel=Spin it with a shaft: holds the ship steady about its axis (gyro damping), stronger with RPM.
+createaerodyne.prop.tip.lodestone=Holds a compass (right-click). Emits redstone on the side that points to the compass target: a compass renamed 'x y z' points there, else world spawn.
+createaerodyne.prop.status=%1$s: throttle %2$s%%, %3$s kN, %4$s (%5$s), exhaust clear %6$s%%
+createaerodyne.prop.creative_power=Creative Thruster: %1$s kN
+createaerodyne.prop.magnet=Redstone Magnet: pole %1$s, strength %2$s/15
+createaerodyne.prop.optical=Optical Sensor: range %1$s, filter %2$s, output %3$s
+createaerodyne.prop.tilt=Tilt Adapter: angle %1$s / target %2$s deg
+createaerodyne.prop.burner=%1$s: %2$s, fuel %3$s
+createaerodyne.prop.lodestone=Lodestone Tracker: target %1$s
+createaerodyne.subtitle.prop_thruster_loop=Thruster roars
+createaerodyne.subtitle.prop_ion_thruster_loop=Ion thruster hums
+createaerodyne.subtitle.prop_rcs_loop=RCS hisses

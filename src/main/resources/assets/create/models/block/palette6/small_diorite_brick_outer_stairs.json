@@ -1,0 +1,8 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "bottom": "create:block/palette/small_diorite_bricks",
+    "top": "create:block/palette/small_diorite_bricks",
+    "side": "create:block/palette/small_diorite_bricks"
+  }
+}

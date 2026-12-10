@@ -27,6 +27,11 @@ public class FunnelSets {
         public ItemBlockFunnel getItem() {
             return ItemInit.FUNNEL_ANDESITE;
         }
+
+        @Override
+        public nl.melonstudios.create.block.funnel.BlockFunnelVertical getVertical() {
+            return BlockInit.FUNNEL_ANDESITE_VERTICAL;
+        }
     };
 
     public static final FunnelSet BRASS = new FunnelSet() {
@@ -38,6 +43,11 @@ public class FunnelSets {
         @Override
         public ItemBlockFunnel getItem() {
             return ItemInit.FUNNEL_BRASS;
+        }
+
+        @Override
+        public nl.melonstudios.create.block.funnel.BlockFunnelVertical getVertical() {
+            return BlockInit.FUNNEL_BRASS_VERTICAL;
         }
     };
 

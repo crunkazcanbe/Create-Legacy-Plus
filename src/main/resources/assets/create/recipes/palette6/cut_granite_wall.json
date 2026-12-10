@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:palette_cut",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "create:cut_granite_wall",
+    "count": 6
+  }
+}

@@ -5,7 +5,7 @@
     "axis": "z"
    },
    "apply": {
-    "model": "create:girder/encased_shaft_z"
+    "model": "create:metal_girder_encased_shaft/block"
    }
   },
   {
@@ -13,7 +13,7 @@
     "axis": "x"
    },
    "apply": {
-    "model": "create:girder/encased_shaft_z",
+    "model": "create:metal_girder_encased_shaft/block",
     "y": 90
    }
   },
@@ -22,7 +22,7 @@
     "top": "true"
    },
    "apply": {
-    "model": "create:girder/top"
+    "model": "create:metal_girder_encased_shaft/block_top"
    }
   },
   {
@@ -30,7 +30,7 @@
     "bottom": "true"
    },
    "apply": {
-    "model": "create:girder/bottom"
+    "model": "create:metal_girder_encased_shaft/block_bottom"
    }
   }
  ]

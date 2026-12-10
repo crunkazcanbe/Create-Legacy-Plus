@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "T  ",
+    "TT ",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:palette_small_bricks",
+      "data": 9
+    }
+  },
+  "result": {
+    "item": "create:small_veridium_brick_stairs",
+    "count": 4
+  }
+}

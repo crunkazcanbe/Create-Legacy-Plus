@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:industrial_bolted_casing"
+    },
+    {
+      "item": "create:cogwheel_large"
+    }
+  ],
+  "result": {
+    "item": "create:industrial_bolted_encased_large_cogwheel"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A",
+    "B",
+    "C"
+  ],
+  "key": {
+    "A": {
+      "type": "forge:ore_dict",
+      "ore": "plateBrass"
+    },
+    "B": {
+      "item": "create:industrial_pipe"
+    },
+    "C": {
+      "item": "create:ingredient",
+      "data": 10
+    }
+  },
+  "result": {
+    "item": "create:industrial_smart_pipe"
+  }
+}

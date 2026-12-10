@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "BAB",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "create:industrial_iron_rod"
+    },
+    "B": {
+      "item": "create:industrial_iron_sheet"
+    }
+  },
+  "result": {
+    "item": "create:steel_cable"
+  }
+}

@@ -41,44 +41,22 @@ public final class FastStateRendering implements ISelectiveResourceReloadListene
         ((IReloadableResourceManager)this.minecraft.getResourceManager()).registerReloadListener(this);
     }
 
+    /** draws a block state's baked quads now. (This used to compile them into a GL display list once and call it;
+     *  under Cleanroom/lwjglxx the call drew nothing, so gauge needles and piston poles were invisible.) */
     public void renderFast(IBlockState state) {
-        BlockRendererDispatcher renderer = this.minecraft.getBlockRendererDispatcher();
-        synchronized (this.renderLists) {
-            if (!this.renderLists.containsKey(state)) {
-                CreateLegacy.logger.debug("Creating fast model list for {}", state);
-                BufferBuilder buffer = this.tessellator.getBuffer();
-                IBakedModel model = renderer.getModelForState(state);
+        IBakedModel model = this.minecraft.getBlockRendererDispatcher().getModelForState(state);
+        BufferBuilder buffer = this.tessellator.getBuffer();
+        buffer.begin(7, DefaultVertexFormats.ITEM);
+        for (EnumFacing side : EnumFacing.VALUES) for (BakedQuad quad : model.getQuads(state, side, 0L)) put(buffer, quad);
+        for (BakedQuad quad : model.getQuads(state, null, 0L)) put(buffer, quad);
+        this.tessellator.draw();
+    }
 
-                int list = GlStateManager.glGenLists(1);
-
-                GlStateManager.glNewList(list, 4864);
-                buffer.begin(7, DefaultVertexFormats.ITEM);
-
-                for (EnumFacing side : EnumFacing.VALUES) {
-                    for (BakedQuad quad : model.getQuads(state, side, 0L)) {
-                        buffer.addVertexData(quad.getVertexData());
-                        buffer.putColorRGB_F4(1.0F, 1.0F, 1.0F);
-
-                        Vec3i normal = quad.getFace().getDirectionVec();
-                        buffer.putNormal(normal.getX(), normal.getY(), normal.getZ());
-                    }
-                }
-                for (BakedQuad quad : model.getQuads(state, null, 0L)) {
-                    buffer.addVertexData(quad.getVertexData());
-                    buffer.putColorRGB_F4(1.0F, 1.0F, 1.0F);
-
-                    Vec3i normal = quad.getFace().getDirectionVec();
-                    buffer.putNormal(normal.getX(), normal.getY(), normal.getZ());
-                }
-
-                this.tessellator.draw();
-                GlStateManager.glEndList();
-
-                this.renderLists.put(state, list);
-            }
-            int list = this.renderLists.get(state);
-            GlStateManager.callList(list);
-        }
+    private static void put(BufferBuilder buffer, BakedQuad quad) {
+        buffer.addVertexData(quad.getVertexData());
+        buffer.putColorRGB_F4(1.0F, 1.0F, 1.0F);
+        Vec3i normal = quad.getFace().getDirectionVec();
+        buffer.putNormal(normal.getX(), normal.getY(), normal.getZ());
     }
 
     public void cleanup() {

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:palette_small_bricks",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "create:small_crimsite_brick_slab",
+    "count": 6
+  }
+}

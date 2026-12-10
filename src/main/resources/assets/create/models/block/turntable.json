@@ -5,8 +5,8 @@
 		"particle": "create:block/andesite_casing_short",
 		"side": "create:block/andesite_casing_short",
 		"top": "create:block/gearbox_top",
-		"shaft": "create:block/shaft",
-		"shaft_top": "create:block/shaft_top"
+		"shaft": "create:block/axis",
+		"shaft_top": "create:block/axis_top"
 	},
 	"elements": [
 		{

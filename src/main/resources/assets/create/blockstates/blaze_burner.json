@@ -1,22 +1,34 @@
 {
-  "variants": {
-    "variant=empty": {
-      "model": "create:blaze_burner"
-    },
-    "variant=lit": {
-      "model": "create:blaze_burner_lit"
-    },
-    "variant=passive": {
-      "model": "create:blaze_burner"
-    },
-    "variant=heated": {
-      "model": "create:blaze_burner"
-    },
-    "variant=superheated": {
-      "model": "create:blaze_burner"
-    },
-    "variant=soul_lit": {
-      "model": "create:blaze_burner_soul_lit"
-    }
-  }
+ "forge_marker": 1,
+ "defaults": {
+  "transform": "forge:default-block"
+ },
+ "variants": {
+  "variant": {
+   "empty": {
+    "model": "create:blaze_burner/blaze_cage.obj"
+   },
+   "passive": {
+    "model": "create:blaze_burner/blaze_cage.obj"
+   },
+   "heated": {
+    "model": "create:blaze_burner/blaze_cage.obj"
+   },
+   "superheated": {
+    "model": "create:blaze_burner/blaze_cage.obj"
+   },
+   "lit": {
+    "model": "create:blaze_burner/campfire.obj"
+   },
+   "soul_lit": {
+    "model": "create:blaze_burner/campfire_soul.obj"
+   }
+  },
+  "inventory": [
+   {
+    "model": "create:blaze_burner/item.obj",
+    "transform": "forge:default-block"
+   }
+  ]
+ }
 }

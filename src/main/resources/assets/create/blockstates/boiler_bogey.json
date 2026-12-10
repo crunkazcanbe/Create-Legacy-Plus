@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "axis=x,upside_down=false": {
+      "model": "create:loconautics/boiler_bogey",
+      "y": 90
+    },
+    "axis=x,upside_down=true": {
+      "model": "create:loconautics/boiler_bogey",
+      "y": 90,
+      "x": 180
+    },
+    "axis=z,upside_down=false": {
+      "model": "create:loconautics/boiler_bogey"
+    },
+    "axis=z,upside_down=true": {
+      "model": "create:loconautics/boiler_bogey",
+      "x": 180
+    }
+  }
+}

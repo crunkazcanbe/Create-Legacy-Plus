@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:palette_cut_bricks",
+      "data": 9
+    }
+  },
+  "result": {
+    "item": "create:cut_veridium_brick_wall",
+    "count": 6
+  }
+}

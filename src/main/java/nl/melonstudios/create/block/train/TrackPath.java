@@ -5,7 +5,9 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import nl.melonstudios.create.tileentity.train.TileEntityTrackCurve;
 import nl.melonstudios.create.tileentity.train.TileEntityTrackCurveEnd;
 
 import javax.annotation.Nullable;
@@ -30,17 +32,35 @@ public final class TrackPath {
         return curve.getValue(BlockTrackCurve.TURN) == BlockTrackCurve.Turn.RIGHT ? d1.rotateY() : d1.rotateYCCW();
     }
 
-    public static BlockPos endOf(BlockPos curve, IBlockState s) {
-        return curve.offset(s.getValue(BlockTrackCurve.FACING), RADIUS).offset(turnOf(s), RADIUS);
+    /** radius-3 curve (old fixed pieces; kept for add-ons) */
+    public static BlockPos endOf(BlockPos curve, IBlockState s) { return endOf(curve, s, RADIUS); }
+
+    public static BlockPos endOf(BlockPos curve, IBlockState s, int r) {
+        return curve.offset(s.getValue(BlockTrackCurve.FACING), r).offset(turnOf(s), r);
     }
 
+    public static BlockPos endOf(IBlockAccess w, BlockPos curve, IBlockState s) { return endOf(curve, s, radiusOf(w, curve)); }
+
+    /** curves laid with the track item can be any radius (Create's curve placement); stored in the curve's tile entity */
+    public static int radiusOf(IBlockAccess w, BlockPos curve) {
+        TileEntity te = w.getTileEntity(curve);
+        return te instanceof TileEntityTrackCurve ? ((TileEntityTrackCurve) te).radius : RADIUS;
+    }
+
+    public static List<Vec3d> arc(BlockPos curve, IBlockState s) { return arc(curve, s, RADIUS); }
+
+    public static List<Vec3d> arc(IBlockAccess w, BlockPos curve, IBlockState s) { return arc(curve, s, radiusOf(w, curve)); }
+
     /** arc points from the curve's centre (exclusive) to its end cell centre (inclusive) */
-    public static List<Vec3d> arc(BlockPos curve, IBlockState s) {
-        EnumFacing d1 = s.getValue(BlockTrackCurve.FACING), d2 = turnOf(s);
-        Vec3d c = centre(curve);
+    public static List<Vec3d> arc(BlockPos curve, IBlockState s, int r) {
+        return arc(centre(curve), s.getValue(BlockTrackCurve.FACING), turnOf(s), r);
+    }
+
+    public static List<Vec3d> arc(Vec3d c, EnumFacing d1, EnumFacing d2, int r) {
         List<Vec3d> out = new ArrayList<>();
-        for (int i = 1; i <= ARC_STEPS; i++) {
-            double phi = Math.PI / 2 * i / ARC_STEPS, a = RADIUS * (1 - Math.cos(phi)), b = RADIUS * Math.sin(phi);
+        int steps = Math.max(ARC_STEPS, r * 4);
+        for (int i = 1; i <= steps; i++) {
+            double phi = Math.PI / 2 * i / steps, a = r * (1 - Math.cos(phi)), b = r * Math.sin(phi);
             out.add(c.addVector(d2.getFrontOffsetX() * a + d1.getFrontOffsetX() * b, 0, d2.getFrontOffsetZ() * a + d1.getFrontOffsetZ() * b));
         }
         return out;
@@ -126,8 +146,8 @@ public final class TrackPath {
         }
         if (s.getBlock() instanceof BlockTrackCurve && s.getValue(BlockTrackCurve.FACING) == heading) {
             pts.add(centre(n));
-            pts.addAll(arc(n, s));
-            return new Step(pts, endOf(n, s), turnOf(s));
+            pts.addAll(arc(w, n, s));
+            return new Step(pts, endOf(w, n, s), turnOf(s));
         }
         if (s.getBlock() instanceof BlockTrackCurveEnd) {
             TileEntity te = w.getTileEntity(n);
@@ -135,7 +155,7 @@ public final class TrackPath {
             if (c == null) return null;
             IBlockState cs = w.getBlockState(c);
             if (!(cs.getBlock() instanceof BlockTrackCurve) || turnOf(cs) != heading.getOpposite()) return null;
-            List<Vec3d> a = arc(c, cs);
+            List<Vec3d> a = arc(w, c, cs);
             pts.add(centre(n));
             for (int i = a.size() - 2; i >= 0; i--) pts.add(a.get(i));
             pts.add(centre(c));

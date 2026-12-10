@@ -55,11 +55,22 @@ public class BlockFrogport extends Block implements ITileEntityProvider {
 
     @Override
     public IBlockState getStateForPlacement(World world, BlockPos pos, EnumFacing facing, float hx, float hy, float hz, int meta, EntityLivingBase placer, EnumHand hand) {
-        BlockPos c = TileEntityFrogport.findConveyor(world, pos);
+        BlockPos c = TileEntityFrogport.conveyorFor(world, pos, placer.getHeldItem(hand));
         EnumFacing f = c == null ? placer.getHorizontalFacing().getOpposite()
                 : EnumFacing.getFacingFromVector(c.getX() - pos.getX(), 0, c.getZ() - pos.getZ());
         if (f.getAxis().isVertical()) f = placer.getHorizontalFacing().getOpposite();
         return this.getDefaultState().withProperty(BlockHorizontal.FACING, f);
+    }
+
+    @Override
+    public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
+        TileEntity te = world.getTileEntity(pos);
+        if (te instanceof TileEntityFrogport && !world.isRemote)
+            ((TileEntityFrogport) te).setConveyor(TileEntityFrogport.conveyorFor(world, pos, stack));
+        if (stack.hasTagCompound()) {   // Create clears the chosen target once the frog is down
+            stack.getTagCompound().removeTag("FrogTarget");
+            if (stack.getTagCompound().hasNoTags()) stack.setTagCompound(null);
+        }
     }
 
     @Nullable

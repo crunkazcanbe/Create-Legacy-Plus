@@ -1,0 +1,108 @@
+{
+  "variants": {
+    "axis_along_first=false,facing=down,powered=false": {
+      "model": "create:aeronautics/tl/control_block",
+      "x": 180
+    },
+    "axis_along_first=false,facing=down,powered=true": {
+      "model": "create:aeronautics/tl/control_block_powered",
+      "x": 180
+    },
+    "axis_along_first=false,facing=east,powered=false": {
+      "model": "create:aeronautics/tl/control_block_rolled",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=east,powered=true": {
+      "model": "create:aeronautics/tl/control_block_powered_rolled",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=north,powered=false": {
+      "model": "create:aeronautics/tl/control_block",
+      "x": 90
+    },
+    "axis_along_first=false,facing=north,powered=true": {
+      "model": "create:aeronautics/tl/control_block_powered",
+      "x": 90
+    },
+    "axis_along_first=false,facing=south,powered=false": {
+      "model": "create:aeronautics/tl/control_block",
+      "x": 90,
+      "y": 180
+    },
+    "axis_along_first=false,facing=south,powered=true": {
+      "model": "create:aeronautics/tl/control_block_powered",
+      "x": 90,
+      "y": 180
+    },
+    "axis_along_first=false,facing=up,powered=false": {
+      "model": "create:aeronautics/tl/control_block"
+    },
+    "axis_along_first=false,facing=up,powered=true": {
+      "model": "create:aeronautics/tl/control_block_powered"
+    },
+    "axis_along_first=false,facing=west,powered=false": {
+      "model": "create:aeronautics/tl/control_block_rolled",
+      "x": 90,
+      "y": 270
+    },
+    "axis_along_first=false,facing=west,powered=true": {
+      "model": "create:aeronautics/tl/control_block_powered_rolled",
+      "x": 90,
+      "y": 270
+    },
+    "axis_along_first=true,facing=down,powered=false": {
+      "model": "create:aeronautics/tl/control_block_rolled",
+      "x": 180
+    },
+    "axis_along_first=true,facing=down,powered=true": {
+      "model": "create:aeronautics/tl/control_block_powered_rolled",
+      "x": 180
+    },
+    "axis_along_first=true,facing=east,powered=false": {
+      "model": "create:aeronautics/tl/control_block",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=true,facing=east,powered=true": {
+      "model": "create:aeronautics/tl/control_block_powered",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=true,facing=north,powered=false": {
+      "model": "create:aeronautics/tl/control_block_rolled",
+      "x": 90
+    },
+    "axis_along_first=true,facing=north,powered=true": {
+      "model": "create:aeronautics/tl/control_block_powered_rolled",
+      "x": 90
+    },
+    "axis_along_first=true,facing=south,powered=false": {
+      "model": "create:aeronautics/tl/control_block_rolled",
+      "x": 90,
+      "y": 180
+    },
+    "axis_along_first=true,facing=south,powered=true": {
+      "model": "create:aeronautics/tl/control_block_powered_rolled",
+      "x": 90,
+      "y": 180
+    },
+    "axis_along_first=true,facing=up,powered=false": {
+      "model": "create:aeronautics/tl/control_block_rolled"
+    },
+    "axis_along_first=true,facing=up,powered=true": {
+      "model": "create:aeronautics/tl/control_block_powered_rolled"
+    },
+    "axis_along_first=true,facing=west,powered=false": {
+      "model": "create:aeronautics/tl/control_block",
+      "x": 90,
+      "y": 270
+    },
+    "axis_along_first=true,facing=west,powered=true": {
+      "model": "create:aeronautics/tl/control_block_powered",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

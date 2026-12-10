@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "BCB",
+    " D "
+  ],
+  "key": {
+    "A": {
+      "item": "create:fluid_pipe"
+    },
+    "B": {
+      "type": "forge:ore_dict",
+      "ore": "ingotIron"
+    },
+    "C": {
+      "item": "create:industrial_iron_sheet"
+    },
+    "D": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create:hose_nozzle"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "textures": {
+    "0": "create:block/loconautics/industrial/pipes_connected",
+    "particle": "create:block/loconautics/industrial/copper_casing"
+  },
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#0",
+          "uv": [
+            4.0,
+            4.0,
+            8.0,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#0",
+          "uv": [
+            8.0,
+            4.0,
+            4.0,
+            8.0
+          ]
+        }
+      },
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ]
+    }
+  ]
+}

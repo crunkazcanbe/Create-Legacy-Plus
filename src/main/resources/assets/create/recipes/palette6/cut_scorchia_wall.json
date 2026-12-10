@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:cut_orestone",
+      "data": 4
+    }
+  },
+  "result": {
+    "item": "create:cut_scorchia_wall",
+    "count": 6
+  }
+}

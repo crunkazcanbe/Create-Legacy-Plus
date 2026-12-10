@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:loconautics/barrel_pipe_connector"
+    },
+    "facing=down": {
+      "model": "create:loconautics/barrel_pipe_connector",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:loconautics/barrel_pipe_connector",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "create:loconautics/barrel_pipe_connector",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "create:loconautics/barrel_pipe_connector",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "create:loconautics/barrel_pipe_connector",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

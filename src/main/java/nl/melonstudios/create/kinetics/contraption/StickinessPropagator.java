@@ -53,7 +53,7 @@ public class StickinessPropagator {
             GluedSurface surface = new GluedSurface(pos, side);
             List<EntityGlue> glue = world.getEntities(EntityGlue.class, (e) -> surface.equals(e.getSurface()));
             BlockPos off = pos.offset(side);
-            if (!glue.isEmpty()) {
+            if (!glue.isEmpty() || nl.melonstudios.create.entity.EntityGlueBox.glued(world, pos, off)) {
                 glues.addAll(glue);
                 propagateStickiness(
                         world, off, maximum,
@@ -121,7 +121,7 @@ public class StickinessPropagator {
             GluedSurface surface = new GluedSurface(pos, side);
             List<EntityGlue> glue = world.getEntities(EntityGlue.class, (e) -> surface.equals(e.getSurface()));
             BlockPos off = pos.offset(side);
-            if (!glue.isEmpty()) {
+            if (!glue.isEmpty() || nl.melonstudios.create.entity.EntityGlueBox.glued(world, pos, off)) {
                 glues.addAll(glue);
                 propagateStickiness(
                         world, off, maximum,

@@ -1,0 +1,80 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/loconautics/nozzle_socket",
+    "t0": "create:block/loconautics/nozzle_socket",
+    "t1": "create:block/loconautics/cylinder"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        5,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#t0",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#t0",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#t0",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#t0",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#t0",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#t0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        5
+      ],
+      "to": [
+        11,
+        6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t1"
+        },
+        "east": {
+          "texture": "#t1"
+        },
+        "south": {
+          "texture": "#t1"
+        },
+        "west": {
+          "texture": "#t1"
+        },
+        "up": {
+          "texture": "#t1"
+        },
+        "down": {
+          "texture": "#t1"
+        }
+      }
+    }
+  ]
+}

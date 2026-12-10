@@ -105,10 +105,11 @@ public class TileEntityFunnelWall extends TileEntityFunnelBase implements ITicka
     private <DEPOT extends TileEntity & IDepot, TOP_OPEN extends TileEntity & ITopOpenInventory> void tick(IItemHandler inventory, EnumFunnelState state) {
         this.getDepot();
         if (state == EnumFunnelState.INSERTING) {
+            if (this.depot instanceof nl.melonstudios.create.tileentity.actor.TileEntityBeltBase) return;   // the belt hands items in as they pass (Create belt funnel)
             if (this.depot instanceof IDepot) {
                 DEPOT depot = (DEPOT) this.depot;
                 ItemStack presented = depot.getPresentedItem();
-                if (presented.isEmpty() || (this.getFilter() != null && this.getFilter().matches(presented))) return;
+                if (presented.isEmpty() || (this.getFilter() != null && !this.getFilter().matches(presented))) return;   // filter = what may pass (was inverted)
                 ItemStack copy = presented.copy();
                 for (int i = 0; i < inventory.getSlots(); i++) {
                     copy = inventory.insertItem(i, copy, false);
@@ -127,7 +128,7 @@ public class TileEntityFunnelWall extends TileEntityFunnelBase implements ITicka
                         this.world.removeEntity(entity);
                         continue;
                     }
-                    if (this.getFilter() != null && this.getFilter().matches(stack)) continue;
+                    if (this.getFilter() != null && !this.getFilter().matches(stack)) continue;   // filter = what may pass (was inverted)
                     ItemStack copy = stack.copy();
                     for (int i = 0; i < inventory.getSlots(); i++) {
                         copy = inventory.insertItem(i, copy, false);
@@ -154,12 +155,12 @@ public class TileEntityFunnelWall extends TileEntityFunnelBase implements ITicka
                         if (stack.isEmpty() || (this.isExtractionAmountExact() && stack.getCount() != this.getExtractionAmount())) continue;
                         if (this.getFilter() != null && !this.getFilter().matches(stack)) continue;
                         if (!topOpen.isInsertionSlotEmpty(stack)) continue;
-                        stack = inventory.extractItem(i, this.getExtractionAmount(), false);
+                        // put it on first, then take from the inventory only what went on (a refused remainder was voided)
+                        ItemStack rest = topOpen.tryInsertItem(stack.copy(), this.getFacing(this.getBlockMetadata()).getOpposite());
+                        int moved = stack.getCount() - rest.getCount();
+                        if (moved <= 0) continue;
+                        stack = inventory.extractItem(i, moved, false);
                         nl.melonstudios.create.tileentity.redstone.TileEntitySmartObserver.onFunnelTransfer(this.world, this.pos, stack);
-                        stack = topOpen.tryInsertItem(stack, this.getFacing(this.getBlockMetadata()).getOpposite());
-                        if (!stack.isEmpty()) {
-
-                        }
                         this.cooldown = 2;
                         this.markDirty();
                         break;

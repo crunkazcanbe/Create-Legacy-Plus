@@ -61,27 +61,27 @@ public class CreateAerodyne {
 
         @SubscribeEvent
         public static void blocks(RegistryEvent.Register<Block> event) {
-            if (enabled()) AdContent.registerBlocks(event);
+            if (enabled()) { AdContent.registerBlocks(event); PropContent.registerBlocks(event); }
         }
 
         @SubscribeEvent
         public static void items(RegistryEvent.Register<Item> event) {
-            if (enabled()) AdContent.registerItems(event);
+            if (enabled()) { AdContent.registerItems(event); PropContent.registerItems(event); }
         }
 
         @SubscribeEvent
         public static void sounds(RegistryEvent.Register<SoundEvent> event) {
-            if (enabled()) AdContent.registerSounds(event);
+            if (enabled()) { AdContent.registerSounds(event); PropContent.registerSounds(event); }
         }
 
         @SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.LOW)
         public static void recipes(RegistryEvent.Register<net.minecraft.item.crafting.IRecipe> event) {
-            if (enabled()) AdContent.tuneMasses();
+            if (enabled()) { AdContent.tuneMasses(); PropContent.tuneMasses(); }
         }
 
         @SubscribeEvent
         public static void stress(RegisterStressValuesEvent event) {
-            if (enabled()) AdContent.stress(event);
+            if (enabled()) { AdContent.stress(event); PropContent.stress(event); }
         }
     }
 }

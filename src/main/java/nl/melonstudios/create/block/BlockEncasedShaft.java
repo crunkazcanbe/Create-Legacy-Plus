@@ -29,10 +29,12 @@ import java.util.Random;
 public class BlockEncasedShaft extends BlockEncasedShaftBase implements ITileEntityProvider {
     public final boolean brass;
 
-    public BlockEncasedShaft(boolean brass) {
+    public BlockEncasedShaft(boolean brass) { this(brass, (brass ? "brass" : "andesite") + "_encased_shaft"); }
+
+    /** Loconautics bolted encased shafts reuse everything but the name */
+    protected BlockEncasedShaft(boolean brass, String name) {
         super(brass ? MapColor.YELLOW_STAINED_HARDENED_CLAY : MapColor.STONE, SoundType.WOOD);
         this.brass = brass;
-        String name = (brass ? "brass" : "andesite") + "_encased_shaft";
         this.setRegistryName(name);
         this.setUnlocalizedName("create." + name);
         this.setHardness(BlockProperties.WOOD_HARDNESS);
@@ -88,10 +90,11 @@ public class BlockEncasedShaft extends BlockEncasedShaftBase implements ITileEnt
      * @return true when the block got encased (or would be, client side)
      */
     public static boolean tryEncase(World world, BlockPos pos, IBlockState state, ItemStack held) {
-        Boolean brass = casingKind(held);
+        IBlockState encased = nl.melonstudios.create.loconautics.LocoExtras.boltedEncased(world, pos, state, held);   // Loconautics bolted casings
+        Boolean brass = encased != null ? Boolean.FALSE : casingKind(held);
         if (brass == null) return false;
-        IBlockState encased;
-        if (state.getBlock() instanceof nl.melonstudios.create.bitsnbobs.IFlangedCog) {
+        if (encased != null) { }
+        else if (state.getBlock() instanceof nl.melonstudios.create.bitsnbobs.IFlangedCog) {
             encased = nl.melonstudios.create.bitsnbobs.EncasedFlangedCog.getEncasedState(world, pos, state, brass);
         } else if (state.getBlock() instanceof BlockCogwheel) {
             encased = BlockEncasedCogwheel.getEncasedState(world, pos, state, brass);

@@ -1,0 +1,79 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "x"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_smart_pipe/fluid_pipe/connection/east"
+      }
+    },
+    {
+      "when": {
+        "axis": "x"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_smart_pipe/fluid_pipe/connection/west"
+      }
+    },
+    {
+      "when": {
+        "axis": "x"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_smart_pipe/smart_fluid_pipe/housing",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "y"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_smart_pipe/fluid_pipe/connection/up"
+      }
+    },
+    {
+      "when": {
+        "axis": "y"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_smart_pipe/fluid_pipe/connection/down"
+      }
+    },
+    {
+      "when": {
+        "axis": "y"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_smart_pipe/smart_fluid_pipe/housing"
+      }
+    },
+    {
+      "when": {
+        "axis": "z"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_smart_pipe/fluid_pipe/connection/north"
+      }
+    },
+    {
+      "when": {
+        "axis": "z"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_smart_pipe/fluid_pipe/connection/south"
+      }
+    },
+    {
+      "when": {
+        "axis": "z"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_smart_pipe/smart_fluid_pipe/housing",
+        "x": 90
+      }
+    }
+  ]
+}

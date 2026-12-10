@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "part=wheel": {
+      "model": "create:loconautics/part_wheel"
+    },
+    "part=rod": {
+      "model": "create:loconautics/part_rod"
+    },
+    "part=piston": {
+      "model": "create:loconautics/part_piston"
+    },
+    "part=coal": {
+      "model": "create:loconautics/part_coal"
+    },
+    "part=flame": {
+      "model": "create:loconautics/part_flame"
+    },
+    "part=door": {
+      "model": "create:loconautics/part_door"
+    },
+    "part=beam": {
+      "model": "create:loconautics/part_beam"
+    }
+  }
+}

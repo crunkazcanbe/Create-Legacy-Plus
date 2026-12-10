@@ -1,16 +1,137 @@
 {
-  "variants": {
-    "axis=x": {
-      "model": "create:chassis_radial",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y": {
-      "model": "create:chassis_radial"
-    },
-    "axis=z": {
-      "model": "create:chassis_radial",
-      "x": 90
-    }
+ "multipart": [
+  {
+   "when": {
+    "axis": "x"
+   },
+   "apply": {
+    "model": "create:radial_chassis/base",
+    "x": 90,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "y"
+   },
+   "apply": {
+    "model": "create:radial_chassis/base"
+   }
+  },
+  {
+   "when": {
+    "axis": "z"
+   },
+   "apply": {
+    "model": "create:radial_chassis/base",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x"
+   },
+   "apply": {
+    "model": "create:radial_chassis_side_x",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "y"
+   },
+   "apply": {
+    "model": "create:radial_chassis_side_y"
+   }
+  },
+  {
+   "when": {
+    "axis": "z"
+   },
+   "apply": {
+    "model": "create:radial_chassis_side_x",
+    "x": 180,
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x"
+   },
+   "apply": {
+    "model": "create:radial_chassis_side_x",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "y"
+   },
+   "apply": {
+    "model": "create:radial_chassis_side_y",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "z"
+   },
+   "apply": {
+    "model": "create:radial_chassis_side_z",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "x"
+   },
+   "apply": {
+    "model": "create:radial_chassis_side_x"
+   }
+  },
+  {
+   "when": {
+    "axis": "y"
+   },
+   "apply": {
+    "model": "create:radial_chassis_side_y",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "z"
+   },
+   "apply": {
+    "model": "create:radial_chassis_side_x",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x"
+   },
+   "apply": {
+    "model": "create:radial_chassis_side_x",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "y"
+   },
+   "apply": {
+    "model": "create:radial_chassis_side_y",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z"
+   },
+   "apply": {
+    "model": "create:radial_chassis_side_z"
+   }
   }
+ ]
 }

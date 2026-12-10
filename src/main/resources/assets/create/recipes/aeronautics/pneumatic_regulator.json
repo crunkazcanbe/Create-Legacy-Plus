@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "bcb",
+    "epe",
+    "bfb"
+  ],
+  "key": {
+    "b": {
+      "item": "create:casing",
+      "data": 2
+    },
+    "c": {
+      "item": "create:chute"
+    },
+    "e": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "p": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "f": {
+      "item": "create:encased_fan"
+    }
+  },
+  "result": {
+    "item": "create:pneumatic_regulator"
+  }
+}

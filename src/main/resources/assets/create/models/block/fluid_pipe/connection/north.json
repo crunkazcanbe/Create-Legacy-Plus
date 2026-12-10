@@ -1,11 +1,11 @@
 {
+ "texture_size": [
+  32,
+  32
+ ],
  "textures": {
-  "u": "create:block/fluid_pipe_body_u",
-  "v": "create:block/fluid_pipe_body_v",
-  "j": "create:block/fluid_pipe_joint",
-  "f": "create:block/fluid_pipe_flange",
-  "e": "create:block/fluid_pipe_flange_edge",
-  "particle": "create:block/fluid_pipe_body_u"
+  "0": "create:block/pipes",
+  "particle": "create:block/pipes"
  },
  "elements": [
   {
@@ -17,44 +17,48 @@
    "to": [
     12,
     12,
-    8
+    4
    ],
    "faces": {
     "east": {
      "uv": [
-      8,
+      0,
+      0,
       4,
-      16,
-      12
+      2
      ],
-     "texture": "#u"
+     "rotation": 90,
+     "texture": "#0"
     },
     "west": {
      "uv": [
       0,
+      2,
       4,
-      8,
-      12
+      0
      ],
-     "texture": "#u"
+     "rotation": 90,
+     "texture": "#0"
     },
     "up": {
      "uv": [
-      4,
       0,
-      12,
-      8
+      2,
+      4,
+      0
      ],
-     "texture": "#v"
+     "rotation": 180,
+     "texture": "#0"
     },
     "down": {
      "uv": [
+      0,
+      0,
       4,
-      8,
-      12,
-      16
+      2
      ],
-     "texture": "#v"
+     "rotation": 180,
+     "texture": "#0"
     }
    }
   }

@@ -126,8 +126,13 @@ public class TileEntitySawProcessing extends TileEntityKinetic implements ITileE
     public int getProgressTick() {
         return Math.max(1, MathHelper.floor(Math.abs(this.getSpeed())  * 0.125F));
     }
+    private long lastSoundTick = -1;
     private void pushResult() {
         if (this.world.isRemote) return;
+        if (!this.outputQueue.isEmpty() && this.lastSoundTick != this.world.getTotalWorldTime()) {   // Create SAW_ACTIVATE_WOOD / _STONE
+            this.lastSoundTick = this.world.getTotalWorldTime();
+            nl.melonstudios.create.util.CreateSounds.saw(this.world, this.pos, this.outputQueue);
+        }
         EnumFacing side = this.getProcessingDirection();
         BlockPos drop = this.pos.offset(side);
         if (this.world.getBlockState(drop).getBlock().isReplaceable(this.world, drop)) {

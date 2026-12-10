@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:palette_small_bricks",
+      "data": 4
+    }
+  },
+  "result": {
+    "item": "create:small_granite_brick_wall",
+    "count": 6
+  }
+}

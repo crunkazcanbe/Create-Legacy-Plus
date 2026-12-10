@@ -46,6 +46,7 @@ public class TileEntityChute extends TileEntityOptimizedBase implements IItemHan
 
     @Override
     public void tickLazy() {
+        if (this.world.isRemote) return;   // server only: the client copy was spawning ghost item entities under open chutes
         boolean mod = false;
         if (!this.stack.isEmpty()) {
             IItemHandler below = this.getInv(this.pos.down(), EnumFacing.UP);
@@ -61,8 +62,17 @@ public class TileEntityChute extends TileEntityOptimizedBase implements IItemHan
                     }
                 }
                 if (mod && below instanceof TileEntityChute) ((TileEntityChute)below).itemLocked = true;
+            } else if (this.world.getTileEntity(this.pos.down()) instanceof nl.melonstudios.create.tileentity.funnel.TileEntityFunnelBase) {
+                // Create: a chute hands items to the funnel below, which puts them into its inventory - never spills them
+                nl.melonstudios.create.tileentity.funnel.TileEntityFunnelBase f = (nl.melonstudios.create.tileentity.funnel.TileEntityFunnelBase) this.world.getTileEntity(this.pos.down());
+                if (f.allowsInsertionFromBelt()) {
+                    ItemStack rest = f.insertIntoFunnel(this.stack.copy(), false);
+                    if (rest.getCount() != this.stack.getCount()) { this.stack = rest; mod = true; }
+                }
             } else if (!this.world.getBlockState(this.pos.down()).isSideSolid(this.world, this.pos.down(), EnumFacing.UP)
-                    && this.world.getTileEntity(this.pos.down()) == null) {
+                    && this.world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class, new net.minecraft.util.math.AxisAlignedBB(this.pos.down())).isEmpty()) {
+                // only when the space below is clear, like Create's chute feeding a crushing controller one stack at a time
+                // (any non-inventory below that is open on top, e.g. a funnel or a fan's air, gets the item dropped into it)
                 // open bottom: let the item fall out like Create does (feeds crushing wheels, fans, belts below)
                 net.minecraft.entity.item.EntityItem drop = new net.minecraft.entity.item.EntityItem(this.world,
                         this.pos.getX() + 0.5, this.pos.getY() - 0.4, this.pos.getZ() + 0.5, this.stack);
@@ -132,11 +142,19 @@ public class TileEntityChute extends TileEntityOptimizedBase implements IItemHan
         buf.writeBoolean(this.itemLocked);
     }
 
+    /** client: world time the shown stack entered this chute (Create's ChuteItem falls through the chute) */
+    public long enterTime;
+
+    /** ticks an item spends in this chute = the hand-over cadence (lazy tick) */
+    public int fallTicks() { return this.getLazyTickRate() + 1; }
+
     @Override
     public void readPacket(ByteBuf buf) throws IOException {
+        boolean wasEmpty = this.stack.isEmpty();
         if (buf.readBoolean()) {
             this.stack = StackUtil.readItemStack(buf, true, true);
         } else this.stack = ItemStack.EMPTY;
+        if (wasEmpty && !this.stack.isEmpty() && this.world != null) this.enterTime = this.world.getTotalWorldTime();
         this.itemLocked = buf.readBoolean();
     }
 

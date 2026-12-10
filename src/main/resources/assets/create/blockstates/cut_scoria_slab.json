@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "create:palette6/cut_scoria_slab"
+    },
+    "type=top": {
+      "model": "create:palette6/cut_scoria_slab_top"
+    },
+    "type=double": {
+      "model": "create:orestone/cut/scoria"
+    }
+  }
+}

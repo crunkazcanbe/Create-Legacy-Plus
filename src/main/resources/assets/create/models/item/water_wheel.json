@@ -1,7 +1,7 @@
 {
 	"textures": {
-		"s_end": "create:block/shaft_top",
-		"s_side": "create:block/shaft",
+		"s_end": "create:block/axis_top",
+		"s_side": "create:block/axis",
 		"particle": "blocks/planks_spruce",
 		"planks": "blocks/planks_spruce",
 		"lever": "blocks/lever",

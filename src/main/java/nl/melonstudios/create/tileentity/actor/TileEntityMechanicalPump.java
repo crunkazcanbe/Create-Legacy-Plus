@@ -25,14 +25,17 @@ import java.util.*;
 public class TileEntityMechanicalPump extends TileEntityKinetic {
     private static final int MAX_PIPES = 128;
 
+    /** Loconautics industrial pump: needs more than 32 rpm */
+    protected float minSpeed() { return 0; }
+
     @Override
     public void tick() {
         super.tick();
         if (this.isVirtual() || this.world == null || this.world.isRemote) return;
         float speed = this.getSpeed();
-        if (speed == 0 || this.world.getTotalWorldTime() % 5 != 0) return;
+        if (speed == 0 || Math.abs(speed) < this.minSpeed() || this.world.getTotalWorldTime() % 5 != 0) return;
         EnumFacing facing = this.getState().getValue(BlockMechanicalPump.FACING);
-        EnumFacing out = speed > 0 ? facing : facing.getOpposite();
+        EnumFacing out = facing;   // Create PumpBlockEntity: pressure uses |speed|, the arrow sets the direction
         int rate = Math.max(10, (int) (Math.abs(speed) * 2.5F));                     // mB per 5 ticks
         Ends src = this.ends(out.getOpposite()), dst = this.ends(out);
         if (dst.handlers.isEmpty()) return;
@@ -52,6 +55,13 @@ public class TileEntityMechanicalPump extends TileEntityKinetic {
         if (shown != null) {
             for (BlockPos p : src.glass) ((IPipe) this.world.getBlockState(p).getBlock()).onFluidPassed(this.world, p, shown);
             for (BlockPos p : dst.glass) ((IPipe) this.world.getBlockState(p).getBlock()).onFluidPassed(this.world, p, shown);
+            if (this.world.getTotalWorldTime() % 10 == 0 && (!src.rims.isEmpty() || !dst.rims.isEmpty())) {
+                List<long[]> rims = new ArrayList<>(src.rims);
+                for (long[] r : dst.rims) rims.add(new long[]{r[0], r[1], 1});
+                nl.melonstudios.create.network.CreateLegacyPacketManager.sendToAllAround(
+                        nl.melonstudios.create.network.CreateLegacyCPackets.FLUID_FX.create(shown, rims),
+                        new net.minecraftforge.fml.common.network.NetworkRegistry.TargetPoint(this.world.provider.getDimension(), this.pos.getX(), this.pos.getY(), this.pos.getZ(), 32));
+            }
         }
     }
 
@@ -62,7 +72,18 @@ public class TileEntityMechanicalPump extends TileEntityKinetic {
     }
 
     private int push(FluidStack fs, Ends dst, IFluidHandler from) {
-        int moved = 0;
+        // Create's pipe network splits the flow between its outputs: an even share each first, the rest in order
+        // (a boiler takes all the water it is given, so in-order alone fed only the first one)
+        int moved = 0, n = 0;
+        for (IFluidHandler d : dst.handlers) if (d != from) n++;
+        if (n > 1) {
+            int share = fs.amount / n;
+            for (IFluidHandler d : dst.handlers) {
+                if (d == from || share <= 0) continue;
+                FluidStack part = fs.copy(); part.amount = share;
+                moved += d.fill(part, true);
+            }
+        }
         for (IFluidHandler d : dst.handlers) {
             if (d == from || moved >= fs.amount) continue;
             FluidStack part = fs.copy(); part.amount = fs.amount - moved;
@@ -75,6 +96,7 @@ public class TileEntityMechanicalPump extends TileEntityKinetic {
         final List<IFluidHandler> handlers = new ArrayList<>();
         final List<FluidStack> filters = new ArrayList<>();
         final List<BlockPos> glass = new ArrayList<>();
+        final List<long[]> rims = new ArrayList<>();   // Create FluidFX: {pipe pos, face} where the pipe meets a tank / machine
         boolean water;
     }
 
@@ -126,6 +148,7 @@ public class TileEntityMechanicalPump extends TileEntityKinetic {
         if (te == null || !te.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, dir.getOpposite())) return s.getBlock() != Blocks.AIR;
         IFluidHandler h = te.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, dir.getOpposite());
         if (h != null && !e.handlers.contains(h)) e.handlers.add(h);
+        if (e.rims.size() < 16) e.rims.add(new long[]{p.offset(dir.getOpposite()).toLong(), dir.getIndex(), 0});
         return true;
     }
 }

@@ -168,6 +168,14 @@ public enum EnumRenderPart implements IStringSerializable {
     SHAFTLESS_LARGE_COG_Z,
     /** train controls: one lever (TESR, leans with the driver's throttle) */
     CONTROLS_LEVER,
+    /** Create's mechanical mixer pole (moves down with the head) */
+    MIXER_POLE,
+    /** Create's wooden bearing top (windmill bearing) */
+    WINDMILL_PLATE_DOWN, WINDMILL_PLATE_UP, WINDMILL_PLATE_NORTH, WINDMILL_PLATE_SOUTH, WINDMILL_PLATE_WEST, WINDMILL_PLATE_EAST,
+    /** Create's hand crank handle, authored pointing north; TESR turns it to the crank's facing */
+    HAND_CRANK_HANDLE,
+    /** Create boiler gauge on a fluid tank with steam engines, and its needle */
+    BOILER_GAUGE, BOILER_GAUGE_DIAL,
     ;
 
     private final int id = this.ordinal();
@@ -285,6 +293,9 @@ public enum EnumRenderPart implements IStringSerializable {
     }
     public static EnumRenderPart getBearingPlate(EnumFacing facing) {
         return BEARING_PLATES[facing.getIndex()];
+    }
+    public static EnumRenderPart getWindmillPlate(EnumFacing facing) {
+        return values()[WINDMILL_PLATE_DOWN.ordinal() + facing.getIndex()];
     }
     public static EnumRenderPart getDeployer(EnumFacing facing, boolean itemEmpty) {
         return itemEmpty ? DEPLOYERS[facing.getIndex()] : DEPLOYER_HOLDINGS[facing.getIndex()];

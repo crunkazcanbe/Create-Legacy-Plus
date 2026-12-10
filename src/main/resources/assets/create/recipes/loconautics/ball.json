@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WBY",
+    "RWR",
+    "YBW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:wool",
+      "data": 0
+    },
+    "B": {
+      "item": "minecraft:wool",
+      "data": 11
+    },
+    "Y": {
+      "item": "minecraft:wool",
+      "data": 4
+    },
+    "R": {
+      "item": "minecraft:wool",
+      "data": 14
+    }
+  },
+  "result": {
+    "item": "create:ball"
+  }
+}

@@ -18,14 +18,15 @@ public class TESRMixer extends TESRKineticBase<TileEntityMixer> {
     protected void render(TileEntityMixer te, float pt, float alpha) {
         this.spinShaftlessCog(te, te.getSpeed(), EnumFacing.Axis.Y, pt);
 
-        float lowering = Utils.clampedLerp(pt, te.loweringOld, te.lowering) * -0.05F;
+        // Create's MechanicalMixerBlockEntity.getRenderedHeadOffset: 0..1 block of travel + 7/16 rest offset
+        float lowering = Utils.clampedLerp(pt, te.loweringOld, te.lowering) * -0.05F - 7 / 16F;
         GlStateManager.translate(0.0F, lowering, 0.0F);
         {
-            IBlockState state = BlockRender.byEnum(EnumRenderPart.PRESS_Z);
+            // Create's mixer pole + head live in the mixer's own block space and slide down up to one block into the basin
+            IBlockState state = BlockRender.byEnum(EnumRenderPart.MIXER_POLE);
             IBakedModel model = this.mc.getBlockRendererDispatcher().getModelForState(state);
             this.renderBakedModel(1.0F, model, state);
         }
-        GlStateManager.translate(0.0F, -1.0F, 0.0F);
         {
             IBlockState state = BlockRender.byEnum(EnumRenderPart.WHISK);
             IBakedModel model = this.mc.getBlockRendererDispatcher().getModelForState(state);

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:palette_small_bricks",
+      "data": 8
+    }
+  },
+  "result": {
+    "item": "create:small_scoria_brick_wall",
+    "count": 6
+  }
+}

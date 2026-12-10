@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SDS",
+    "PCP",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:industrial_iron_sheet"
+    },
+    "D": {
+      "type": "forge:ore_dict",
+      "ore": "dyeBlack"
+    },
+    "P": {
+      "item": "create:piston_assembly"
+    },
+    "C": {
+      "item": "create:industrial_fluid_tank"
+    },
+    "A": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create:black_small_combustion_engine"
+  }
+}

@@ -47,6 +47,9 @@ public abstract class BlockFunnelBase extends Block implements ITileEntityProvid
         this.blockResistance = BlockProperties.IRON_RESISTANCE;
         this.setHarvestLevel("pickaxe", 0);
         this.setCreativeTab(ItemInit.TAB_CREATE);
+        // an unpowered funnel by default (the state container's default was POWERED=true, so /setblock, schematics
+        // and structure placement made funnels that never moved anything)
+        this.setDefaultState(this.blockState.getBaseState().withProperty(POWERED, false));
     }
 
     //region this is not a full block

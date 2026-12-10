@@ -29,7 +29,9 @@ public class TESRChute extends TileEntitySpecialRenderer<TileEntityChute> {
     public void render(TileEntityChute te, double x, double y, double z, float partialTicks, int destroyStage, float alpha) {
         if (te.stack.isEmpty()) return;
         GlStateManager.pushMatrix();
-        GlStateManager.translate(x+0.5, y+0.5, z+0.5);
+        // Create: the item visibly falls through the chute, top to bottom, while it waits for the next hand-over
+        float t = Math.min(1F, Math.max(0F, (te.getWorld().getTotalWorldTime() - te.enterTime + partialTicks) / (float) Math.max(1, te.fallTicks())));
+        GlStateManager.translate(x+0.5, y + 0.95 - 0.9 * t, z+0.5);
         GlStateManager.rotate(te.randomizedItemRotation + ((CreateLegacy.getRenderTimeF(partialTicks)) % 120) * 3,
                 0.0F, 1.0F, 0.0F);
         this.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);

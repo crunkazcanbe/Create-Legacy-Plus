@@ -1,0 +1,6 @@
+{
+ "parent": "createaerodyne:block/propulsion/solid_burner",
+ "textures": {
+  "north": "createaerodyne:block/propulsion/solid_burner_front_on"
+ }
+}

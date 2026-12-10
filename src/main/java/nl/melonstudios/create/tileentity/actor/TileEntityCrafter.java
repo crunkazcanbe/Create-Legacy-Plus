@@ -68,6 +68,8 @@ public class TileEntityCrafter extends TileEntityKinetic implements IItemHandler
                         ));
                         IRecipe recipe = CraftingManager.findMatchingRecipe(inventoryCrafter, this.world);
                         if (recipe != null) {
+                            nl.melonstudios.create.util.CreateSounds.crafterClick(this.world, this.pos, 2F);   // Create: CRAFTER_CLICK + CRAFTER_CRAFT
+                            nl.melonstudios.create.util.CreateSounds.crafterCraft(this.world, this.pos);
                             ItemStack result = recipe.getCraftingResult(inventoryCrafter);
                             List<ItemStack> containers = new ArrayList<>();
                             for (TileEntityCrafter crafter : crafters) {
@@ -290,7 +292,7 @@ public class TileEntityCrafter extends TileEntityKinetic implements IItemHandler
     }
 
     public void acceptContextPattern(TileEntityCrafter other) {
-        if (this.crafterContext == null) throw new IllegalStateException("Got crafter context but was not in the process of assembly?");
+        if (this.crafterContext == null || other.crafterContext == null || other.crafterContext.currentPattern == null) return;   // a neighbour finished before this crafter's context arrived (client sync lag): it re-sends next tick instead of crashing the game
         EnumDirection shift = other.getDirection();
         this.crafterContext.currentPattern = new Int2ObjectArrayMap<>();
         for (Int2ObjectMap.Entry<ItemStack> entry : other.crafterContext.currentPattern.int2ObjectEntrySet()) {

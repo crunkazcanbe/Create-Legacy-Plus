@@ -126,6 +126,7 @@ public class EntityContraptionPulley extends EntityContraptionBase {
                 if (copy != null) { copy.validate(); this.world.setTileEntity(pos, copy); copy.markDirty(); }
             }
         }
+        nl.melonstudios.create.entity.EntityGlueBox.respawn(this.world, this.contraption.glueBoxes, self::add);
         for (GluedSurface s : this.contraption.gluedSurfaces) {
             EntityGlue glue = new EntityGlue(this.world, new GluedSurface(self.add(s.pos), s.side));
             glue.wasCovered = true;

@@ -20,6 +20,9 @@ WOODS_NEW = ['mangrove', 'cherry', 'bamboo', 'crimson', 'warped']        # 1.16+
 CREATE_STONES = ['asurine', 'crimsite', 'limestone', 'ochrum', 'scorchia', 'scoria', 'veridium']
 
 ALIAS = {
+    # 12-05: one Minecart Contraption item keeps the cart type (chest / furnace) in NBT; incomplete track = assembly meta 2
+    'chest_minecart_contraption': 'minecart_contraption', 'furnace_minecart_contraption': 'minecart_contraption',
+    'incomplete_track': 'assembly_incomplete_track',
     'cogwheel': 'cogwheel_small', 'large_cogwheel': 'cogwheel_large', 'mechanical_bearing': 'bearing',
     'windmill_bearing': 'bearing_windmill', 'linear_chassis': 'chassis_linear', 'radial_chassis': 'chassis_radial',
     'secondary_linear_chassis': 'chassis_linear_secondary', 'mechanical_drill': 'drill', 'mechanical_saw': 'saw',

@@ -76,6 +76,14 @@ public class WorldRedstoneSignals extends WorldSavedData {
         return Math.max(heldSignal, this.getSavedSignal(frequency, pos));
     }
 
+    /** every transmitter (links + held signals) of a frequency with its strength: for receivers that weigh by where it is */
+    public void forEachSource(LinkFrequency frequency, java.util.function.ObjIntConsumer<BlockPos> out) {
+        Object2IntMap<BlockPos> h = this.held.get(frequency);
+        if (h != null) for (Object2IntMap.Entry<BlockPos> e : h.object2IntEntrySet()) out.accept(e.getKey(), e.getIntValue());
+        Object2IntMap<BlockPos> s = this.signals.get(frequency);
+        if (s != null) for (Object2IntMap.Entry<BlockPos> e : s.object2IntEntrySet()) out.accept(e.getKey(), e.getIntValue());
+    }
+
     private int getSavedSignal(LinkFrequency frequency, BlockPos pos) {
         Object2IntMap<BlockPos> sources = this.signals.get(frequency);
         if (sources == null) {

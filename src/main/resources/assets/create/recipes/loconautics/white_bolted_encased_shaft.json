@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:bolted_casing",
+      "data": 0
+    },
+    {
+      "item": "create:shaft"
+    }
+  ],
+  "result": {
+    "item": "create:white_bolted_encased_shaft"
+  }
+}

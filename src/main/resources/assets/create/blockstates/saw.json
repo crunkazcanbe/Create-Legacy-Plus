@@ -1,26 +1,26 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "create:saw"
-    },
-    "facing=east": {
-      "model": "create:saw",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "create:saw",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "create:saw",
-      "y": 270
-    },
-    "facing=up_along_z": {
-      "model": "create:saw_processing"
-    },
-    "facing=up_along_x": {
-      "model": "create:saw_processing",
-      "y": 90
-    }
+ "variants": {
+  "facing=north": {
+   "model": "create:mechanical_saw/horizontal",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "create:mechanical_saw/horizontal",
+   "y": 270
+  },
+  "facing=south": {
+   "model": "create:mechanical_saw/horizontal"
+  },
+  "facing=west": {
+   "model": "create:mechanical_saw/horizontal",
+   "y": 90
+  },
+  "facing=up_along_z": {
+   "model": "create:mechanical_saw/vertical"
+  },
+  "facing=up_along_x": {
+   "model": "create:mechanical_saw/vertical",
+   "y": 270
   }
+ }
 }

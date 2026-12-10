@@ -1,0 +1,9 @@
+# Blender MTL File: 'Burner V3blend.blend'
+# Material Count: 2
+
+newmtl Blazier
+map_Kd create:block/blaze_heater_brazier_soul
+
+newmtl Campfire
+Ka 1.000000 1.000000 1.000000
+map_Kd create:block/soul_flame_0

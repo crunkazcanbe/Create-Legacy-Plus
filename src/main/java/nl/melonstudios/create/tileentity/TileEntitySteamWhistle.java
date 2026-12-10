@@ -34,22 +34,15 @@ public class TileEntitySteamWhistle extends TileEntity implements ITickable {
 
     public float pitch() { return (float) Math.pow(2, -2 * this.extensions() / 12.0); }
 
-    /** needs redstone + a Fluid Tank with water whose column has heat underneath (state-based so the client agrees) */
+    /** needs redstone + a Fluid Tank whose column has heat underneath (state-based so the client agrees) */
     public boolean blowing() {
         IBlockState s = this.world.getBlockState(this.pos);
         if (!(s.getBlock() instanceof BlockSteamWhistle) || !s.getValue(BlockSteamWhistle.POWERED)) return false;
         TileEntity t = this.world.getTileEntity(this.pos.offset(BlockSteamWhistle.attached(s)));
         if (!(t instanceof TileEntityFluidTank)) return false;
+        // Create WhistleBlockEntity: any heat under the boiler (passive counts), water not needed
         List<TileEntityFluidTank> col = ((TileEntityFluidTank) t).columnTanks();
-        boolean water = false;
-        for (TileEntityFluidTank c : col) water |= c.tank.getFluid() != null && c.tank.getFluid().getFluid() == FluidRegistry.WATER;
-        return water && hot(this.world.getBlockState(col.get(0).getPos().down()));
-    }
-
-    private static boolean hot(IBlockState s) {
-        Block b = s.getBlock();
-        if (b instanceof BlockBlazeBurner) return s.getValue(BlockBlazeBurner.VARIANT).ordinal() >= 2;
-        return b == Blocks.FIRE || b == Blocks.LAVA || b == Blocks.FLOWING_LAVA || b == Blocks.MAGMA;
+        return TileEntityFluidTank.heatAt(this.world, col.get(0).getPos().down()) >= 0;
     }
 
     @Override

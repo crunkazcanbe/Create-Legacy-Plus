@@ -1,0 +1,52 @@
+{
+ "variants": {
+  "color=white": {
+   "model": "createaerodyne:propulsion/envelope_white"
+  },
+  "color=orange": {
+   "model": "createaerodyne:propulsion/envelope_orange"
+  },
+  "color=magenta": {
+   "model": "createaerodyne:propulsion/envelope_magenta"
+  },
+  "color=light_blue": {
+   "model": "createaerodyne:propulsion/envelope_light_blue"
+  },
+  "color=yellow": {
+   "model": "createaerodyne:propulsion/envelope_yellow"
+  },
+  "color=lime": {
+   "model": "createaerodyne:propulsion/envelope_lime"
+  },
+  "color=pink": {
+   "model": "createaerodyne:propulsion/envelope_pink"
+  },
+  "color=gray": {
+   "model": "createaerodyne:propulsion/envelope_gray"
+  },
+  "color=silver": {
+   "model": "createaerodyne:propulsion/envelope_silver"
+  },
+  "color=cyan": {
+   "model": "createaerodyne:propulsion/envelope_cyan"
+  },
+  "color=purple": {
+   "model": "createaerodyne:propulsion/envelope_purple"
+  },
+  "color=blue": {
+   "model": "createaerodyne:propulsion/envelope_blue"
+  },
+  "color=brown": {
+   "model": "createaerodyne:propulsion/envelope_brown"
+  },
+  "color=green": {
+   "model": "createaerodyne:propulsion/envelope_green"
+  },
+  "color=red": {
+   "model": "createaerodyne:propulsion/envelope_red"
+  },
+  "color=black": {
+   "model": "createaerodyne:propulsion/envelope_black"
+  }
+ }
+}

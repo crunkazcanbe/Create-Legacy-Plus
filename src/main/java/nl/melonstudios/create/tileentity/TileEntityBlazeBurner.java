@@ -41,10 +41,12 @@ public class TileEntityBlazeBurner extends TileEntityOptimizedBase {
 
     public void feed(int ticks) {
         this.fuelTicks = Math.min(this.fuelTicks + ticks, 8000);
+        if (this.world != null && !this.world.isRemote) nl.melonstudios.create.util.CreateSounds.blazeMunch(this.world, this.pos);
         this.sync();
     }
     public void blazecake(int ticks) {
         this.fuelTicks = 8000 + ticks;
+        if (this.world != null && !this.world.isRemote) nl.melonstudios.create.util.CreateSounds.blazeMunch(this.world, this.pos);
         this.sync();
     }
 

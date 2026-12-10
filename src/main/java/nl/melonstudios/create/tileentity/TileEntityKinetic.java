@@ -39,6 +39,8 @@ public class TileEntityKinetic extends TileEntityOptimizedBase implements IAssem
 
     public float speed;
     public boolean overstressed;
+    /** client: a sync was already applied once (effects only for real changes, not the chunk-load sync) */
+    private boolean fxSeen;
 
     public float capacity, stress;
 
@@ -195,6 +197,9 @@ public class TileEntityKinetic extends TileEntityOptimizedBase implements IAssem
     @OverridingMethodsMustInvokeSuper
     @Override
     public void readPacket(ByteBuf buf) throws IOException {
+        float fxSpeed = this.speed;
+        boolean fxOver = this.overstressed, fxFirst = !this.fxSeen;
+        this.fxSeen = true;
         this.clearKineticInformation();
 
         this.speed = buf.readFloat();
@@ -213,6 +218,8 @@ public class TileEntityKinetic extends TileEntityOptimizedBase implements IAssem
 
             this.overstressed = this.capacity < this.stress;
         }
+        if (!fxFirst && this.world != null && this.world.isRemote)   // Create's rotation indicators / overstress puff
+            nl.melonstudios.create.client.KineticFx.onSync(this, fxSpeed, fxOver);
     }
 
     public float getSpeed() {

@@ -1,0 +1,6 @@
+{
+  "parent": "block/wall_post",
+  "textures": {
+    "wall": "create:block/palette/cut_veridium_bricks"
+  }
+}

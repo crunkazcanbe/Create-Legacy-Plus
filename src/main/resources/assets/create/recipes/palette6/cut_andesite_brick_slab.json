@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:palette_cut_bricks",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "create:cut_andesite_brick_slab",
+    "count": 6
+  }
+}

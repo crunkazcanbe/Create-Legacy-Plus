@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:loconautics/small_combustion_engine",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "create:loconautics/small_combustion_engine"
+    },
+    "facing=east": {
+      "model": "create:loconautics/small_combustion_engine",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "create:loconautics/small_combustion_engine",
+      "y": 90
+    },
+    "facing=up": {
+      "model": "create:loconautics/small_combustion_engine",
+      "x": 90
+    },
+    "facing=down": {
+      "model": "create:loconautics/small_combustion_engine",
+      "x": 270
+    }
+  }
+}

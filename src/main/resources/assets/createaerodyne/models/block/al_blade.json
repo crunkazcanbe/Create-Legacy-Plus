@@ -1,0 +1,163 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "al_blade": "createaerodyne:blocks/al_blade",
+  "particle": "createaerodyne:blocks/al_blade"
+ },
+ "elements": [
+  {
+   "from": [
+    6.6,
+    15.0,
+    16.0
+   ],
+   "to": [
+    9.4,
+    23.0,
+    17.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      2.8,
+      8.0
+     ],
+     "texture": "#al_blade"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      2.8,
+      8.0
+     ],
+     "texture": "#al_blade"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      8.0
+     ],
+     "texture": "#al_blade"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      1.6,
+      8.0
+     ],
+     "texture": "#al_blade"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      2.8,
+      1.6
+     ],
+     "texture": "#al_blade"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      2.8,
+      1.6
+     ],
+     "texture": "#al_blade"
+    }
+   },
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     8.0,
+     19.0,
+     16.8
+    ]
+   }
+  },
+  {
+   "from": [
+    6.0,
+    23.0,
+    16.4
+   ],
+   "to": [
+    10.0,
+    27.3,
+    17.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      4.0,
+      4.3
+     ],
+     "texture": "#al_blade"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      4.0,
+      4.3
+     ],
+     "texture": "#al_blade"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      4.3
+     ],
+     "texture": "#al_blade"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      0.8,
+      4.3
+     ],
+     "texture": "#al_blade"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      4.0,
+      0.8
+     ],
+     "texture": "#al_blade"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      4.0,
+      0.8
+     ],
+     "texture": "#al_blade"
+    }
+   },
+   "rotation": {
+    "angle": 22.5,
+    "axis": "y",
+    "origin": [
+     8.0,
+     24.0,
+     16.8
+    ]
+   }
+  }
+ ]
+}

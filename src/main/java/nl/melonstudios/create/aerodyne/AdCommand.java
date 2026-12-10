@@ -37,7 +37,7 @@ public class AdCommand extends CommandBase {
     public String getName() { return "aerodyne"; }
 
     @Override
-    public String getUsage(ICommandSender sender) { return "/aerodyne fuel | status | ships | delete <ship|all> | land <ship> | goto <ship> | fly <throttle> [lift] [yaw] [ab] [seconds]"; }
+    public String getUsage(ICommandSender sender) { return "/aerodyne fuel | status | airliner <x y z> <exhaust facing> | ships | delete <ship|all> | land <ship> | goto <ship> | fly <throttle> [lift] [yaw] [ab] [seconds]"; }
 
     @Override
     public int getRequiredPermissionLevel() { return 2; }
@@ -82,6 +82,17 @@ public class AdCommand extends CommandBase {
                 }
                 return;
             }
+            case "airliner": {          // scripted builds: the same as placing the item (needs the free 3x3x5)
+                if (args.length < 5) throw new WrongUsageException("/aerodyne airliner <x y z> <exhaust facing>");
+                BlockPos p = parseBlockPos(sender, args, 1, false);
+                net.minecraft.util.EnumFacing f = net.minecraft.util.EnumFacing.byName(args[4]);
+                if (f == null) throw new CommandException("facing: north/south/east/west/up/down");
+                if (!Airliner.EngineBlock.fits(world, p, f)) throw new CommandException("no free 3x3x5 space there");
+                world.setBlockState(p, AdContent.AIRLINER.getDefaultState().withProperty(AdBlocks.FACING, f), 3);
+                Airliner.EngineBlock.build(world, p, f);
+                sender.sendMessage(new TextComponentString("Aerodyne: airliner turbofan at " + p + ", exhaust " + f));
+                return;
+            }
             case "fly": {
                 if (args.length < 2) throw new WrongUsageException(this.getUsage(sender));
                 PhysicsObject best = null;
@@ -105,7 +116,7 @@ public class AdCommand extends CommandBase {
                 c.source = "command";
                 c.tick = world.getTotalWorldTime() + secs * 20L;
                 ShipLink.put(best, c);
-                sender.sendMessage(new TextComponentString("Aerodyne: ship " + best.getName() + " flies at throttle " + c.throttle + " for " + secs + " s"));
+                notifyCommandListener(sender, this, "Aerodyne: ship %s flies at throttle %s for %s s", best.getName(), c.throttle, secs);   // quiet with sendCommandFeedback false (scripts)
                 return;
             }
             case "ships": {

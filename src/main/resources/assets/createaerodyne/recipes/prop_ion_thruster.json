@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CEC",
+    "GTG",
+    "CRC"
+  ],
+  "key": {
+    "C": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "T": {
+      "item": "createaerodyne:prop_thruster"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_ion_thruster",
+    "count": 1
+  }
+}

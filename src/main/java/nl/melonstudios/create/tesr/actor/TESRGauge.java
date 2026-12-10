@@ -41,7 +41,8 @@ public class TESRGauge<T extends TileEntityGaugeBase> extends TESRKineticBase<T>
             GlStateManager.rotate(-progress, 1, 0, 0);
             GlStateManager.translate(0, -dialPivot, -dialPivot);
             //GlStateManager.rotate(-90, 0, 1, 0);
-            FastStateRendering.INSTANCE.renderFast(dialState);
+            // the needle as a plain baked model (the display-list path drew nothing under Cleanroom's GL)
+            this.renderBakedModel(1.0F, this.mc.getBlockRendererDispatcher().getModelForState(dialState), dialState);
             //this.mc.getBlockRendererDispatcher().getBlockModelRenderer()
             //        .renderModelBrightness(dialModel, dialState, 1.0F, true);
             GlStateManager.popMatrix();

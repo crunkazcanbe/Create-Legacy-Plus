@@ -36,6 +36,8 @@ import java.util.UUID;
 @MethodsReturnNonnullByDefault
 public class BlockChainConveyor extends BlockKineticBase implements ITileEntityProvider {
     private static final Map<UUID, BlockPos> PENDING = new HashMap<>();
+    /** client copy of this player's pending first conveyor (drives the connection preview) */
+    @Nullable public static BlockPos clientFirst;
 
     public BlockChainConveyor() { super(Material.IRON, MapColor.STONE); this.setHardness(2.0F); }
 
@@ -63,8 +65,19 @@ public class BlockChainConveyor extends BlockKineticBase implements ITileEntityP
             nl.melonstudios.create.event.ChainRiding.start(player, pos);
             return true;
         }
+        if (held.getItem() == net.minecraft.item.Item.getItemFromBlock(nl.melonstudios.create.init.BlockInit.FROGPORT)) {
+            // Create 6: click the chain with the frogport to choose where it will catch, then place it nearby
+            if (!held.hasTagCompound()) held.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
+            held.getTagCompound().setLong("FrogTarget", pos.toLong());
+            if (!world.isRemote) player.sendStatusMessage(new TextComponentString("\u00a7aChain selected - now place the Frogport within "
+                    + nl.melonstudios.create.tileentity.TileEntityFrogport.REACH + " blocks"), true);
+            return true;
+        }
         if (held.getItem() != Items.IRON_NUGGET) return false;
-        if (world.isRemote) return true;
+        if (world.isRemote) {
+            clientFirst = clientFirst == null || clientFirst.equals(pos) ? pos : null;
+            return true;
+        }
         BlockPos first = PENDING.remove(player.getUniqueID());
         if (first == null || first.equals(pos)) {
             PENDING.put(player.getUniqueID(), pos);

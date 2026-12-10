@@ -36,7 +36,7 @@ public class TileEntityCrushingWheel extends TileEntityKinetic {
     @Override
     public void tick() {
         super.tick();
-        if (this.isVirtual() || this.world == null || this.world.isRemote) return;
+        if (this.isVirtual() || this.world == null) return;
         if (this.getSpeed() == 0) return;
         EnumFacing toPartner = this.partnerSide();
         if (toPartner == null) return;
@@ -45,6 +45,17 @@ public class TileEntityCrushingWheel extends TileEntityKinetic {
 
         BlockPos gap = this.pos.offset(toPartner);
         AxisAlignedBB zone = new AxisAlignedBB(gap).expand(0, 0.6, 0).shrink(0.05);
+        if (this.world.isRemote) {
+            // hold items in the gap on the client too (Create's controller positions the entity every tick),
+            // otherwise the client lets them fall onto whatever is below and they pop back up when crushed
+            for (EntityItem e : this.world.getEntitiesWithinAABB(EntityItem.class, zone)) {
+                if (results(e.getItem()) == null) continue;
+                e.setPosition(gap.getX() + 0.5, Math.max(e.posY, gap.getY() + 0.6), gap.getZ() + 0.5);
+                e.motionX = e.motionY = e.motionZ = 0;
+            }
+            nl.melonstudios.create.util.CreateSounds.crushingAmbience(this.world, gap, Math.abs(this.getSpeed()));
+            return;
+        }
         float rate = Math.max(1, Math.abs(this.getSpeed()) / 32.0F);
         for (Entity e : this.world.getEntitiesWithinAABB(Entity.class, zone)) {
             if (e instanceof EntityItem) this.crush((EntityItem) e, gap, rate);
@@ -69,6 +80,11 @@ public class TileEntityCrushingWheel extends TileEntityKinetic {
 
     private void crush(EntityItem item, BlockPos gap, float rate) {
         if (item.isDead) return;
+        if (this.world.getEntitiesWithinAABB(EntityItem.class, new AxisAlignedBB(gap.down(3), gap.down()).grow(0.5, 0, 0.5)).size() > 4) {   // output backed up: hold (Create's controller waits for its output)
+            item.setPosition(gap.getX() + 0.5, Math.max(item.posY, gap.getY() + 0.6), gap.getZ() + 0.5);
+            item.motionX = item.motionY = item.motionZ = 0;
+            return;
+        }
         ItemStack stack = item.getItem();
         List<Tuple<ItemStack, Float>> recipe = results(stack);
         if (recipe == null) return;

@@ -67,25 +67,27 @@
    "y": 270
   },
   "render_part=water_wheel_up": {
-   "model": "create:render/water_wheel",
-   "x": 90
+   "model": "create:render/water_wheel_obj.obj"
   },
   "render_part=water_wheel_down": {
-   "model": "create:render/water_wheel",
-   "x": 90
+   "model": "create:render/water_wheel_obj.obj"
   },
   "render_part=water_wheel_north": {
-   "model": "create:render/water_wheel"
+   "model": "create:render/water_wheel_obj.obj",
+   "x": 90
   },
   "render_part=water_wheel_east": {
-   "model": "create:render/water_wheel",
+   "model": "create:render/water_wheel_obj.obj",
+   "x": 90,
    "y": 90
   },
   "render_part=water_wheel_south": {
-   "model": "create:render/water_wheel"
+   "model": "create:render/water_wheel_obj.obj",
+   "x": 90
   },
   "render_part=water_wheel_west": {
-   "model": "create:render/water_wheel",
+   "model": "create:render/water_wheel_obj.obj",
+   "x": 90,
    "y": 90
   },
   "render_part=bearing_plate_up": {
@@ -287,14 +289,14 @@
    "x": 90
   },
   "render_part=crushing_wheel_y": {
-   "model": "create:crushing_wheel/wheel"
+   "model": "create:crushing_wheel/wheel.obj"
   },
   "render_part=crushing_wheel_z": {
-   "model": "create:crushing_wheel/wheel",
+   "model": "create:crushing_wheel/wheel.obj",
    "x": 90
   },
   "render_part=crushing_wheel_x": {
-   "model": "create:crushing_wheel/wheel",
+   "model": "create:crushing_wheel/wheel.obj",
    "x": 90,
    "y": 90
   },
@@ -320,29 +322,26 @@
    "model": "create:mechanical_arm/upper_claw_grip"
   },
   "render_part=pump_cog_up": {
-   "model": "create:mechanical_pump/cog"
-  },
-  "render_part=pump_cog_down": {
-   "model": "create:mechanical_pump/cog",
-   "x": 180
-  },
-  "render_part=pump_cog_north": {
    "model": "create:mechanical_pump/cog",
    "x": 90
   },
+  "render_part=pump_cog_down": {
+   "model": "create:mechanical_pump/cog",
+   "x": 90
+  },
+  "render_part=pump_cog_north": {
+   "model": "create:mechanical_pump/cog"
+  },
   "render_part=pump_cog_east": {
    "model": "create:mechanical_pump/cog",
-   "x": 90,
    "y": 90
   },
   "render_part=pump_cog_south": {
    "model": "create:mechanical_pump/cog",
-   "x": 90,
    "y": 180
   },
   "render_part=pump_cog_west": {
    "model": "create:mechanical_pump/cog",
-   "x": 90,
    "y": 270
   },
   "render_part=engine_piston": {
@@ -467,6 +466,45 @@
   },
   "render_part=controls_lever": {
    "model": "create:controls/controls_lever"
+  },
+  "render_part=mixer_pole": {
+   "model": "create:render/mixer_pole"
+  },
+  "render_part=hand_crank_handle": {
+   "model": "create:render/hand_crank_handle"
+  },
+  "render_part=windmill_plate_down": {
+   "model": "create:render/bearing_plate_wooden",
+   "x": 180
+  },
+  "render_part=windmill_plate_up": {
+   "model": "create:render/bearing_plate_wooden"
+  },
+  "render_part=windmill_plate_north": {
+   "model": "create:render/bearing_plate_wooden",
+   "x": 90,
+   "y": 0
+  },
+  "render_part=windmill_plate_south": {
+   "model": "create:render/bearing_plate_wooden",
+   "x": 90,
+   "y": 180
+  },
+  "render_part=windmill_plate_west": {
+   "model": "create:render/bearing_plate_wooden",
+   "x": 90,
+   "y": 270
+  },
+  "render_part=windmill_plate_east": {
+   "model": "create:render/bearing_plate_wooden",
+   "x": 90,
+   "y": 90
+  },
+  "render_part=boiler_gauge": {
+   "model": "create:steam_engine/gauge"
+  },
+  "render_part=boiler_gauge_dial": {
+   "model": "create:steam_engine/gauge_dial"
   }
  }
 }

@@ -1,8 +1,8 @@
 {
  "parent": "block/block",
  "textures": {
-  "particle": "create:block/fluid/glass_fluid_pipe",
-  "0": "create:block/fluid/glass_fluid_pipe"
+  "0": "create:block/glass_fluid_pipe",
+  "particle": "create:block/copper_casing"
  },
  "elements": [
   {
@@ -18,15 +18,165 @@
    ],
    "faces": {
     "north": {
-     "texture": "#0"
-    },
-    "south": {
+     "uv": [
+      0,
+      16,
+      16,
+      8
+     ],
+     "rotation": 90,
      "texture": "#0"
     },
     "east": {
+     "uv": [
+      0,
+      16,
+      16,
+      8
+     ],
+     "rotation": 90,
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0,
+      8,
+      16,
+      16
+     ],
+     "rotation": 90,
      "texture": "#0"
     },
     "west": {
+     "uv": [
+      0,
+      8,
+      16,
+      16
+     ],
+     "rotation": 90,
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "from": [
+    4.1,
+    0,
+    11.9
+   ],
+   "to": [
+    11.9,
+    16,
+    4.1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      16,
+      16,
+      8
+     ],
+     "rotation": 90,
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0,
+      16,
+      16,
+      8
+     ],
+     "rotation": 90,
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0,
+      8,
+      16,
+      16
+     ],
+     "rotation": 90,
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0,
+      8,
+      16,
+      16
+     ],
+     "rotation": 90,
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    0,
+    4
+   ],
+   "to": [
+    6,
+    16,
+    12
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ],
+     "rotation": 90,
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ],
+     "rotation": 90,
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    0,
+    10
+   ],
+   "to": [
+    12,
+    16,
+    6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ],
+     "rotation": 90,
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ],
+     "rotation": 90,
      "texture": "#0"
     }
    }

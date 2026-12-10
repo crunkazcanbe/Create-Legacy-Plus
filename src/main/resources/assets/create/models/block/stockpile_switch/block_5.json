@@ -1,82 +1,166 @@
 {
-  "parent": "block/block",
-  "textures": {
-    "north": "create:block/stockpile_switch_back",
-    "south": "create:block/stockpile_switch_front_5",
-    "east": "create:block/stockpile_switch_side",
-    "west": "create:block/stockpile_switch_side",
-    "up": "create:block/stockpile_switch_side",
-    "down": "create:block/stockpile_switch_side",
-    "particle": "create:block/stockpile_switch_side"
-  },
-  "elements": [
-    {
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        16,
-        16
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#north"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#south"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#east"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#west"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#up"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#down"
-        }
-      }
+ "parent": "block/block",
+ "textures": {
+  "3": "create:block/threshold_switch_back",
+  "level": "create:block/threshold_switch/level_5",
+  "5": "create:block/threshold_switch_front",
+  "6": "create:block/smart_observer_top",
+  "particle": "create:block/threshold_switch/level_5"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#5"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#level"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#3"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#level"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "rotation": 180,
+     "texture": "#6"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#6"
     }
-  ]
+   }
+  },
+  {
+   "from": [
+    2.95,
+    2.95,
+    -1.95
+   ],
+   "to": [
+    13.05,
+    13.05,
+    0.1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ],
+     "texture": "#5"
+    },
+    "east": {
+     "uv": [
+      5,
+      3,
+      3,
+      13
+     ],
+     "texture": "#5"
+    },
+    "west": {
+     "uv": [
+      13,
+      3,
+      11,
+      13
+     ],
+     "texture": "#5"
+    },
+    "up": {
+     "uv": [
+      13,
+      3,
+      3,
+      5
+     ],
+     "texture": "#5"
+    },
+    "down": {
+     "uv": [
+      13,
+      11,
+      3,
+      13
+     ],
+     "texture": "#5"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    -135,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ }
 }

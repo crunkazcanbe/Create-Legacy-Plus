@@ -1,0 +1,8 @@
+{
+  "parent": "block/half_slab",
+  "textures": {
+    "bottom": "create:block/palette/polished_cut_limestone",
+    "top": "create:block/palette/polished_cut_limestone",
+    "side": "create:block/palette/polished_cut_limestone"
+  }
+}

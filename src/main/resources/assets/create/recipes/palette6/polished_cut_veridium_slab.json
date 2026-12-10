@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:palette_polished_cut",
+      "data": 9
+    }
+  },
+  "result": {
+    "item": "create:polished_cut_veridium_slab",
+    "count": 6
+  }
+}

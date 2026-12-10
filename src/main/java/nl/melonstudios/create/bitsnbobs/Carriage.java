@@ -261,6 +261,7 @@ public final class Carriage {
                     if (copy != null) { copy.validate(); this.world.setTileEntity(pos, copy); copy.markDirty(); }
                 }
             }
+            nl.melonstudios.create.entity.EntityGlueBox.respawn(this.world, this.contraption.glueBoxes, q -> BlockRotationHelper.transform(self, EnumFacing.Axis.Y, rot, q));
             for (GluedSurface s : this.contraption.gluedSurfaces) {
                 EntityGlue glue = new EntityGlue(this.world, new GluedSurface(BlockRotationHelper.transform(self, EnumFacing.Axis.Y, rot, s.pos),
                         BlockRotationHelper.rotate(s.side, EnumFacing.Axis.Y, rot)));

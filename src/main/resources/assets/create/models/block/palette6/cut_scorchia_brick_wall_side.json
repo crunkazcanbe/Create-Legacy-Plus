@@ -1,0 +1,6 @@
+{
+  "parent": "block/wall_side",
+  "textures": {
+    "wall": "create:block/palette/cut_scorchia_bricks"
+  }
+}

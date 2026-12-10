@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"2": "create:block/shaft",
-		"3": "create:block/shaft_top",
+		"2": "create:block/axis",
+		"3": "create:block/axis_top",
 		"particle": "create:block/gearbox",
 		"gearbox": "create:block/gearbox",
 		"side": "create:block/casing/casing_andesite"

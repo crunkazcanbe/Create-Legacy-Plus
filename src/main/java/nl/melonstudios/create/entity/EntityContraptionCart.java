@@ -189,6 +189,7 @@ public class EntityContraptionCart extends EntityContraptionBase {
                 }
             }
         }
+        nl.melonstudios.create.entity.EntityGlueBox.respawn(this.world, this.contraption.glueBoxes, q -> BlockRotationHelper.transform(anchor, EnumFacing.Axis.Y, rotation, q));
         for (GluedSurface g : this.contraption.gluedSurfaces) {
             EntityGlue glue = new EntityGlue(this.world, new GluedSurface(BlockRotationHelper.transform(anchor, EnumFacing.Axis.Y, rotation, g.pos),
                     BlockRotationHelper.rotate(g.side, EnumFacing.Axis.Y, rotation)));

@@ -78,7 +78,7 @@ public class BlockTrackCurve extends Block implements ITileEntityProvider {
     @Override
     public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
         if (world.isRemote) return;
-        BlockPos end = TrackPath.endOf(pos, state);
+        BlockPos end = TrackPath.endOf(world, pos, state);
         if (world.isAirBlock(end) || world.getBlockState(end).getBlock().isReplaceable(world, end)) {
             world.setBlockState(end, BlockInit.TRACK_CURVE_END.getDefaultState());
             TileEntity te = world.getTileEntity(end);
@@ -88,7 +88,7 @@ public class BlockTrackCurve extends Block implements ITileEntityProvider {
 
     @Override
     public void breakBlock(World world, BlockPos pos, IBlockState state) {
-        BlockPos end = TrackPath.endOf(pos, state);
+        BlockPos end = TrackPath.endOf(world, pos, state);
         if (world.getBlockState(end).getBlock() == BlockInit.TRACK_CURVE_END) world.setBlockToAir(end);
         super.breakBlock(world, pos, state);
     }

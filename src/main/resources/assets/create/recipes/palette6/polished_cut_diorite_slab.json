@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:palette_polished_cut",
+      "data": 3
+    }
+  },
+  "result": {
+    "item": "create:polished_cut_diorite_slab",
+    "count": 6
+  }
+}

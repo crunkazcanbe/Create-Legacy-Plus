@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " s ",
+    "bpb",
+    " t "
+  ],
+  "key": {
+    "s": {
+      "item": "create:shaft"
+    },
+    "b": {
+      "item": "create:ingredient",
+      "data": 23
+    },
+    "p": {
+      "item": "create:fluid_pipe"
+    },
+    "t": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "result": {
+    "item": "create:pneumatic_rod"
+  }
+}

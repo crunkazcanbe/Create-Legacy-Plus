@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AA",
+    "BB"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:glowstone"
+    },
+    "B": {
+      "item": "create:industrial_iron_sheet"
+    }
+  },
+  "result": {
+    "item": "create:red_big_headlight"
+  }
+}

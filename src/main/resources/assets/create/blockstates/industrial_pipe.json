@@ -1,0 +1,678 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "down": "none",
+        "north": "none",
+        "south": "pipe|rim",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/lu_x"
+      }
+    },
+    {
+      "when": {
+        "down": "none",
+        "north": "pipe|rim",
+        "south": "none",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/ru_x"
+      }
+    },
+    {
+      "when": {
+        "down": "pipe|rim",
+        "north": "none",
+        "south": "pipe|rim",
+        "up": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/ld_x"
+      }
+    },
+    {
+      "when": {
+        "down": "pipe|rim",
+        "north": "pipe|rim",
+        "south": "none",
+        "up": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/rd_x"
+      }
+    },
+    {
+      "when": {
+        "down": "pipe|rim",
+        "north": "none",
+        "south": "none",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/ud_x"
+      }
+    },
+    {
+      "when": {
+        "down": "none",
+        "north": "none",
+        "south": "none",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/u_x"
+      }
+    },
+    {
+      "when": {
+        "down": "pipe|rim",
+        "north": "none",
+        "south": "none",
+        "up": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/d_x"
+      }
+    },
+    {
+      "when": {
+        "down": "none",
+        "north": "pipe|rim",
+        "south": "pipe|rim",
+        "up": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/lr_x"
+      }
+    },
+    {
+      "when": {
+        "down": "none",
+        "north": "none",
+        "south": "pipe|rim",
+        "up": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/l_x"
+      }
+    },
+    {
+      "when": {
+        "down": "none",
+        "north": "pipe|rim",
+        "south": "none",
+        "up": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/r_x"
+      }
+    },
+    {
+      "when": {
+        "east": "pipe|rim",
+        "north": "none",
+        "south": "pipe|rim",
+        "west": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/lu_y"
+      }
+    },
+    {
+      "when": {
+        "east": "none",
+        "north": "none",
+        "south": "pipe|rim",
+        "west": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/ru_y"
+      }
+    },
+    {
+      "when": {
+        "east": "pipe|rim",
+        "north": "pipe|rim",
+        "south": "none",
+        "west": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/ld_y"
+      }
+    },
+    {
+      "when": {
+        "east": "none",
+        "north": "pipe|rim",
+        "south": "none",
+        "west": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/rd_y"
+      }
+    },
+    {
+      "when": {
+        "east": "none",
+        "north": "pipe|rim",
+        "south": "pipe|rim",
+        "west": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/ud_y"
+      }
+    },
+    {
+      "when": {
+        "east": "none",
+        "north": "none",
+        "south": "pipe|rim",
+        "west": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/u_y"
+      }
+    },
+    {
+      "when": {
+        "east": "none",
+        "north": "pipe|rim",
+        "south": "none",
+        "west": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/d_y"
+      }
+    },
+    {
+      "when": {
+        "east": "pipe|rim",
+        "north": "none",
+        "south": "none",
+        "west": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/lr_y"
+      }
+    },
+    {
+      "when": {
+        "east": "pipe|rim",
+        "north": "none",
+        "south": "none",
+        "west": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/l_y"
+      }
+    },
+    {
+      "when": {
+        "east": "none",
+        "north": "none",
+        "south": "none",
+        "west": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/r_y"
+      }
+    },
+    {
+      "when": {
+        "down": "none",
+        "east": "pipe|rim",
+        "up": "pipe|rim",
+        "west": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/lu_z"
+      }
+    },
+    {
+      "when": {
+        "down": "none",
+        "east": "none",
+        "up": "pipe|rim",
+        "west": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/ru_z"
+      }
+    },
+    {
+      "when": {
+        "down": "pipe|rim",
+        "east": "pipe|rim",
+        "up": "none",
+        "west": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/ld_z"
+      }
+    },
+    {
+      "when": {
+        "down": "pipe|rim",
+        "east": "none",
+        "up": "none",
+        "west": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/rd_z"
+      }
+    },
+    {
+      "when": {
+        "down": "pipe|rim",
+        "east": "none",
+        "up": "pipe|rim",
+        "west": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/ud_z"
+      }
+    },
+    {
+      "when": {
+        "down": "none",
+        "east": "none",
+        "up": "pipe|rim",
+        "west": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/u_z"
+      }
+    },
+    {
+      "when": {
+        "down": "pipe|rim",
+        "east": "none",
+        "up": "none",
+        "west": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/d_z"
+      }
+    },
+    {
+      "when": {
+        "down": "none",
+        "east": "pipe|rim",
+        "up": "none",
+        "west": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/lr_z"
+      }
+    },
+    {
+      "when": {
+        "down": "none",
+        "east": "pipe|rim",
+        "up": "none",
+        "west": "none"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/l_z"
+      }
+    },
+    {
+      "when": {
+        "down": "none",
+        "east": "none",
+        "up": "none",
+        "west": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/r_z"
+      }
+    },
+    {
+      "when": {
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/connection/north"
+      }
+    },
+    {
+      "when": {
+        "north": "rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/rim/north"
+      }
+    },
+    {
+      "when": {
+        "south": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/connection/south"
+      }
+    },
+    {
+      "when": {
+        "south": "rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/rim/south"
+      }
+    },
+    {
+      "when": {
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/connection/east"
+      }
+    },
+    {
+      "when": {
+        "east": "rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/rim/east"
+      }
+    },
+    {
+      "when": {
+        "west": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/connection/west"
+      }
+    },
+    {
+      "when": {
+        "west": "rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/rim/west"
+      }
+    },
+    {
+      "when": {
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/connection/up"
+      }
+    },
+    {
+      "when": {
+        "up": "rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/rim/up"
+      }
+    },
+    {
+      "when": {
+        "down": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/connection/down"
+      }
+    },
+    {
+      "when": {
+        "down": "rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/fluid_pipe/rim/down"
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_down",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/wooden_pipe_x",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_down",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/wooden_pipe_z",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_up",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/wooden_pipe_x"
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_up",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/wooden_pipe_z"
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_north",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/wooden_pipe_x",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_north",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/wooden_pipe_z",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_south",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/wooden_pipe_x",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_south",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/wooden_pipe_z",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_west",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/wooden_pipe_z",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_west",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/wooden_pipe_x",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_east",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/wooden_pipe_z",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "wooden_east",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/wooden_pipe_x",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_down",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/metal_pipe_x",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_down",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/metal_pipe_z",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_up",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/metal_pipe_x"
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_up",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/metal_pipe_z"
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_north",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/metal_pipe_x",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_north",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/metal_pipe_z",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_south",
+        "east": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/metal_pipe_x",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_south",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/metal_pipe_z",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_west",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/metal_pipe_z",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_west",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/metal_pipe_x",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_east",
+        "up": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/metal_pipe_z",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bracket": "metal_east",
+        "north": "pipe|rim"
+      },
+      "apply": {
+        "model": "create:loco_reskin/industrial_pipe/bracket/metal_pipe_x",
+        "x": 90,
+        "y": 90
+      }
+    }
+  ]
+}

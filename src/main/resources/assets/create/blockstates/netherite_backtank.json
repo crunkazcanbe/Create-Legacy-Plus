@@ -1,20 +1,19 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "create:netherite_backtank",
-      "y": 0
-    },
-    "facing=east": {
-      "model": "create:netherite_backtank",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "create:netherite_backtank",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "create:netherite_backtank",
-      "y": 270
-    }
+ "variants": {
+  "facing=north": {
+   "model": "create:netherite_backtank/block"
+  },
+  "facing=east": {
+   "model": "create:netherite_backtank/block",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "create:netherite_backtank/block",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "create:netherite_backtank/block",
+   "y": 270
   }
+ }
 }

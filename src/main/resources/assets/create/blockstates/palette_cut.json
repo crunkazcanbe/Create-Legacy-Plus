@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "stone=andesite": {
+      "model": "create:palette6/cut_andesite"
+    },
+    "stone=diorite": {
+      "model": "create:palette6/cut_diorite"
+    },
+    "stone=granite": {
+      "model": "create:palette6/cut_granite"
+    }
+  }
+}

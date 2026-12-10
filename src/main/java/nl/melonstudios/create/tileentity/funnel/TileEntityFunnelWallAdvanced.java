@@ -122,7 +122,7 @@ public class TileEntityFunnelWallAdvanced extends TileEntityFunnelWall implement
         return this.subInteractionBoxes;
     }
 
-    private static class FunnelInteraction implements SubInteractionBox.ScrollInteraction {
+    static class FunnelInteraction implements SubInteractionBox.ScrollInteraction {
         private final TileEntityFunnelWallAdvanced te;
         public FunnelInteraction(TileEntityFunnelWallAdvanced te) {
             this.te = te;

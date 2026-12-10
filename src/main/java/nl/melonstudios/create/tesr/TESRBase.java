@@ -54,14 +54,15 @@ public class TESRBase<T extends TileEntityCachedRenderBB> extends TileEntitySpec
     protected final void renderBakedQuads(float brightness, List<BakedQuad> quads) {
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder builder = tessellator.getBuffer();
+        if (quads.isEmpty()) return;
+        builder.begin(7, DefaultVertexFormats.ITEM);   // one draw call per face list, not one per quad
         for (BakedQuad quad : quads) {
-            builder.begin(7, DefaultVertexFormats.ITEM);
             builder.addVertexData(quad.getVertexData());
             builder.putColorRGB_F4(brightness, brightness, brightness);
 
             Vec3i vec3i = quad.getFace().getDirectionVec();
             builder.putNormal(vec3i.getX(), vec3i.getY(), vec3i.getZ());
-            tessellator.draw();
         }
+        tessellator.draw();
     }
 }

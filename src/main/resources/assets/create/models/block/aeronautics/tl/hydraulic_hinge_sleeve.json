@@ -1,0 +1,78 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/aeronautics/tl/rope",
+    "rope": "create:block/aeronautics/tl/rope"
+  },
+  "elements": [
+    {
+      "from": [
+        -1.75,
+        -0.75,
+        -1.75
+      ],
+      "to": [
+        1.75,
+        3,
+        1.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            4.5,
+            16,
+            7
+          ],
+          "texture": "#rope"
+        },
+        "east": {
+          "uv": [
+            13.5,
+            4.5,
+            16,
+            7
+          ],
+          "rotation": 90,
+          "texture": "#rope"
+        },
+        "south": {
+          "uv": [
+            13.5,
+            4.5,
+            16,
+            7
+          ],
+          "texture": "#rope"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            4.5,
+            16,
+            7
+          ],
+          "texture": "#rope"
+        },
+        "up": {
+          "uv": [
+            5,
+            2.5,
+            2.5,
+            0
+          ],
+          "texture": "#rope"
+        },
+        "down": {
+          "uv": [
+            5,
+            0,
+            2.5,
+            2.5
+          ],
+          "texture": "#rope"
+        }
+      }
+    }
+  ]
+}

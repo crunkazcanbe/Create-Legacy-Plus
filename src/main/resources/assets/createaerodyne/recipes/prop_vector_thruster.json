@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MTM"
+  ],
+  "key": {
+    "M": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "T": {
+      "item": "createaerodyne:prop_thruster"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_vector_thruster",
+    "count": 1
+  }
+}

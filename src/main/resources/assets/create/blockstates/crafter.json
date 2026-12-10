@@ -1,64 +1,124 @@
 {
-  "variants": {
-    "direction=down,facing=north": {
-      "model": "create:crafter_down"
-    },
-    "direction=left,facing=north": {
-      "model": "create:crafter_left"
-    },
-    "direction=up,facing=north": {
-      "model": "create:crafter_up"
-    },
-    "direction=right,facing=north": {
-      "model": "create:crafter_right"
-    },
-    "direction=down,facing=east": {
-      "model": "create:crafter_down",
-      "y": 90
-    },
-    "direction=left,facing=east": {
-      "model": "create:crafter_left",
-      "y": 90
-    },
-    "direction=up,facing=east": {
-      "model": "create:crafter_up",
-      "y": 90
-    },
-    "direction=right,facing=east": {
-      "model": "create:crafter_right",
-      "y": 90
-    },
-    "direction=down,facing=south": {
-      "model": "create:crafter_down",
-      "y": 180
-    },
-    "direction=left,facing=south": {
-      "model": "create:crafter_left",
-      "y": 180
-    },
-    "direction=up,facing=south": {
-      "model": "create:crafter_up",
-      "y": 180
-    },
-    "direction=right,facing=south": {
-      "model": "create:crafter_right",
-      "y": 180
-    },
-    "direction=down,facing=west": {
-      "model": "create:crafter_down",
-      "y": 270
-    },
-    "direction=left,facing=west": {
-      "model": "create:crafter_left",
-      "y": 270
-    },
-    "direction=up,facing=west": {
-      "model": "create:crafter_up",
-      "y": 270
-    },
-    "direction=right,facing=west": {
-      "model": "create:crafter_right",
-      "y": 270
-    }
+ "variants": {
+  "direction=down,facing=north,linked=false": {
+   "model": "create:crafter_down"
+  },
+  "direction=down,facing=north,linked=true": {
+   "model": "create:crafter_down_linked"
+  },
+  "direction=left,facing=north,linked=false": {
+   "model": "create:crafter_left"
+  },
+  "direction=left,facing=north,linked=true": {
+   "model": "create:crafter_left_linked"
+  },
+  "direction=up,facing=north,linked=false": {
+   "model": "create:crafter_up"
+  },
+  "direction=up,facing=north,linked=true": {
+   "model": "create:crafter_up_linked"
+  },
+  "direction=right,facing=north,linked=false": {
+   "model": "create:crafter_right"
+  },
+  "direction=right,facing=north,linked=true": {
+   "model": "create:crafter_right_linked"
+  },
+  "direction=down,facing=east,linked=false": {
+   "model": "create:crafter_down",
+   "y": 90
+  },
+  "direction=down,facing=east,linked=true": {
+   "model": "create:crafter_down_linked",
+   "y": 90
+  },
+  "direction=left,facing=east,linked=false": {
+   "model": "create:crafter_left",
+   "y": 90
+  },
+  "direction=left,facing=east,linked=true": {
+   "model": "create:crafter_left_linked",
+   "y": 90
+  },
+  "direction=up,facing=east,linked=false": {
+   "model": "create:crafter_up",
+   "y": 90
+  },
+  "direction=up,facing=east,linked=true": {
+   "model": "create:crafter_up_linked",
+   "y": 90
+  },
+  "direction=right,facing=east,linked=false": {
+   "model": "create:crafter_right",
+   "y": 90
+  },
+  "direction=right,facing=east,linked=true": {
+   "model": "create:crafter_right_linked",
+   "y": 90
+  },
+  "direction=down,facing=south,linked=false": {
+   "model": "create:crafter_down",
+   "y": 180
+  },
+  "direction=down,facing=south,linked=true": {
+   "model": "create:crafter_down_linked",
+   "y": 180
+  },
+  "direction=left,facing=south,linked=false": {
+   "model": "create:crafter_left",
+   "y": 180
+  },
+  "direction=left,facing=south,linked=true": {
+   "model": "create:crafter_left_linked",
+   "y": 180
+  },
+  "direction=up,facing=south,linked=false": {
+   "model": "create:crafter_up",
+   "y": 180
+  },
+  "direction=up,facing=south,linked=true": {
+   "model": "create:crafter_up_linked",
+   "y": 180
+  },
+  "direction=right,facing=south,linked=false": {
+   "model": "create:crafter_right",
+   "y": 180
+  },
+  "direction=right,facing=south,linked=true": {
+   "model": "create:crafter_right_linked",
+   "y": 180
+  },
+  "direction=down,facing=west,linked=false": {
+   "model": "create:crafter_down",
+   "y": 270
+  },
+  "direction=down,facing=west,linked=true": {
+   "model": "create:crafter_down_linked",
+   "y": 270
+  },
+  "direction=left,facing=west,linked=false": {
+   "model": "create:crafter_left",
+   "y": 270
+  },
+  "direction=left,facing=west,linked=true": {
+   "model": "create:crafter_left_linked",
+   "y": 270
+  },
+  "direction=up,facing=west,linked=false": {
+   "model": "create:crafter_up",
+   "y": 270
+  },
+  "direction=up,facing=west,linked=true": {
+   "model": "create:crafter_up_linked",
+   "y": 270
+  },
+  "direction=right,facing=west,linked=false": {
+   "model": "create:crafter_right",
+   "y": 270
+  },
+  "direction=right,facing=west,linked=true": {
+   "model": "create:crafter_right_linked",
+   "y": 270
   }
+ }
 }

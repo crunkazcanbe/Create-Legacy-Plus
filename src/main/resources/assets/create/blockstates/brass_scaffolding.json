@@ -1,7 +1,7 @@
 {
  "variants": {
   "normal": {
-   "model": "create:scaffolding/brass"
+   "model": "create:brass_scaffolding"
   }
  }
 }

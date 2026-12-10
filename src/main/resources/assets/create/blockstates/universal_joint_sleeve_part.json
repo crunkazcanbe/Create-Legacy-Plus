@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:aeronautics/tl/universal_joint_link_sleeve"
+    },
+    "facing=down": {
+      "model": "create:aeronautics/tl/universal_joint_link_sleeve"
+    },
+    "facing=north": {
+      "model": "create:aeronautics/tl/universal_joint_link_sleeve"
+    },
+    "facing=east": {
+      "model": "create:aeronautics/tl/universal_joint_link_sleeve"
+    },
+    "facing=south": {
+      "model": "create:aeronautics/tl/universal_joint_link_sleeve"
+    },
+    "facing=west": {
+      "model": "create:aeronautics/tl/universal_joint_link_sleeve"
+    }
+  }
+}

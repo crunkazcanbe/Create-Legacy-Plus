@@ -2,10 +2,14 @@ package nl.melonstudios.create.tesr.actor;
 
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.RenderItem;
 import net.minecraft.client.renderer.block.model.IBakedModel;
+import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
+import net.minecraft.entity.Entity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
-import net.minecraftforge.client.model.BakedItemModel;
+import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.oredict.OreDictionary;
@@ -13,15 +17,22 @@ import nl.melonstudios.create.block.actor.BlockBeltBase;
 import nl.melonstudios.create.block.state.EnumBeltPart;
 import nl.melonstudios.create.tesr.TESRKineticBase;
 import nl.melonstudios.create.tileentity.actor.TileEntityBeltBase;
+import nl.melonstudios.create.tileentity.actor.TransportedItemStack;
 import org.lwjgl.opengl.GL11;
 
+import java.util.IdentityHashMap;
+import java.util.Map;
 import java.util.Random;
 
+/**
+ * Belt items as Create's BeltRenderer draws them (MIT, commit 6cd9c9be): interpolated position and side offset,
+ * flat items lying down at their random angle, blocks standing, a few extra copies for bigger stacks up close,
+ * bottles/buckets upright facing the camera. The belt itself is the block model / subclass TESR.
+ */
 @SideOnly(Side.CLIENT)
 public class TESRBeltBase<T extends TileEntityBeltBase> extends TESRKineticBase<T> {
-    public TESRBeltBase() {
-
-    }
+    private static final Map<Item, Boolean> UPRIGHT = new IdentityHashMap<>();
+    private final Random rand = new Random();
 
     @Override
     protected void render(T te, float pt, float alpha) {
@@ -30,113 +41,81 @@ public class TESRBeltBase<T extends TileEntityBeltBase> extends TESRKineticBase<
         if (state.getValue(BlockBeltBase.PART) != EnumBeltPart.MIDDLE) {
             this.spinShaft(te, pt, block.getRotationAxis(state));
         }
+        if (te.items.isEmpty() || !block.isFunctional(state)) return;
 
-        if (block.isFunctional(state)) {
-            if (te.left.isEmpty() && te.right.isEmpty()) return;
-            GlStateManager.enableRescaleNormal();
-            GlStateManager.alphaFunc(GL11.GL_GREATER, 0.1f);
-            GlStateManager.enableBlend();
-            GlStateManager.tryBlendFuncSeparate(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
+        GlStateManager.enableRescaleNormal();
+        GlStateManager.alphaFunc(GL11.GL_GREATER, 0.1f);
+        GlStateManager.enableBlend();
+        GlStateManager.tryBlendFuncSeparate(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
 
-            EnumFacing facing = EnumFacing.getFacingFromAxis(EnumFacing.AxisDirection.POSITIVE, block.getTransportAxis(state));
+        boolean alongX = block.getTransportAxis(state) == EnumFacing.Axis.X;
+        boolean moving = te.getSpeed() != 0.0F;
+        Entity cam = this.mc.getRenderViewEntity();
+        double camDistSq = cam == null ? 0 : cam.getDistanceSq(te.getPos());
+        RenderItem ri = this.mc.getRenderItem();
 
-            if (!te.left.isEmpty()) {
-                double pos = te.getLeftPos(pt);
-                GlStateManager.pushMatrix();
-                IBakedModel model = this.mc.getRenderItem().getItemModelWithOverrides(te.left, this.getWorld(), null);
-                boolean isFlat = model instanceof BakedItemModel;
-                GlStateManager.translate(0.5 + facing.getFrontOffsetX() * pos, 0.75, 0.5 + facing.getFrontOffsetZ() * pos);
+        for (int i = 0, n = te.items.size(); i < n; i++) {
+            TransportedItemStack t = te.items.get(i);
+            ItemStack stack = t.stack;
+            if (stack.isEmpty()) continue;
+            float p = moving ? t.prevBeltPosition + (t.beltPosition - t.prevBeltPosition) * pt : t.beltPosition;
+            float side = moving ? t.prevSideOffset + (t.sideOffset - t.prevSideOffset) * pt : t.sideOffset;
+            double along = p - 0.5;
 
-                if (isFlat) {
-                    if (this.upright(te.left)) {
-                        this.renderUprightItem(model, te.left);
-                    } else {
-                        this.renderFlatItem(model, te.left);
-                    }
-                } else this.renderCubeItem(model, te.left);
-                GlStateManager.popMatrix();
+            GlStateManager.pushMatrix();
+            GlStateManager.translate(0.5 + (alongX ? along : side), 0.75, 0.5 + (alongX ? side : along));
+            this.itemOnBelt(te, along);
+            GlStateManager.translate(0, 1 / 8f + (t.angle & 7) / 4096f, 0);   // Create's item origin, nudged against z-fighting
+
+            IBakedModel model = ri.getItemModelWithOverrides(stack, this.getWorld(), null);
+            boolean blockItem = model.isGui3d();
+            boolean upright = this.upright(stack);
+            int count = camDistSq < 16 * 16 ? (31 - Integer.numberOfLeadingZeros(stack.getCount())) / 2 : 0;
+            this.rand.setSeed(t.angle);
+
+            if (upright && cam != null) {
+                double dx = te.getPos().getX() + 0.5 + (alongX ? along : side) - cam.posX;
+                double dz = te.getPos().getZ() + 0.5 + (alongX ? side : along) - cam.posZ;
+                GlStateManager.rotate((float) Math.toDegrees(Math.atan2(dx, dz) + Math.PI), 0, 1, 0);
+                GlStateManager.translate(0, 3 / 32f, 1 / 16f);
             }
-
-            if (!te.right.isEmpty()) {
-                double pos = te.getRightPos(pt);
+            for (int c = 0; c <= count; c++) {
                 GlStateManager.pushMatrix();
-                IBakedModel model = this.mc.getRenderItem().getItemModelWithOverrides(te.right, this.getWorld(), null);
-                boolean isFlat = model instanceof BakedItemModel;
-                GlStateManager.translate(0.5 + facing.getFrontOffsetX() * pos, 0.75, 0.5 + facing.getFrontOffsetZ() * pos);
-
-                if (isFlat) {
-                    if (this.upright(te.right)) {
-                        this.renderUprightItem(model, te.right);
-                    } else {
-                        this.renderFlatItem(model, te.right);
-                    }
-                } else this.renderCubeItem(model, te.right);
+                GlStateManager.rotate(t.angle, 0, 1, 0);
+                if (!blockItem && !upright) {
+                    GlStateManager.translate(0, -0.09375f, 0);
+                    GlStateManager.rotate(90, 1, 0, 0);
+                }
+                if (blockItem) GlStateManager.translate(this.rand.nextFloat() * .0625f * c, 0, this.rand.nextFloat() * .0625f * c);
+                GlStateManager.scale(0.5f, 0.5f, 0.5f);
+                ri.renderItem(stack, ItemCameraTransforms.TransformType.FIXED);
                 GlStateManager.popMatrix();
+                if (!upright) {
+                    if (!blockItem) GlStateManager.rotate(10, 0, 1, 0);
+                    GlStateManager.translate(0, blockItem ? 1 / 64f : 1 / 16f, 0);
+                } else GlStateManager.translate(0, 0, -1 / 16f);
             }
-
-            GlStateManager.disableRescaleNormal();
-            GlStateManager.disableBlend();
-        }
-    }
-
-    private void renderFlatItem(IBakedModel model, ItemStack stack) {
-        GlStateManager.scale(0.5F, 0.5F, 0.5F);
-        GlStateManager.translate(0.0F, 0.05F, 0.0F);
-        GlStateManager.rotate(-90.0F, 1.0F, 0.0F, 0.0F);
-        int amount = (stack.getCount() + 6) / 8;
-        this.mc.getRenderItem().renderItem(stack, model);
-        Random rand = new Random(OFFSET_SEED);
-        for (int i = 0; i < amount; i++) {
-            GlStateManager.pushMatrix();
-            GlStateManager.translate(0.0F, 0.0F, 0.05F * (i+1));
-            GlStateManager.rotate(rand.nextInt(360), 0.0F, 0.0F, 1.0F);
-            this.mc.getRenderItem().renderItem(stack, model);
             GlStateManager.popMatrix();
         }
-    }
-    private void renderCubeItem(IBakedModel model, ItemStack stack) {
-        GlStateManager.scale(0.25F, 0.25F, 0.25F);
-        GlStateManager.translate(0.0F, 0.5F, 0.0F);
-        int amount = (stack.getCount() + 6) / 8;
-        this.mc.getRenderItem().renderItem(stack, model);
-        Random rand = new Random(OFFSET_SEED);
-        for (int i = 0; i < amount; i++) {
-            GlStateManager.pushMatrix();
-            GlStateManager.translate(
-                    rand.nextFloat() * 0.5F - 0.25F,
-                    rand.nextFloat() * 0.5F - 0.25F,
-                    rand.nextFloat() * 0.5F - 0.25F
-            );
-            GlStateManager.rotate(rand.nextInt(4) * 90.0F, 0.0F, 1.0F, 0.0F);
-            this.mc.getRenderItem().renderItem(stack, model);
-            GlStateManager.popMatrix();
-        }
-    }
-    private void renderUprightItem(IBakedModel model, ItemStack stack) {
-        GlStateManager.scale(0.5F, 0.5F, 0.5F);
-        GlStateManager.translate(0.0F, 0.5F, 0.0F);
-        int amount = (stack.getCount() + 6) / 8;
-        this.mc.getRenderItem().renderItem(stack, model);
-        Random rand = new Random(OFFSET_SEED);
-        for (int i = 0; i < amount; i++) {
-            GlStateManager.pushMatrix();
-            GlStateManager.translate(
-                    rand.nextFloat() * 0.5F - 0.25F,
-                    rand.nextFloat() * 0.5F - 0.25F,
-                    rand.nextFloat() * 0.2F - 0.1F
-            );
-            this.mc.getRenderItem().renderItem(stack, model);
-            GlStateManager.popMatrix();
-        }
+
+        GlStateManager.disableRescaleNormal();
+        GlStateManager.disableBlend();
+        this.rebindTex();
     }
 
+    /** extra transform for an item at 'pos' blocks from the segment centre along +axis (sloped belts lift and tilt it) */
+    protected void itemOnBelt(T te, double pos) {
+    }
+
+    /** Create's BeltHelper.isItemUpright: fluid containers and the upright tag stand up */
     private boolean upright(ItemStack stack) {
-        int oreID = OreDictionary.getOreID("create:uprightOnBelt");
-        for (int i : OreDictionary.getOreIDs(stack)) {
-            if (oreID == i) return true;
+        Boolean b = UPRIGHT.get(stack.getItem());
+        if (b == null) {
+            boolean up = stack.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_ITEM_CAPABILITY, null);
+            int oreID = OreDictionary.getOreID("create:uprightOnBelt");
+            for (int i : OreDictionary.getOreIDs(stack)) if (oreID == i) up = true;
+            UPRIGHT.put(stack.getItem(), b = up);
         }
-        return false;
+        return b;
     }
-
-    private static final long OFFSET_SEED = 42069L;
 }

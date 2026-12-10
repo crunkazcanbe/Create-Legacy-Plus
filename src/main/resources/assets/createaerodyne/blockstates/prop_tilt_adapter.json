@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "axis=z": {
+   "model": "createaerodyne:propulsion/tilt_adapter_base"
+  },
+  "axis=x": {
+   "model": "createaerodyne:propulsion/tilt_adapter_base",
+   "y": 90
+  },
+  "axis=y": {
+   "model": "createaerodyne:propulsion/tilt_adapter_base",
+   "x": 90
+  }
+ }
+}

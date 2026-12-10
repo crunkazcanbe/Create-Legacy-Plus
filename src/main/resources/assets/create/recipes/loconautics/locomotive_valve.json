@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    " C "
+  ],
+  "key": {
+    "A": {
+      "type": "forge:ore_dict",
+      "ore": "plateCopper"
+    },
+    "B": {
+      "item": "create:industrial_iron_sheet"
+    },
+    "C": {
+      "item": "create:industrial_iron_rod"
+    }
+  },
+  "result": {
+    "item": "create:locomotive_valve",
+    "count": 8
+  }
+}

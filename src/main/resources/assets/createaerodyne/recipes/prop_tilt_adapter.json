@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SMS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "M": {
+      "item": "create:ingredient",
+      "data": 14
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_tilt_adapter",
+    "count": 1
+  }
+}

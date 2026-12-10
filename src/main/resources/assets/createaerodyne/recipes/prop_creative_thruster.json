@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TBT"
+  ],
+  "key": {
+    "T": {
+      "item": "createaerodyne:prop_thruster"
+    },
+    "B": {
+      "item": "minecraft:command_block"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_creative_thruster",
+    "count": 1
+  }
+}

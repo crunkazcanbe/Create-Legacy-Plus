@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IHI",
+    "IKI",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "K": {
+      "item": "create:ingredient",
+      "data": 31
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_solid_fuel_thruster",
+    "count": 1
+  }
+}

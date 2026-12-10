@@ -153,10 +153,12 @@ public class ClientProxy extends CommonProxy {
         this.registerTESR(TileEntityBasin.class, "basin", new TESRBasin());
         this.registerTESR(TileEntityChute.class, "chute", new TESRChute());
         this.registerTESR(TileEntityBeltStraight.class, "belt_straight", new TESRBeltStraight());
-        this.registerTESR(TileEntityBeltDiagonal.class, "belt_diagonal", null);
+        this.registerTESR(TileEntityBeltDiagonal.class, "belt_diagonal", new nl.melonstudios.create.tesr.actor.TESRBeltDiagonal());
         this.registerTESR(TileEntityItemDrain.class, "item_drain", new TESRItemDrain());
         this.registerTESR(TileEntityFunnelWall.class, "funnel_wall", null);
         this.registerTESR(TileEntityFunnelWallAdvanced.class, "funnel_wall_advanced", new TESRFunnelWallAdvanced());
+        this.registerTESR(nl.melonstudios.create.tileentity.funnel.TileEntityFunnelVertical.class, "funnel_vertical", null);
+        this.registerTESR(nl.melonstudios.create.tileentity.funnel.TileEntityFunnelVerticalAdvanced.class, "funnel_vertical_advanced", null);
         this.registerTESR(nl.melonstudios.create.tileentity.TileEntityBeltTunnel.class, "andesite_tunnel", new nl.melonstudios.create.tesr.TESRBeltTunnel());
         this.registerTESR(nl.melonstudios.create.tileentity.TileEntityBrassTunnel.class, "brass_tunnel", new nl.melonstudios.create.tesr.TESRBeltTunnel());
         this.registerTESR(nl.melonstudios.create.tileentity.TileEntityEncasedCogwheel.class, "encased_cogwheel", new nl.melonstudios.create.tesr.TESREncasedCogwheel());
@@ -205,6 +207,16 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void spawnAirFlow(net.minecraft.world.World world, net.minecraft.util.math.BlockPos fanPos, double x, double y, double z) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(new nl.melonstudios.create.util.ParticleAirFlow(world, fanPos, x, y, z));
+    }
+
+    @Override
+    public void spawnSoulFlame(net.minecraft.world.World world, double x, double y, double z, double mx, double my, double mz) {
+        nl.melonstudios.create.util.ParticleAirFlow.soulFlame(world, x, y, z, mx, my, mz);
+    }
+
+    @Override
     public void spawnRedstoneFX(double x, double y, double z, double mx, double my, double mz,
                                 float size, float r, float g, float b) {
         ParticleRedstone particle = (ParticleRedstone) Objects.requireNonNull(Minecraft.getMinecraft().effectRenderer
@@ -248,7 +260,7 @@ public class ClientProxy extends CommonProxy {
     }
     @Override
     public void mixerFX(TileEntityBasin basin, double x, double y, double z) {
-        List<FluidStack> fluids = basin.fluid.getHandlers().stream().map(FluidTank::getFluid).collect(Collectors.toList());
+        List<FluidStack> fluids = basin.fluid.getHandlers().stream().map(FluidTank::getFluid).filter(java.util.Objects::nonNull).collect(Collectors.toList());   // empty tanks hold null
         TextureMap map = Minecraft.getMinecraft().getTextureMapBlocks();
         double offset = CreateLegacy.rand.nextDouble();
         if (!fluids.isEmpty()) {

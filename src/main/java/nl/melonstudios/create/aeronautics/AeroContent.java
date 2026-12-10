@@ -172,6 +172,34 @@ public final class AeroContent {
     public static final AeroMore.Pearlescent PEARLESCENT_LEVITITE = named(new AeroMore.Pearlescent(), "pearlescent_levitite", TAB);
     public static final AeroMore.MountedCannon MOUNTED_CANNON = named(new AeroMore.MountedCannon(), "mounted_potato_cannon", TAB);
     public static final Block SYMMETRIC_SAIL = named(new AeroMore.Sail(), "white_symmetric_sail", TAB);
+    public static final AeroFinish.TorsionSpring TORSION_SPRING = named(new AeroFinish.TorsionSpring(), "torsion_spring", TAB);
+    public static final Block TORSION_COIL = named(new AeroBlocks.RenderPart(), "torsion_spring_coil", null);
+    public static final AeroFinish.Typewriter LINKED_TYPEWRITER = named(new AeroFinish.Typewriter(), "linked_typewriter", TAB);
+    /** render-only: one typewriter key / the space bar (the TESR presses them while you type) */
+    public static final Block TYPEWRITER_KEY = named(new AeroBlocks.RenderPart(), "linked_typewriter_key", null);
+    public static final Block TYPEWRITER_SPACE = named(new AeroBlocks.RenderPart(), "linked_typewriter_space", null);
+    public static final AeroFinish.Receiver DIRECTIONAL_RECEIVER = named(new AeroFinish.Receiver(false), "directional_linked_receiver", TAB);
+    public static final AeroFinish.Receiver MODULATING_RECEIVER = named(new AeroFinish.Receiver(true), "modulating_linked_receiver", TAB);
+    public static final AeroLinkage.PneumaticHead PNEUMATIC_HEAD = named(new AeroLinkage.PneumaticHead(), "pneumatic_connection_head", TAB);
+    public static final AeroLinkage.Regulator PNEUMATIC_REGULATOR = named(new AeroLinkage.Regulator(), "pneumatic_regulator", TAB);
+    public static final AeroLinkage.JointHead UNIVERSAL_JOINT = named(new AeroLinkage.JointHead(), "universal_joint_head", TAB);
+    public static final AeroLinkage.Converter KINETIC_CONVERTER = named(new AeroLinkage.Converter(), "kinetic_conversion_bearing", TAB);
+    public static final Block TL_ROD = named(new AeroBlocks.RenderPart(), "pneumatic_rod_part", null);
+    public static final Block TL_CREATIVE_ROD = named(new AeroBlocks.RenderPart(), "creative_pneumatic_rod_part", null);
+    public static final Block TL_JOINT_LINK = named(new AeroBlocks.RenderPart(), "universal_joint_link_part", null);
+    /** upstream's rod pieces: hinge sleeve in a pneumatic head, the thin stretched core, joint sleeve + spinning yoke, andesite middle link */
+    public static final Block TL_ROD_SLEEVE = named(new AeroBlocks.RenderPart(), "pneumatic_rod_sleeve_part", null);
+    public static final Block TL_THIN_CORE = named(new AeroBlocks.RenderPart(), "linkage_thin_core_part", null);
+    public static final Block TL_JOINT_SLEEVE = named(new AeroBlocks.RenderPart(), "universal_joint_sleeve_part", null);
+    public static final Block TL_JOINT_YOKE = named(new AeroBlocks.RenderPart(), "universal_joint_yoke_part", null);
+    public static final Block TL_ANDESITE_LINK = named(new AeroBlocks.RenderPart(), "andesite_joint_link_part", null);
+    public static final Item PNEUMATIC_ROD = new AeroLinkage.Rod(AeroLinkage.ROD_PNEUMATIC).setRegistryName("create", "pneumatic_rod").setUnlocalizedName("create.pneumatic_rod").setCreativeTab(TAB);
+    public static final Item CREATIVE_PNEUMATIC_ROD = new AeroLinkage.Rod(AeroLinkage.ROD_CREATIVE).setRegistryName("create", "creative_pneumatic_rod").setUnlocalizedName("create.creative_pneumatic_rod").setCreativeTab(TAB);
+    public static final Item BRASS_JOINT_ROD = new AeroLinkage.Rod(AeroLinkage.ROD_BRASS).setRegistryName("create", "brass_universal_joint_rod").setUnlocalizedName("create.brass_universal_joint_rod").setCreativeTab(TAB);
+    public static final Item ANDESITE_JOINT_ROD = new AeroLinkage.Rod(AeroLinkage.ROD_ANDESITE).setRegistryName("create", "andesite_universal_joint_rod").setUnlocalizedName("create.andesite_universal_joint_rod").setCreativeTab(TAB);
+    public static final net.minecraft.block.BlockColored DYED_SAIL = named(new net.minecraft.block.BlockColored(Material.CLOTH) {
+        { this.setHardness(0.8F); this.setSoundType(net.minecraft.block.SoundType.CLOTH); }
+    }, "dyed_symmetric_sail", TAB);
     public static final Item AVIATOR_GOGGLES = new AeroMore.Goggles().setRegistryName("create", "aviator_goggles").setUnlocalizedName("create.aviator_goggles").setCreativeTab(TAB);
     public static final Item ENGINE_ASSEMBLY = new AeroMore.Part().setRegistryName("create", "engine_assembly").setUnlocalizedName("create.engine_assembly").setCreativeTab(TAB);
     public static final Item GYRO_MECHANISM = new AeroMore.Part().setRegistryName("create", "gyro_mechanism").setUnlocalizedName("create.gyro_mechanism").setCreativeTab(TAB);
@@ -197,7 +225,17 @@ public final class AeroContent {
                 ALTITUDE_SENSOR, VELOCITY_SENSOR, TILT_SENSOR, WHEEL_MOUNT, WOODEN_BLADES, SMART_BLADES, WINCH_DRUM, WHEEL_TIRE,
                 SWIVEL_BEARING, SWIVEL_PLATE, SPRING, DOCKING_CONNECTOR, REDSTONE_MAGNET, PILOT_LINK, NAVIGATION_TABLE, OPTICAL_SENSOR, GIMBAL_SENSOR,
                 AUGER_SHAFT, AUGER_BLADES, ANALOG_TRANSMISSION, DIRECTIONAL_GEARSHIFT, REDSTONE_ACCUMULATOR, REDSTONE_INDUCTOR, ABSORBER,
-                IRON_HANDLE, COPPER_HANDLE, ENVELOPE_SHAFT, PEARLESCENT_LEVITITE, MOUNTED_CANNON, SYMMETRIC_SAIL, HELM_WHEEL);
+                IRON_HANDLE, COPPER_HANDLE, ENVELOPE_SHAFT, PEARLESCENT_LEVITITE, MOUNTED_CANNON, SYMMETRIC_SAIL, HELM_WHEEL,
+                TORSION_SPRING, TORSION_COIL, LINKED_TYPEWRITER, TYPEWRITER_KEY, TYPEWRITER_SPACE, DIRECTIONAL_RECEIVER, MODULATING_RECEIVER,
+                PNEUMATIC_HEAD, PNEUMATIC_REGULATOR, UNIVERSAL_JOINT, KINETIC_CONVERTER, TL_ROD, TL_CREATIVE_ROD, TL_JOINT_LINK,
+                TL_ROD_SLEEVE, TL_THIN_CORE, TL_JOINT_SLEEVE, TL_JOINT_YOKE, TL_ANDESITE_LINK, DYED_SAIL);
+        te(AeroLinkage.HeadTE.class, "tl_pneumatic_head");
+        te(AeroLinkage.RegulatorTE.class, "tl_pneumatic_regulator");
+        te(AeroLinkage.JointTE.class, "tl_universal_joint");
+        te(AeroLinkage.ConverterTE.class, "tl_kinetic_converter");
+        te(AeroFinish.SpringTE.class, "aero_torsion_spring");
+        te(AeroFinish.TypewriterTE.class, "aero_linked_typewriter");
+        te(AeroFinish.ReceiverTE.class, "aero_linked_receiver");
         te(AeroMore.TransmissionTE.class, "aero_transmission");
         te(AeroMore.LogicTE.class, "aero_redstone_logic");
         te(AeroMore.AbsorberTE.class, "aero_absorber");
@@ -227,9 +265,14 @@ public final class AeroContent {
                 ALTITUDE_SENSOR, VELOCITY_SENSOR, TILT_SENSOR, WHEEL_MOUNT, SWIVEL_BEARING, SPRING, DOCKING_CONNECTOR, REDSTONE_MAGNET,
                 PILOT_LINK, NAVIGATION_TABLE, OPTICAL_SENSOR, GIMBAL_SENSOR, AUGER_SHAFT, ANALOG_TRANSMISSION, DIRECTIONAL_GEARSHIFT,
                 REDSTONE_ACCUMULATOR, REDSTONE_INDUCTOR, ABSORBER, IRON_HANDLE, COPPER_HANDLE, ENVELOPE_SHAFT, PEARLESCENT_LEVITITE,
-                MOUNTED_CANNON, SYMMETRIC_SAIL})
+                MOUNTED_CANNON, SYMMETRIC_SAIL, TORSION_SPRING, LINKED_TYPEWRITER, DIRECTIONAL_RECEIVER, MODULATING_RECEIVER,
+                PNEUMATIC_HEAD, PNEUMATIC_REGULATOR, UNIVERSAL_JOINT, KINETIC_CONVERTER})
             ITEMS.add(new ItemBlock(b).setRegistryName(b.getRegistryName()));
         ITEMS.add(AVIATOR_GOGGLES);
+        ITEMS.add(PNEUMATIC_ROD);
+        ITEMS.add(CREATIVE_PNEUMATIC_ROD);
+        ITEMS.add(BRASS_JOINT_ROD);
+        ITEMS.add(ANDESITE_JOINT_ROD);
         ITEMS.add(ENGINE_ASSEMBLY);
         ITEMS.add(GYRO_MECHANISM);
         ITEMS.add(PHYSICS_STAFF);
@@ -237,6 +280,7 @@ public final class AeroContent {
         ITEMS.add(HONEY_GLUE);
         ITEMS.add(MERGING_GLUE);
         ITEMS.add(new ItemCloth(ENVELOPE).setRegistryName(ENVELOPE.getRegistryName()));
+        ITEMS.add(new ItemCloth(DYED_SAIL).setRegistryName(DYED_SAIL.getRegistryName()));
         for (Item i : ITEMS) event.getRegistry().register(i);
         BlockDictionary.registerOre("create:wrenchPickup", PHYSICS_ASSEMBLER, true);
         BlockDictionary.registerOre("create:wrenchPickup", ANDESITE_PROPELLER, true);
@@ -245,9 +289,11 @@ public final class AeroContent {
         for (Block b : new Block[]{WOODEN_PROPELLER, SMART_PROPELLER, PROPELLER_BEARING, GYRO_BEARING, STEAM_VENT, ROPE_WINCH,
                 ROPE_CONNECTOR, ALTITUDE_SENSOR, VELOCITY_SENSOR, TILT_SENSOR, WHEEL_MOUNT, SWIVEL_BEARING, SPRING, DOCKING_CONNECTOR,
                 REDSTONE_MAGNET, PILOT_LINK, NAVIGATION_TABLE, OPTICAL_SENSOR, GIMBAL_SENSOR, AUGER_SHAFT, ANALOG_TRANSMISSION,
-                DIRECTIONAL_GEARSHIFT, REDSTONE_ACCUMULATOR, REDSTONE_INDUCTOR, IRON_HANDLE, COPPER_HANDLE, MOUNTED_CANNON})
+                DIRECTIONAL_GEARSHIFT, REDSTONE_ACCUMULATOR, REDSTONE_INDUCTOR, IRON_HANDLE, COPPER_HANDLE, MOUNTED_CANNON,
+                TORSION_SPRING, LINKED_TYPEWRITER, DIRECTIONAL_RECEIVER, MODULATING_RECEIVER, PNEUMATIC_HEAD, PNEUMATIC_REGULATOR, UNIVERSAL_JOINT})
             BlockDictionary.registerOre("create:wrenchPickup", b, true);
         BlockDictionary.registerOre("create:sail", SYMMETRIC_SAIL, true);
+        BlockDictionary.registerOre("create:sail", DYED_SAIL, true);
     }
 
     static void stress(RegisterStressValuesEvent event) {
@@ -260,6 +306,10 @@ public final class AeroContent {
         event.registerStress(WHEEL_MOUNT, 2.0F);
         event.registerStress(SWIVEL_BEARING, 4.0F);
         event.registerStress(AUGER_SHAFT, 2.0F);
+        event.registerCapacity(TORSION_SPRING, 16.0F);
+        event.registerStress(PNEUMATIC_REGULATOR, 2.0F);
+        event.registerCapacity(UNIVERSAL_JOINT, 64.0F);
+        event.registerCapacity(KINETIC_CONVERTER, 64.0F);
     }
 
     static void entities(RegistryEvent.Register<net.minecraftforge.fml.common.registry.EntityEntry> event) {

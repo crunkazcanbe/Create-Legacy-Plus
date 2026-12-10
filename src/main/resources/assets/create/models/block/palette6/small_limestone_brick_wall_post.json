@@ -1,0 +1,6 @@
+{
+  "parent": "block/wall_post",
+  "textures": {
+    "wall": "create:block/palette/small_limestone_bricks"
+  }
+}

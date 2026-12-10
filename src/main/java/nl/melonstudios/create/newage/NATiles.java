@@ -421,7 +421,7 @@ public final class NATiles {
         private ItemStack result(ItemStack stack) {
             Energising.Recipe r = Energising.find(stack, false);
             if (r != null) return r.result.copy();
-            if (SequenceRecipe.isInSequence(stack)) return SequenceRecipe.advance(stack.copy()).copy();
+            if (SequenceRecipe.isInSequence(stack)) { ItemStack one = stack.copy(); one.setCount(1); return SequenceRecipe.advance(one).copy(); }   // one item, not the stack (dupe)
             String id = SequencedRecipes.getRecipeForInput(stack, false);
             SequenceRecipe sr = id == null ? null : RecipeInit.getSequenceRecipes(false).getRecipe(id);
             if (sr == null) return null;
@@ -468,7 +468,8 @@ public final class NATiles {
                 this.charged = e.getEnergyStored();
                 this.needed = e.getMaxEnergyStored();
                 if (this.charged >= this.needed) {
-                    depot.decreasePresentedAndAddOutput(stack.copy());
+                    ItemStack one = stack.copy(); one.setCount(1);
+                    depot.decreasePresentedAndAddOutput(one);   // one charged item per cycle (was the whole stack: dupe)
                     this.done();
                 }
                 this.syncEnergy();

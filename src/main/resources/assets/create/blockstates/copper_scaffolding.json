@@ -1,7 +1,7 @@
 {
  "variants": {
   "normal": {
-   "model": "create:scaffolding/copper"
+   "model": "create:copper_scaffolding"
   }
  }
 }

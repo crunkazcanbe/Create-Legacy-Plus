@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "createFireboxSlatted"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dyeGreen"
+    }
+  ],
+  "result": {
+    "item": "create:green_slatted_firebox"
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "normal": {
+   "model": "createaerodyne:propulsion/lodestone_tracker"
+  }
+ }
+}

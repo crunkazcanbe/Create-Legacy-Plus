@@ -67,4 +67,9 @@ public class TESRBearingWindmill<T extends TileEntityBearingWindmill> extends TE
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.popMatrix();
     }
+
+    @Override
+    protected nl.melonstudios.create.util.EnumRenderPart plate(net.minecraft.util.EnumFacing facing) {
+        return nl.melonstudios.create.util.EnumRenderPart.getWindmillPlate(facing);   // Create's top_wooden
+    }
 }

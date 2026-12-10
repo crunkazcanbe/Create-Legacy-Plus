@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "EFE"
+  ],
+  "key": {
+    "A": {
+      "item": "create:locomotive_valve"
+    },
+    "B": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 3
+    },
+    "D": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "F": {
+      "type": "forge:ore_dict",
+      "ore": "ingotBrass"
+    }
+  },
+  "result": {
+    "item": "create:smart_safety_valve"
+  }
+}

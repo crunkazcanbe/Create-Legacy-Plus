@@ -1,22 +1,30 @@
 {
-  "variants": {
-    "axis=x,powered=false": {
-      "model": "create:clutch_x_off"
-    },
-    "axis=y,powered=false": {
-      "model": "create:clutch_y_off"
-    },
-    "axis=z,powered=false": {
-      "model": "create:clutch_z_off"
-    },
-    "axis=x,powered=true": {
-      "model": "create:clutch_x_on"
-    },
-    "axis=y,powered=true": {
-      "model": "create:clutch_y_on"
-    },
-    "axis=z,powered=true": {
-      "model": "create:clutch_z_on"
-    }
+ "variants": {
+  "axis=x,powered=false": {
+   "model": "create:clutch/block",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,powered=false": {
+   "model": "create:clutch/block"
+  },
+  "axis=z,powered=false": {
+   "model": "create:clutch/block",
+   "x": 90,
+   "y": 180
+  },
+  "axis=x,powered=true": {
+   "model": "create:clutch/block_powered",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y,powered=true": {
+   "model": "create:clutch/block_powered"
+  },
+  "axis=z,powered=true": {
+   "model": "create:clutch/block_powered",
+   "x": 90,
+   "y": 180
   }
+ }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "create:block/aeronautics/light_blue_symmetric_sail"
+  }
+}

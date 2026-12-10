@@ -1,0 +1,385 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "create:belt/diagonal_particle"
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "true",
+    "part": "start",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_start",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "true",
+    "part": "start",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_start",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "true",
+    "part": "middle",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_middle",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "true",
+    "part": "middle",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_middle",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "true",
+    "part": "end",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_end",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "true",
+    "part": "end",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_end",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "true",
+    "part": "pulley",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_pulley",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "true",
+    "part": "pulley",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_pulley",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "false",
+    "part": "start",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_end",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "false",
+    "part": "start",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_end",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "false",
+    "part": "middle",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_middle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "false",
+    "part": "middle",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_middle",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "false",
+    "part": "end",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_start",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "false",
+    "part": "end",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_start",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "false",
+    "part": "pulley",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_pulley",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "x",
+    "ascending": "false",
+    "part": "pulley",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_pulley",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "true",
+    "part": "start",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_start",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "true",
+    "part": "start",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_start",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "true",
+    "part": "middle",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_middle",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "true",
+    "part": "middle",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_middle",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "true",
+    "part": "end",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_end",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "true",
+    "part": "end",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_end",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "true",
+    "part": "pulley",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_pulley",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "true",
+    "part": "pulley",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_pulley",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "false",
+    "part": "start",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_end"
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "false",
+    "part": "start",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_end"
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "false",
+    "part": "middle",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_middle"
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "false",
+    "part": "middle",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_middle"
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "false",
+    "part": "end",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_start"
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "false",
+    "part": "end",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_start"
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "false",
+    "part": "pulley",
+    "casing": "1"
+   },
+   "apply": {
+    "model": "create:belt_casing/andesite_diagonal_pulley"
+   }
+  },
+  {
+   "when": {
+    "axis": "z",
+    "ascending": "false",
+    "part": "pulley",
+    "casing": "2"
+   },
+   "apply": {
+    "model": "create:belt_casing/brass_diagonal_pulley"
+   }
+  }
+ ]
+}

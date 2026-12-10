@@ -114,6 +114,7 @@ public class PonderInit {
                     .addSceneProvider("mechanical_bearing", mechanicalBearing)
                     .addSceneProvider("mechanical_bearing_with_contraption", mechanicalBearingWithContraption)
             );
+            nl.melonstudios.create.loconautics.GondolaPonder.register(registrar);   // Gondola Swivel (12-09)
         } catch (IOException e) {
             throw new RuntimeException("Failed to register Ponders", e);
         }

@@ -201,7 +201,7 @@ public class TileEntityDeployer extends TileEntityKinetic implements IContraptio
                                                 Ingredient applied = Ingredient.read(next.data.getCompoundTag("Applied"));
                                                 if (applied.matches(this.heldItem)) {
                                                     DeployerRecipe.InputType inputType = DeployerRecipe.InputType.get(next.data.getString("inputType"));
-                                                    in = SequenceRecipe.advance(in.copy());
+                                                    in = in.copy(); in.setCount(1); in = SequenceRecipe.advance(in);   // one item per hit (the whole stack was advanced: dupe)
                                                     depot.decreasePresentedAndAddOutput(in);
                                                     switch (inputType) {
                                                         case CONSUME:
@@ -477,7 +477,25 @@ public class TileEntityDeployer extends TileEntityKinetic implements IContraptio
     @Override
     public boolean shouldHaltItem(ItemStack stack) {
         if (this.getState().getValue(BlockDeployer.FACING) != EnumFacing.DOWN) return false;
-        return this.getTheoreticalSpeed() != 0.0F && this.checkForRedstone();
+        if (this.getTheoreticalSpeed() == 0.0F || !this.checkForRedstone() || this.heldItem.isEmpty()) return false;
+        return this.canApplyTo(stack);   // Create BeltDeployerCallbacks: only hold what the held item can be used on
+    }
+
+    /** the same three recipe paths the deployer tries when it hits a belt item */
+    private boolean canApplyTo(ItemStack in) {
+        if (in.isEmpty()) return false;
+        if (DeployerRecipes.instance.getRecipeForInput(in, this.heldItem) != null) return true;
+        String recipeID = SequencedRecipes.getRecipeForInput(in, this.world.isRemote);
+        SequenceRecipe recipe = recipeID != null ? RecipeInit.getSequenceRecipes(this.world.isRemote).getRecipe(recipeID) : null;
+        if (recipe != null) {
+            SequenceStep first = recipe.getFirstStep();
+            if ("deploying".equals(first.name) && Ingredient.read(first.data.getCompoundTag("Applied")).matches(this.heldItem)) return true;
+        }
+        if (SequenceRecipe.isInSequence(in)) {
+            SequenceStep next = SequenceRecipe.getNextStep(in);
+            return next != null && "deploying".equals(next.name) && Ingredient.read(next.data.getCompoundTag("Applied")).matches(this.heldItem);
+        }
+        return false;
     }
 
     @Override

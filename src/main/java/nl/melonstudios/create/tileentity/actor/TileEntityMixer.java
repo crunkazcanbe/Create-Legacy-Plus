@@ -113,6 +113,7 @@ public class TileEntityMixer extends TileEntityKinetic implements ISpeedRequirem
             if ((this.world.getTotalWorldTime() & 1) == 0) {
                 CreateLegacy.proxy.mixerFX(basin, x, y, z);
             }
+            if (this.world.getTotalWorldTime() % 40 == 20) nl.melonstudios.create.util.CreateSounds.mixing(this.world, this.pos);   // Create: MIXING at runningTicks 20
         }
     }
 

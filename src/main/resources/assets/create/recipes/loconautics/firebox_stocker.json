@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "type": "forge:ore_dict",
+      "ore": "ingotIron"
+    },
+    "B": {
+      "item": "create:chute"
+    },
+    "C": {
+      "item": "create:industrial_iron_sheet"
+    },
+    "D": {
+      "item": "create:item_vault"
+    }
+  },
+  "result": {
+    "item": "create:firebox_stocker"
+  }
+}

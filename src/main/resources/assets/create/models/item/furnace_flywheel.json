@@ -3,7 +3,7 @@
 		"0": "create:block/furnace_flywheel_map",
 		"5": "create:block/casing/casing_brass",
 		"7": "create:block/gearbox_brass",
-		"particle": "create:block/flywheel_map"
+		"particle": "create:block/furnace_flywheel_map"
 	},
 	"elements": [
 		{

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " c ",
+    "cpc",
+    " c "
+  ],
+  "key": {
+    "c": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "p": {
+      "item": "create:swivel_bearing"
+    }
+  },
+  "result": {
+    "item": "create:kinetic_conversion_bearing"
+  }
+}

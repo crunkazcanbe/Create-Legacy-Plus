@@ -23,20 +23,28 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraft.init.SoundEvents;
+import net.minecraft.item.EnumDyeColor;
+import net.minecraft.util.SoundCategory;
 import nl.melonstudios.create.tileentity.TileEntityFlapDisplay;
+import nl.melonstudios.create.util.Utils;
+import nl.melonstudios.create.util.interfaces.ICogwheel;
 
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 /**
- * Flap Display (Create, art from Create): a split-flap board. Rows of these share a 2-line text, 4 letters per block.
- * Name tag "TOP|BOTTOM" writes it; sneak + empty hand clears; a Display Link feeds it live info.
+ * Display Board (Create 6): a kinetic split-flap board. It is a small cogwheel turning on its facing axis (no shaft
+ * ends, no stress), so boards next to each other in the same wall mesh and share one drive; it needs 30 RPM.
+ * Rows share a 2-line text. Name tag "TOP|BOTTOM" or one line on the clicked line (needs rotation), empty hand clears
+ * the clicked line (needs rotation), sneak + empty hand clears the row, dye colours the clicked line, glow ink sac /
+ * glowstone dust makes it glow; a Display Link feeds it live info; wrench turns it.
  */
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class BlockFlapDisplay extends Block implements ITileEntityProvider {
+public class BlockFlapDisplay extends BlockKineticBase implements ITileEntityProvider, ICogwheel {
     public BlockFlapDisplay() {
-        super(Material.IRON, MapColor.BLACK);
+        super(Material.IRON, MapColor.GRAY);
         this.setHardness(1.0F);
         this.setSoundType(SoundType.METAL);
         this.setDefaultState(this.blockState.getBaseState().withProperty(BlockHorizontal.FACING, EnumFacing.NORTH));
@@ -66,13 +74,62 @@ public class BlockFlapDisplay extends Block implements ITileEntityProvider {
     public TileEntity createNewTileEntity(World world, int meta) { return new TileEntityFlapDisplay(); }
 
     @Override
+    public EnumFacing.Axis getRotationAxis(IBlockState state) { return state.getValue(BlockHorizontal.FACING).getAxis(); }
+
+    @Override
+    public boolean hasShaftTowards(World world, BlockPos pos, IBlockState state, EnumFacing side) { return false; }
+
+    @Override
+    public boolean onWrenched(World world, BlockPos pos, IBlockState state, EnumFacing side, float hx, float hy, float hz) {
+        Utils.setBlockKineticTESafe(world, pos, state.withProperty(BlockHorizontal.FACING, state.getValue(BlockHorizontal.FACING).rotateY()), 3);
+        return true;
+    }
+
+    private static boolean isGlowItem(ItemStack s) {
+        if (s.getItem() == Items.GLOWSTONE_DUST) return true;
+        return s.getItem().getRegistryName() != null && s.getItem().getRegistryName().getResourcePath().equals("glow_ink_sac");
+    }
+
+    @Override
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing side, float hx, float hy, float hz) {
         ItemStack held = player.getHeldItem(hand);
-        boolean tag = held.getItem() == Items.NAME_TAG && held.hasDisplayName();
-        boolean clear = held.isEmpty() && player.isSneaking();
-        if (!tag && !clear) return false;
-        if (!world.isRemote) TileEntityFlapDisplay.writeRow(world, pos, clear ? "|" : held.getDisplayName());
-        return true;
+        TileEntity te = world.getTileEntity(pos);
+        if (!(te instanceof TileEntityFlapDisplay)) return false;
+        TileEntityFlapDisplay d = (TileEntityFlapDisplay) te;
+        int line = hy >= 0.5F ? 0 : 1;
+        boolean running = world.isRemote ? d.mode == TileEntityFlapDisplay.MODE_RUNNING : d.isRunning();
+        boolean writable = running || d.mode == TileEntityFlapDisplay.MODE_STATIC;
+        if (held.isEmpty()) {
+            if (player.isSneaking()) { if (!world.isRemote) TileEntityFlapDisplay.writeRow(world, pos, "|"); return true; }
+            if (!writable) return false;
+            if (!world.isRemote) TileEntityFlapDisplay.writeLine(world, pos, line, "");
+            return true;
+        }
+        if (player.isSneaking()) return false;
+        if (isGlowItem(held)) {
+            if (!world.isRemote) {
+                world.playSound(null, pos, SoundEvents.ENTITY_SLIME_SQUISH, SoundCategory.BLOCKS, 0.6F, 1.6F);
+                TileEntityFlapDisplay.setGlowing(world, pos, line);
+            }
+            return true;
+        }
+        if (held.getItem() == Items.DYE) {
+            if (!world.isRemote) {
+                world.playSound(null, pos, SoundEvents.ENTITY_SLIME_SQUISH, SoundCategory.BLOCKS, 0.6F, 1.0F);
+                TileEntityFlapDisplay.setColour(world, pos, line, EnumDyeColor.byDyeDamage(held.getMetadata()));
+            }
+            return true;
+        }
+        if (held.getItem() == Items.NAME_TAG && held.hasDisplayName()) {
+            if (!writable) return false;
+            if (!world.isRemote) {
+                String name = held.getDisplayName();
+                if (name.contains("|")) TileEntityFlapDisplay.writeRow(world, pos, name);
+                else TileEntityFlapDisplay.writeLine(world, pos, line, name);
+            }
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -80,12 +137,6 @@ public class BlockFlapDisplay extends Block implements ITileEntityProvider {
         return state.getValue(BlockHorizontal.FACING).getAxis() == EnumFacing.Axis.Z
                 ? new AxisAlignedBB(0, 0, 3 / 16.0, 1, 1, 13 / 16.0) : new AxisAlignedBB(3 / 16.0, 0, 0, 13 / 16.0, 1, 1);
     }
-
-    @Override
-    public boolean isOpaqueCube(IBlockState state) { return false; }
-
-    @Override
-    public boolean isFullCube(IBlockState state) { return false; }
 
     @Override
     @SideOnly(Side.CLIENT)

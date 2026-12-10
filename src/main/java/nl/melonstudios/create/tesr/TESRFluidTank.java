@@ -18,6 +18,7 @@ import nl.melonstudios.create.tileentity.TileEntityFluidTank;
 public class TESRFluidTank extends TileEntitySpecialRenderer<TileEntityFluidTank> {
     @Override
     public void render(TileEntityFluidTank te, double x, double y, double z, float pt, int destroyStage, float alpha) {
+        if (te.engines + te.whistles > 0) this.renderGauges(te, x, y, z, pt);
         FluidStack fs = te.tank.getFluid();
         if (fs == null || fs.amount <= 0) return;
         float fill = Math.min(1F, fs.amount / (float) TileEntityFluidTank.CAPACITY);
@@ -40,17 +41,22 @@ public class TESRFluidTank extends TileEntitySpecialRenderer<TileEntityFluidTank
         BufferBuilder bb = t.getBuffer();
         bb.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
         float u0 = sp.getMinU(), u1 = sp.getMaxU(), v0 = sp.getMinV(), v1 = sp.getInterpolatedV(16 * (y1 - y0));
-        // four sides
-        quad(bb, a, y0, a, b, y1, a, u0, v0, u1, v1, r, g, bl);
-        quad(bb, b, y0, b, a, y1, b, u0, v0, u1, v1, r, g, bl);
-        quadX(bb, a, y0, b, a, y1, a, u0, v0, u1, v1, r, g, bl);
-        quadX(bb, b, y0, a, b, y1, b, u0, v0, u1, v1, r, g, bl);
+        // sides, except towards other blocks of a wide tank (the fluid runs on through them)
+        net.minecraft.world.World w = te.getWorld();
+        net.minecraft.util.math.BlockPos p = te.getPos();
+        boolean wN = w.getTileEntity(p.north()) instanceof TileEntityFluidTank, wS = w.getTileEntity(p.south()) instanceof TileEntityFluidTank;
+        boolean wW = w.getTileEntity(p.west()) instanceof TileEntityFluidTank, wE = w.getTileEntity(p.east()) instanceof TileEntityFluidTank;
+        float x0 = wW ? 0 : a, x1 = wE ? 1 : b, z0 = wN ? 0 : a, z1 = wS ? 1 : b;
+        if (!wN) quad(bb, x0, y0, z0, x1, y1, z0, u0, v0, u1, v1, r, g, bl);
+        if (!wS) quad(bb, x1, y0, z1, x0, y1, z1, u0, v0, u1, v1, r, g, bl);
+        if (!wW) quadX(bb, x0, y0, z1, x0, y1, z0, u0, v0, u1, v1, r, g, bl);
+        if (!wE) quadX(bb, x1, y0, z0, x1, y1, z1, u0, v0, u1, v1, r, g, bl);
         // top surface
         float tu1 = sp.getMaxU(), tv1 = sp.getMaxV();
-        bb.pos(a, y1, a).tex(u0, sp.getMinV()).color(r, g, bl, 1F).endVertex();
-        bb.pos(a, y1, b).tex(u0, tv1).color(r, g, bl, 1F).endVertex();
-        bb.pos(b, y1, b).tex(tu1, tv1).color(r, g, bl, 1F).endVertex();
-        bb.pos(b, y1, a).tex(tu1, sp.getMinV()).color(r, g, bl, 1F).endVertex();
+        bb.pos(x0, y1, z0).tex(u0, sp.getMinV()).color(r, g, bl, 1F).endVertex();
+        bb.pos(x0, y1, z1).tex(u0, tv1).color(r, g, bl, 1F).endVertex();
+        bb.pos(x1, y1, z1).tex(tu1, tv1).color(r, g, bl, 1F).endVertex();
+        bb.pos(x1, y1, z0).tex(tu1, sp.getMinV()).color(r, g, bl, 1F).endVertex();
         t.draw();
         GlStateManager.enableCull();
         GlStateManager.disableBlend();
@@ -106,5 +112,44 @@ public class TESRFluidTank extends TileEntitySpecialRenderer<TileEntityFluidTank
         bb.pos(x, y1, z0).tex(u0, v0).color(r, g, b, 1F).endVertex();
         bb.pos(xx, y1, z1).tex(u1, v0).color(r, g, b, 1F).endVertex();
         bb.pos(xx, y0, z1).tex(u1, v1).color(r, g, b, 1F).endVertex();
+    }
+
+    /** Create's FluidTankRenderer.renderAsBoiler: a gauge on every open side of the boiler's controller, needle = boiler level */
+    private void renderGauges(TileEntityFluidTank te, double x, double y, double z, float pt) {
+        net.minecraft.client.renderer.BlockRendererDispatcher brd = Minecraft.getMinecraft().getBlockRendererDispatcher();
+        net.minecraft.block.state.IBlockState gs = nl.melonstudios.create.block.BlockRender.byEnum(nl.melonstudios.create.util.EnumRenderPart.BOILER_GAUGE);
+        net.minecraft.block.state.IBlockState ds = nl.melonstudios.create.block.BlockRender.byEnum(nl.melonstudios.create.util.EnumRenderPart.BOILER_GAUGE_DIAL);
+        float progress = te.prevGauge + (te.gauge - te.prevGauge) * pt;
+        Minecraft.getMinecraft().getTextureManager().bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
+        GlStateManager.disableBlend();                                        // Create renders the gauge cutout:
+        GlStateManager.enableAlpha();                                         // its glass pixels are see-through
+        GlStateManager.alphaFunc(org.lwjgl.opengl.GL11.GL_GREATER, 0.1F);
+        int width = TileEntityFluidTank.square(te.getWorld(), te.getPos())[0];   // the controller is the square's min corner
+        for (net.minecraft.util.EnumFacing d : net.minecraft.util.EnumFacing.HORIZONTALS) {
+            if (!this.faceOpen(te, d, width)) continue;   // Create hides gauges that would clip into something
+            GlStateManager.pushMatrix();
+            GlStateManager.translate(x + width / 2F, y + 0.5, z + width / 2F);
+            GlStateManager.rotate(-d.getHorizontalAngle() - 90, 0, 1, 0);
+            GlStateManager.translate(-0.5 + width / 2F - 6 / 16F, -0.5, -0.5);
+            brd.getBlockModelRenderer().renderModelBrightness(brd.getModelForState(gs), gs, 1.0F, true);
+            GlStateManager.translate(0, 6 / 16F, 8 / 16F);
+            GlStateManager.rotate(-145 * progress + 90, 1, 0, 0);
+            GlStateManager.translate(0, -6 / 16F, -8 / 16F);
+            brd.getBlockModelRenderer().renderModelBrightness(brd.getModelForState(ds), ds, 1.0F, true);
+            GlStateManager.popMatrix();
+        }
+    }
+
+    /** the blocks just outside this side of the boiler's bottom layer are all clear */
+    private boolean faceOpen(TileEntityFluidTank te, net.minecraft.util.EnumFacing d, int width) {
+        net.minecraft.util.math.BlockPos c = te.getPos();
+        for (int i = 0; i < width; i++) {
+            int along = i;
+            net.minecraft.util.math.BlockPos edge = d.getAxis() == net.minecraft.util.EnumFacing.Axis.X
+                    ? c.add(d == net.minecraft.util.EnumFacing.EAST ? width : -1, 0, along)
+                    : c.add(along, 0, d == net.minecraft.util.EnumFacing.SOUTH ? width : -1);
+            if (!te.getWorld().isAirBlock(edge)) return false;
+        }
+        return true;
     }
 }

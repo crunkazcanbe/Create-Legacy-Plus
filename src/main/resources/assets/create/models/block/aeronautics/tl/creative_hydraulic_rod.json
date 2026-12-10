@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/aeronautics/tl/hydraulic_rod",
+  "textures": {
+    "0": "create:block/aeronautics/tl/creative_hydraulic_rod",
+    "particle": "create:block/aeronautics/tl/creative_hydraulic_rod"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,powered=false": {
+      "model": "create:loconautics/gauge_button",
+      "y": 90,
+      "x": 90,
+      "uvlock": true
+    },
+    "facing=east,powered=true": {
+      "model": "create:loconautics/gauge_button_pressed",
+      "y": 90,
+      "x": 90,
+      "uvlock": true
+    },
+    "facing=west,powered=false": {
+      "model": "create:loconautics/gauge_button",
+      "y": 270,
+      "x": 90,
+      "uvlock": true
+    },
+    "facing=west,powered=true": {
+      "model": "create:loconautics/gauge_button_pressed",
+      "y": 270,
+      "x": 90,
+      "uvlock": true
+    },
+    "facing=south,powered=false": {
+      "model": "create:loconautics/gauge_button",
+      "y": 180,
+      "x": 90,
+      "uvlock": true
+    },
+    "facing=south,powered=true": {
+      "model": "create:loconautics/gauge_button_pressed",
+      "y": 180,
+      "x": 90,
+      "uvlock": true
+    },
+    "facing=north,powered=false": {
+      "model": "create:loconautics/gauge_button",
+      "x": 90,
+      "uvlock": true
+    },
+    "facing=north,powered=true": {
+      "model": "create:loconautics/gauge_button_pressed",
+      "x": 90,
+      "uvlock": true
+    },
+    "facing=up,powered=false": {
+      "model": "create:loconautics/gauge_button"
+    },
+    "facing=up,powered=true": {
+      "model": "create:loconautics/gauge_button_pressed"
+    },
+    "facing=down,powered=false": {
+      "model": "create:loconautics/gauge_button",
+      "x": 180
+    },
+    "facing=down,powered=true": {
+      "model": "create:loconautics/gauge_button_pressed",
+      "x": 180
+    }
+  }
+}

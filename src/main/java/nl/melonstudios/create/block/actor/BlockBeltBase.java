@@ -136,23 +136,10 @@ public abstract class BlockBeltBase extends BlockKineticBase implements ITileEnt
                     TileEntityBeltBase belt = (TileEntityBeltBase) te;
                     EntityItem item = (EntityItem) entityIn;
 
-                    if (belt.getSpeed() != 0.0F) {
-                        if (belt.getFlag()) {
-                            if (belt.left.isEmpty()) {
-                                item.setDead();
-                                belt.left = item.getItem().copy();
-                                belt.leftPos = 0.5;
-                                belt.sync();
-                            }
-                        } else {
-                            if (belt.right.isEmpty()) {
-                                item.setDead();
-                                belt.right = item.getItem().copy();
-                                belt.rightPos = 0.5;
-                                belt.sync();
-                            }
-                        }
-                    }
+                    // Create BeltBlock.entityInside: dropped items go on at the segment centre
+                    ItemStack rest = belt.insert(item.getItem(), null, false);
+                    if (rest.isEmpty()) item.setDead();
+                    else if (rest.getCount() != item.getItem().getCount()) item.setItem(rest);
                 }
             }
         }
@@ -164,21 +151,19 @@ public abstract class BlockBeltBase extends BlockKineticBase implements ITileEnt
         if (te instanceof TileEntityBeltBase) {
             TileEntityBeltBase belt = (TileEntityBeltBase) te;
             ItemStack held = playerIn.getHeldItem(hand);
+            Boolean brass = nl.melonstudios.create.block.BlockEncasedShaft.casingKind(held);
+            if (brass != null) {   // Create: casing on a belt encases it (casing is not used up)
+                if (!worldIn.isRemote && belt.casing != (brass ? 2 : 1)) {
+                    belt.setCasing(brass ? 2 : 1);
+                    SoundType sound = SoundType.WOOD;
+                    worldIn.playSound(null, pos, sound.getPlaceSound(), net.minecraft.util.SoundCategory.BLOCKS,
+                            (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+                }
+                return true;
+            }
             if (facing == EnumFacing.UP && held.isEmpty()) {
                 if (!worldIn.isRemote) {
-                    if (!belt.left.isEmpty()) {
-                        ItemStack stack = belt.left.copy();
-                        belt.left = ItemStack.EMPTY;
-                        belt.sync();
-                        if (!playerIn.addItemStackToInventory(stack) && !stack.isEmpty()) {
-                            StackUtil.spawnItemWithVelocity(worldIn, playerIn.posX, playerIn.posY + 0.5, playerIn.posZ,
-                                    stack.copy(), 0.0, 0.2, 0.0);
-                        }
-                    }
-                    if (!belt.right.isEmpty()) {
-                        ItemStack stack = belt.right.copy();
-                        belt.right = ItemStack.EMPTY;
-                        belt.sync();
+                    for (ItemStack stack : belt.takeAll()) {
                         if (!playerIn.addItemStackToInventory(stack) && !stack.isEmpty()) {
                             StackUtil.spawnItemWithVelocity(worldIn, playerIn.posX, playerIn.posY + 0.5, playerIn.posZ,
                                     stack.copy(), 0.0, 0.2, 0.0);
@@ -205,6 +190,17 @@ public abstract class BlockBeltBase extends BlockKineticBase implements ITileEnt
             }
         }
         return false;
+    }
+
+    /** Create: the wrench takes the casing off an encased belt */
+    @Override
+    public boolean onWrenched(World world, BlockPos pos, IBlockState state, EnumFacing side, float hitX, float hitY, float hitZ) {
+        TileEntity te = world.getTileEntity(pos);
+        if (te instanceof TileEntityBeltBase && ((TileEntityBeltBase) te).casing != 0) {
+            if (!world.isRemote) ((TileEntityBeltBase) te).setCasing(0);
+            return true;
+        }
+        return super.onWrenched(world, pos, state, side, hitX, hitY, hitZ);
     }
 
     @Override

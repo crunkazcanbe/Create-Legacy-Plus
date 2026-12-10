@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:loco_reskin/industrial_pump/mechanical_pump/block"
+    },
+    "facing=down": {
+      "model": "create:loco_reskin/industrial_pump/mechanical_pump/block",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:loco_reskin/industrial_pump/mechanical_pump/block",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "create:loco_reskin/industrial_pump/mechanical_pump/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:loco_reskin/industrial_pump/mechanical_pump/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:loco_reskin/industrial_pump/mechanical_pump/block",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

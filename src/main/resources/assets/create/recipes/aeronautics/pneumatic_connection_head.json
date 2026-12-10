@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " c ",
+    "ipi",
+    " b "
+  ],
+  "key": {
+    "c": {
+      "item": "create:chute"
+    },
+    "i": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "p": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "b": {
+      "item": "create:casing",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "create:pneumatic_connection_head"
+  }
+}

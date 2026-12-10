@@ -1,16 +1,17 @@
 {
-  "variants": {
-    "axis=x": {
-      "model": "create:piston_pole",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y": {
-      "model": "create:piston_pole"
-    },
-    "axis=z": {
-      "model": "create:piston_pole",
-      "x": 90
-    }
+ "variants": {
+  "axis=x": {
+   "model": "create:piston_extension_pole",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y": {
+   "model": "create:piston_extension_pole"
+  },
+  "axis=z": {
+   "model": "create:piston_extension_pole",
+   "x": 90,
+   "y": 180
   }
+ }
 }

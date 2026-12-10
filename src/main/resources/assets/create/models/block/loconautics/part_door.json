@@ -1,0 +1,59 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/loconautics/firebox_door",
+    "t0": "create:block/loconautics/firebox_door"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        2,
+        -0.6
+      ],
+      "to": [
+        5,
+        12,
+        -0.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t0",
+          "uv": [
+            0,
+            2,
+            5,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#t0",
+          "uv": [
+            0,
+            2,
+            5,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#t0",
+          "uv": [
+            0,
+            2,
+            1,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#t0",
+          "uv": [
+            0,
+            2,
+            1,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

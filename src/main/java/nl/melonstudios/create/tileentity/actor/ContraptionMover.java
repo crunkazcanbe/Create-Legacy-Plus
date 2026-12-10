@@ -169,6 +169,7 @@ public final class ContraptionMover {
             if (copy instanceof ISyncedTE) ((ISyncedTE) copy).sync();
             else copy.markDirty();
         }
+        nl.melonstudios.create.entity.EntityGlueBox.respawn(w, c.glueBoxes, q -> BlockRotationHelper.transform(a, EnumFacing.Axis.Y, rot, q));
         for (GluedSurface g : c.gluedSurfaces) {
             EntityGlue glue = new EntityGlue(w, new GluedSurface(BlockRotationHelper.transform(a, EnumFacing.Axis.Y, rot, g.pos),
                     BlockRotationHelper.rotate(g.side, EnumFacing.Axis.Y, rot)));

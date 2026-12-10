@@ -1,7 +1,7 @@
 {
  "variants": {
   "normal": {
-   "model": "create:scaffolding/andesite"
+   "model": "create:andesite_scaffolding"
   }
  }
 }

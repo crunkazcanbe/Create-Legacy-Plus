@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L",
+    "S",
+    "R"
+  ],
+  "key": {
+    "L": {
+      "item": "createaerodyne:prop_optical_lens"
+    },
+    "S": {
+      "item": "create:ingredient",
+      "data": 23
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_inline_optical_sensor",
+    "count": 1
+  }
+}

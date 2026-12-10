@@ -20,26 +20,26 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 /**
  * Mechanical Pump (Pride addition, art from Create). A pipe segment that moves fluid from its back to its front
- * (reverse rotation = reverse flow). Rotation comes in from the sides, across the flow, like Create.
+ * (Create 0.5+: the flow follows the arrow whichever way it turns). Its cog meshes with cogwheels beside it, like Create.
  */
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class BlockMechanicalPump extends BlockKineticDirectionalBase implements ITileEntityProvider {
+public class BlockMechanicalPump extends BlockKineticDirectionalBase implements ITileEntityProvider, nl.melonstudios.create.util.interfaces.ICogwheel {
     public BlockMechanicalPump(Material material, MapColor color) { super(material, color); }
 
     @Nullable
     @Override
     public TileEntity createNewTileEntity(World worldIn, int meta) { return new TileEntityMechanicalPump(); }
 
-    /** the cog turns across the flow: Z for vertical pumps, Y for horizontal ones */
+    /** Create's PumpBlock: the cog rings the pipe and turns about the flow axis; it is driven by meshing cogwheels only */
     @Override
     public EnumFacing.Axis getRotationAxis(IBlockState state) {
-        return state.getValue(FACING).getAxis() == EnumFacing.Axis.Y ? EnumFacing.Axis.Z : EnumFacing.Axis.Y;
+        return state.getValue(FACING).getAxis();
     }
 
     @Override
     public boolean hasShaftTowards(World world, BlockPos pos, IBlockState state, EnumFacing side) {
-        return side.getAxis() == this.getRotationAxis(state);
+        return false;
     }
 
     @Override

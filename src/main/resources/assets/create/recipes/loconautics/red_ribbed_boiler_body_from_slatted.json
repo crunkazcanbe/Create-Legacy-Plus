@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "createBoilerBodySlatted"
+    },
+    {
+      "item": "create:industrial_iron_rod"
+    }
+  ],
+  "result": {
+    "item": "create:red_ribbed_boiler_body"
+  }
+}

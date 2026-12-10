@@ -1,0 +1,40 @@
+{
+ "variants": {
+  "facing=up,funnel_state=inserting,powered=false": {
+   "model": "create:andesite_funnel_vertical_filterless_pull_unpowered",
+   "y": 180
+  },
+  "facing=up,funnel_state=inserting,powered=true": {
+   "model": "create:andesite_funnel_vertical_filterless_pull_powered",
+   "y": 180
+  },
+  "facing=up,funnel_state=extracting,powered=false": {
+   "model": "create:andesite_funnel_vertical_filterless_push_unpowered",
+   "y": 180
+  },
+  "facing=up,funnel_state=extracting,powered=true": {
+   "model": "create:andesite_funnel_vertical_filterless_push_powered",
+   "y": 180
+  },
+  "facing=down,funnel_state=inserting,powered=false": {
+   "model": "create:andesite_funnel_vertical_filterless_pull_unpowered",
+   "x": 180,
+   "y": 180
+  },
+  "facing=down,funnel_state=inserting,powered=true": {
+   "model": "create:andesite_funnel_vertical_filterless_pull_powered",
+   "x": 180,
+   "y": 180
+  },
+  "facing=down,funnel_state=extracting,powered=false": {
+   "model": "create:andesite_funnel_vertical_filterless_push_unpowered",
+   "x": 180,
+   "y": 180
+  },
+  "facing=down,funnel_state=extracting,powered=true": {
+   "model": "create:andesite_funnel_vertical_filterless_push_powered",
+   "x": 180,
+   "y": 180
+  }
+ }
+}

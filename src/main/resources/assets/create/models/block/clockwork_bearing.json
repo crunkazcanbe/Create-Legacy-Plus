@@ -1,9 +1,11 @@
 {
  "textures": {
+  "gearbox": "create:block/brass_gearbox",
   "particle": "create:block/clockwork_bearing_side",
-  "head": "create:block/piston/head_sticky",
+  "bearing_side": "create:block/clockwork_bearing_side",
+  "back": "create:block/brass_gearbox",
   "side": "create:block/clockwork_bearing_side",
-  "gearbox": "create:block/gearbox"
+  "bearing_top": "create:block/bearing_top"
  },
  "elements": [
   {
@@ -13,61 +15,179 @@
     0
    ],
    "to": [
+    2,
+    12,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14,
+      4,
+      16,
+      16
+     ],
+     "texture": "#bearing_side"
+    },
+    "east": {
+     "uv": [
+      0,
+      4,
+      16,
+      16
+     ],
+     "texture": "#bearing_side"
+    },
+    "south": {
+     "uv": [
+      0,
+      4,
+      2,
+      16
+     ],
+     "texture": "#bearing_side"
+    },
+    "west": {
+     "uv": [
+      0,
+      4,
+      16,
+      16
+     ],
+     "texture": "#bearing_side"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      2,
+      16
+     ],
+     "texture": "#gearbox"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      2,
+      16
+     ],
+     "texture": "#gearbox"
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    0,
+    0
+   ],
+   "to": [
     16,
-    16,
-    2
+    12,
+    16
    ],
    "faces": {
     "north": {
      "uv": [
       0,
-      0,
-      16,
+      4,
+      2,
       16
      ],
-     "texture": "#side"
+     "texture": "#bearing_side"
     },
     "east": {
      "uv": [
-      14,
       0,
+      4,
       16,
       16
      ],
-     "texture": "#side"
+     "texture": "#bearing_side"
     },
     "south": {
      "uv": [
-      0,
-      0,
+      14,
+      4,
       16,
       16
      ],
-     "texture": "#side"
+     "texture": "#bearing_side"
     },
     "west": {
      "uv": [
       0,
-      0,
-      2,
+      4,
+      16,
       16
      ],
-     "texture": "#side"
+     "texture": "#bearing_side"
     },
     "up": {
      "uv": [
-      0,
+      14,
       0,
       16,
+      16
+     ],
+     "texture": "#gearbox"
+    },
+    "down": {
+     "uv": [
+      14,
+      0,
+      16,
+      16
+     ],
+     "texture": "#gearbox"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    0
+   ],
+   "to": [
+    14,
+    12,
+    2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2,
+      4,
+      14,
+      16
+     ],
+     "texture": "#bearing_side"
+    },
+    "south": {
+     "uv": [
+      2,
+      4,
+      14,
+      16
+     ],
+     "texture": "#bearing_side"
+    },
+    "up": {
+     "uv": [
+      2,
+      0,
+      14,
       2
      ],
-     "texture": "#head"
+     "texture": "#gearbox"
     },
     "down": {
      "uv": [
-      0,
+      2,
       14,
-      16,
+      14,
       16
      ],
      "texture": "#gearbox"
@@ -76,49 +196,49 @@
   },
   {
    "from": [
-    0,
-    0,
-    2
-   ],
-   "to": [
     2,
-    16,
+    0,
     14
    ],
+   "to": [
+    14,
+    12,
+    16
+   ],
    "faces": {
-    "east": {
+    "north": {
      "uv": [
       2,
-      0,
+      4,
       14,
       16
      ],
-     "texture": "#side"
+     "texture": "#bearing_side"
     },
-    "west": {
+    "south": {
      "uv": [
       2,
-      0,
+      4,
       14,
       16
      ],
-     "texture": "#side"
+     "texture": "#bearing_side"
     },
     "up": {
      "uv": [
-      0,
       2,
-      2,
-      14
+      14,
+      14,
+      16
      ],
-     "texture": "#head"
+     "texture": "#gearbox"
     },
     "down": {
      "uv": [
+      2,
       0,
-      2,
-      2,
-      14
+      14,
+      2
      ],
      "texture": "#gearbox"
     }
@@ -127,23 +247,14 @@
   {
    "from": [
     2,
-    2,
+    0.95,
     2
    ],
    "to": [
     14,
-    16,
+    12,
     14
    ],
-   "rotation": {
-    "angle": 0,
-    "axis": "y",
-    "origin": [
-     0,
-     2,
-     0
-    ]
-   },
    "faces": {
     "up": {
      "uv": [
@@ -152,7 +263,7 @@
       14,
       14
      ],
-     "texture": "#head"
+     "texture": "#gearbox"
     },
     "down": {
      "uv": [
@@ -167,59 +278,9 @@
   },
   {
    "from": [
-    14,
     0,
-    2
-   ],
-   "to": [
-    16,
-    16,
-    14
-   ],
-   "faces": {
-    "east": {
-     "uv": [
-      2,
-      0,
-      14,
-      16
-     ],
-     "texture": "#side"
-    },
-    "west": {
-     "uv": [
-      2,
-      0,
-      14,
-      16
-     ],
-     "texture": "#side"
-    },
-    "up": {
-     "uv": [
-      14,
-      2,
-      16,
-      14
-     ],
-     "texture": "#head"
-    },
-    "down": {
-     "uv": [
-      14,
-      2,
-      16,
-      14
-     ],
-     "texture": "#gearbox"
-    }
-   }
-  },
-  {
-   "from": [
-    0,
-    0,
-    14
+    12,
+    0
    ],
    "to": [
     16,
@@ -232,7 +293,7 @@
       0,
       0,
       16,
-      16
+      4
      ],
      "texture": "#side"
     },
@@ -240,8 +301,8 @@
      "uv": [
       0,
       0,
-      2,
-      16
+      16,
+      4
      ],
      "texture": "#side"
     },
@@ -250,36 +311,36 @@
       0,
       0,
       16,
-      16
+      4
      ],
      "texture": "#side"
     },
     "west": {
      "uv": [
-      14,
+      0,
       0,
       16,
-      16
+      4
      ],
      "texture": "#side"
     },
     "up": {
      "uv": [
       0,
-      14,
+      0,
       16,
       16
      ],
-     "texture": "#head"
+     "texture": "#bearing_top"
     },
     "down": {
      "uv": [
       0,
       0,
       16,
-      2
+      16
      ],
-     "texture": "#gearbox"
+     "texture": "#bearing_top"
     }
    }
   }

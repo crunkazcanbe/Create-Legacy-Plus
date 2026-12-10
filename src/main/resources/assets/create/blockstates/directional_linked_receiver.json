@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:aeronautics/directional_linked_receiver"
+    },
+    "facing=down": {
+      "model": "create:aeronautics/directional_linked_receiver",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:aeronautics/directional_linked_receiver",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "create:aeronautics/directional_linked_receiver",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:aeronautics/directional_linked_receiver",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:aeronautics/directional_linked_receiver",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

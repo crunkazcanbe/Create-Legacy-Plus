@@ -1,0 +1,102 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "create:block/loconautics/headlight_body",
+    "t0": "create:block/loconautics/headlight_lens",
+    "t1": "create:block/loconautics/headlight_body",
+    "t2": "create:block/loconautics/rod"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        1,
+        8
+      ],
+      "to": [
+        15,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t0",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#t1"
+        },
+        "south": {
+          "texture": "#t1"
+        },
+        "west": {
+          "texture": "#t1"
+        },
+        "up": {
+          "texture": "#t1"
+        },
+        "down": {
+          "texture": "#t1"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        0.5,
+        7.5
+      ],
+      "to": [
+        15.5,
+        1.5,
+        9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#t2"
+        },
+        "down": {
+          "texture": "#t2"
+        },
+        "east": {
+          "texture": "#t2"
+        },
+        "west": {
+          "texture": "#t2"
+        },
+        "north": {
+          "texture": "#t2"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        14.5,
+        7.5
+      ],
+      "to": [
+        15.5,
+        15.5,
+        9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#t2"
+        },
+        "down": {
+          "texture": "#t2"
+        },
+        "east": {
+          "texture": "#t2"
+        },
+        "west": {
+          "texture": "#t2"
+        },
+        "north": {
+          "texture": "#t2"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "al_cowl": "createaerodyne:blocks/al_cowl",
+  "particle": "createaerodyne:blocks/al_cowl"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    16.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16.0,
+      16.0
+     ],
+     "texture": "#al_cowl"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16.0,
+      16.0
+     ],
+     "texture": "#al_cowl"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16.0,
+      16.0
+     ],
+     "texture": "#al_cowl"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16.0,
+      16.0
+     ],
+     "texture": "#al_cowl"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16.0,
+      16.0
+     ],
+     "texture": "#al_cowl"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16.0,
+      16.0
+     ],
+     "texture": "#al_cowl"
+    }
+   }
+  }
+ ]
+}

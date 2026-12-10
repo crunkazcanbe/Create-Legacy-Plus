@@ -1,9 +1,60 @@
 {
-  "forge_marker": 1,
-  "defaults": { "model": "bedrock" },
-  "variants": {
-    "facing": { "down": {}, "up": {}, "north": {}, "south": {}, "east": {}, "west": {} },
-    "powered": { "true": {}, "false": {} },
-    "inventory": [{}]
+ "variants": {
+  "facing=up,powered=false": {
+   "model": "create:redstone_link/receiver",
+   "y": 180
+  },
+  "facing=up,powered=true": {
+   "model": "create:redstone_link/receiver_powered",
+   "y": 180
+  },
+  "facing=down,powered=false": {
+   "model": "create:redstone_link/receiver",
+   "x": 180,
+   "y": 180
+  },
+  "facing=down,powered=true": {
+   "model": "create:redstone_link/receiver_powered",
+   "x": 180,
+   "y": 180
+  },
+  "facing=north,powered=false": {
+   "model": "create:redstone_link/receiver_vertical",
+   "x": 270,
+   "y": 180
+  },
+  "facing=north,powered=true": {
+   "model": "create:redstone_link/receiver_vertical_powered",
+   "x": 270,
+   "y": 180
+  },
+  "facing=south,powered=false": {
+   "model": "create:redstone_link/receiver_vertical",
+   "x": 270
+  },
+  "facing=south,powered=true": {
+   "model": "create:redstone_link/receiver_vertical_powered",
+   "x": 270
+  },
+  "facing=east,powered=false": {
+   "model": "create:redstone_link/receiver_vertical",
+   "x": 270,
+   "y": 270
+  },
+  "facing=east,powered=true": {
+   "model": "create:redstone_link/receiver_vertical_powered",
+   "x": 270,
+   "y": 270
+  },
+  "facing=west,powered=false": {
+   "model": "create:redstone_link/receiver_vertical",
+   "x": 270,
+   "y": 90
+  },
+  "facing=west,powered=true": {
+   "model": "create:redstone_link/receiver_vertical_powered",
+   "x": 270,
+   "y": 90
   }
+ }
 }

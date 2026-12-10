@@ -38,7 +38,13 @@ import java.util.List;
 @net.minecraftforge.fml.common.Optional.Interface(iface = "li.cil.oc.api.network.SimpleComponent", modid = "opencomputers")
 public class EngineTE extends LPTileBase implements ITickable, AdTiles.Status, li.cil.oc.api.network.SimpleComponent {
     public enum Kind {
-        TURBOJET(true, false, true), VECTOR(true, true, true), AFTERBURNER(true, false, true), ROCKET(false, true, false), BEAM(false, false, false);
+        TURBOJET(true, false, true), VECTOR(true, true, true), AFTERBURNER(true, false, true), ROCKET(false, true, false), BEAM(false, false, false),
+        /** 3x3x5 airliner turbofan (AirlinerTE) */
+        AIRLINER(true, false, true),
+        /** Create Propulsion ports (Prop*.java): they override update() but keep spool / thrustN / heat / ocThrottle so the
+         *  Gadgets & Gizmos bridge (AerodyneBridge, instanceof EngineTE) reads + throttles them like every other engine */
+        THRUSTER(false, false, false), CREATIVE_THRUSTER(false, false, false), ION_THRUSTER(false, false, false),
+        VECTOR_THRUSTER(false, true, false), SOLID_THRUSTER(false, false, false), RCS_THRUSTER(false, false, false);
         final boolean turbine, gimbal, reverser;
 
         Kind(boolean turbine, boolean gimbal, boolean reverser) {

@@ -99,7 +99,7 @@ public final class AeroClient {
     static final class Models {
         static void register() {
             for (Item i : AeroContent.ITEMS) {
-                if (i == Item.getItemFromBlock(AeroContent.ENVELOPE) || i == AeroContent.TIRE) continue;
+                if (i == Item.getItemFromBlock(AeroContent.ENVELOPE) || i == AeroContent.TIRE || i == Item.getItemFromBlock(AeroContent.DYED_SAIL)) continue;
                 CreateLegacy.proxy.setItemModel(i);
             }
             for (int m = 0; m < AeroParts.TIRE_NAMES.length; m++) CreateLegacy.proxy.setItemModel(AeroContent.TIRE, m, "tire_" + AeroParts.TIRE_NAMES[m]);
@@ -108,11 +108,18 @@ public final class AeroClient {
             net.minecraftforge.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(AeroJoints.HoneyGlueEntity.class, HoneyRenderer::new);
             Item env = Item.getItemFromBlock(AeroContent.ENVELOPE);
             for (EnumDyeColor c : EnumDyeColor.values()) CreateLegacy.proxy.setItemModel(env, c.getMetadata(), c.getName() + "_envelope");
+            Item sail = Item.getItemFromBlock(AeroContent.DYED_SAIL);
+            for (EnumDyeColor c : EnumDyeColor.values()) CreateLegacy.proxy.setItemModel(sail, c.getMetadata(), c.getName() + "_symmetric_sail");
             ClientRegistry.bindTileEntitySpecialRenderer(AeroBlocks.PropellerTE.class, new PropellerRenderer());
             ClientRegistry.bindTileEntitySpecialRenderer(AeroParts.WinchTE.class, new WinchRenderer());
             ClientRegistry.bindTileEntitySpecialRenderer(AeroParts.WheelTE.class, new WheelRenderer());
             ClientRegistry.bindTileEntitySpecialRenderer(AeroBlocks.HelmTE.class, new HelmRenderer());
             ClientRegistry.bindTileEntitySpecialRenderer(AeroParts.SensorTE.class, new PilotLinkRenderer());
+            AeroFinishClient.register();
+            ClientRegistry.bindTileEntitySpecialRenderer(AeroLinkage.HeadTE.class, new LinkRenderer<>());
+            ClientRegistry.bindTileEntitySpecialRenderer(AeroLinkage.JointTE.class, new LinkRenderer<>());
+            ClientRegistry.bindTileEntitySpecialRenderer(AeroLinkage.RegulatorTE.class, new RegulatorRenderer());
+            ClientRegistry.bindTileEntitySpecialRenderer(AeroLinkage.ConverterTE.class, new ConverterRenderer());
         }
     }
 
@@ -511,6 +518,150 @@ public final class AeroClient {
                 }
             }
             if (!add.isEmpty() || !gone.isEmpty()) mc.renderGlobal.updateTileEntities(gone, add);
+        }
+    }
+
+    /**
+     * Transmission & Linkage: the rod between two linked heads, built like upstream's renderers (HydraulicConnectionHead-
+     * / UniversalJointRenderer): every piece is anchored at the heads' block CENTRES (the pivot inside each head's socket),
+     * so it reaches into both heads at any length or angle.
+     * Pneumatic: a hinge sleeve in each head, the fixed cylinder (scaled 0.85) leaving this head and the thin piston core
+     * stretched centre to centre. Joint: a sleeve in each head (lugs turned onto that head's spinning yoke), the thin core
+     * stretched between the sleeves and the fixed brass / andesite link in the middle, all spinning with the shaft.
+     */
+    @SideOnly(Side.CLIENT)
+    static final class LinkRenderer<T extends TileEntity & AeroLinkage.Linked> extends net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer<T> {
+        private static final double CORE_LEN = 24 / 16.0, ROD_SCALE = 0.85, ROD_OFFSET = 0.125, SLEEVE_LEN = 4 / 16.0;
+
+        @Override
+        public boolean isGlobalRenderer(T te) { return true; }
+
+        @Override
+        public void render(T te, double x, double y, double z, float pt, int destroy, float alpha) {
+            if (te instanceof AeroLinkage.JointTE) JOINT_SHAFT.render((AeroLinkage.JointTE) te, x, y, z, pt, destroy, alpha);
+            AeroLinkage.Linked o = AeroLinkage.live(te.getWorld(), te.partner());
+            if (o == null || te.self().compareTo(o.self()) > 0) return;                  // one end draws it
+            World w = te.getWorld();
+            BlockPos p = te.getPos();
+            PhysicsObject sa = AeroContent.ship(w, p), sb = AeroContent.ship(w, o.pos());
+            Vector3d a = centre(p), b = toOwnSpace(centre(o.pos()), sa, sb, false);
+            Vector3d d = new Vector3d(b).sub(a);
+            double len = d.length();
+            if (len < 1e-3) return;
+            d.div(len);
+            int rod = te.rod();
+            GlStateManager.pushMatrix();
+            GlStateManager.translate(x - p.getX(), y - p.getY(), z - p.getZ());        // world-local block coords from here
+            if (rod == AeroLinkage.ROD_PNEUMATIC || rod == AeroLinkage.ROD_CREATIVE) {
+                piece(AeroContent.TL_ROD_SLEEVE, te, a, d, 0, 1);
+                piece(AeroContent.TL_ROD_SLEEVE, te, b, new Vector3d(d).negate(), 0, 1);
+                piece(rod == AeroLinkage.ROD_CREATIVE ? AeroContent.TL_CREATIVE_ROD : AeroContent.TL_ROD, te,
+                        new Vector3d(d).mul(ROD_OFFSET).add(a), d, 0, ROD_SCALE);
+                piece(AeroContent.TL_THIN_CORE, te, a, d, 0, len / CORE_LEN);
+            } else {
+                AeroLinkage.JointTE j = (AeroLinkage.JointTE) te, jo = (AeroLinkage.JointTE) o;
+                float spin = JOINT_SHAFT.angle(j, pt);
+                EnumFacing fa = j.getState().getValue(BlockKineticDirectionalBase.FACING);
+                // the spin is about the head's facing; seen along the rod it may run the other way
+                float coreSpin = axisVec(fa.getAxis()).dot(d) >= 0 ? spin : -spin;
+                piece(AeroContent.TL_JOINT_SLEEVE, te, a, d, roll(d, yokeRef(j, pt), 0), 1);
+                Vector3d nd = new Vector3d(d).negate();
+                piece(AeroContent.TL_JOINT_SLEEVE, te, b, nd, roll(nd, toOwnSpace(yokeRef(jo, pt), sa, sb, true), 0), 1);
+                double core = len - 2 * SLEEVE_LEN;
+                if (core > 0) piece(AeroContent.TL_THIN_CORE, te, new Vector3d(d).mul(SLEEVE_LEN).add(a), d, coreSpin, core / CORE_LEN);
+                piece(rod == AeroLinkage.ROD_ANDESITE ? AeroContent.TL_ANDESITE_LINK : AeroContent.TL_JOINT_LINK, te,
+                        new Vector3d(d).mul(len / 2 - CORE_LEN / 2).add(a), d, coreSpin, 1);
+            }
+            GlStateManager.popMatrix();
+        }
+
+        private static Vector3d centre(BlockPos p) { return new Vector3d(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5); }
+
+        private static Vector3d axisVec(EnumFacing.Axis ax) { return new Vector3d(ax == EnumFacing.Axis.X ? 1 : 0, ax == EnumFacing.Axis.Y ? 1 : 0, ax == EnumFacing.Axis.Z ? 1 : 0); }
+
+        /** the partner's point / direction (in its own ship space) into this head's ship space */
+        private static Vector3d toOwnSpace(Vector3d v, @javax.annotation.Nullable PhysicsObject sa, @javax.annotation.Nullable PhysicsObject sb, boolean dir) {
+            if (sb != null) {
+                if (dir) sb.getShipTransformationManager().getRenderTransform().transformDirection(v, TransformType.SUBSPACE_TO_GLOBAL);
+                else sb.getShipTransformationManager().getRenderTransform().transformPosition(v, TransformType.SUBSPACE_TO_GLOBAL);
+            }
+            if (sa != null) {
+                if (dir) sa.getShipTransformationManager().getRenderTransform().transformDirection(v, TransformType.GLOBAL_TO_SUBSPACE);
+                else sa.getShipTransformationManager().getRenderTransform().transformPosition(v, TransformType.GLOBAL_TO_SUBSPACE);
+            }
+            return v;
+        }
+
+        /** the yoke's prong axis: the model's +X through the blockstate's y-turn, then spun with the shaft */
+        private static Vector3d yokeRef(AeroLinkage.JointTE j, float pt) {
+            EnumFacing f = j.getState().getValue(BlockKineticDirectionalBase.FACING);
+            Vector3d r = f == EnumFacing.EAST ? new Vector3d(0, 0, 1) : f == EnumFacing.SOUTH ? new Vector3d(-1, 0, 0)
+                    : f == EnumFacing.WEST ? new Vector3d(0, 0, -1) : new Vector3d(1, 0, 0);
+            new org.joml.Quaterniond().rotateAxis(Math.toRadians(JOINT_SHAFT.angle(j, pt)), axisVec(f.getAxis())).transform(r);
+            return r;
+        }
+
+        /** roll (degrees about the rod) that turns the sleeve's +X lugs onto ref, after +Y was turned onto d */
+        private static float roll(Vector3d d, Vector3d ref, float fallback) {
+            Vector3d cur = align(d).transform(new Vector3d(1, 0, 0));
+            Vector3d t = new Vector3d(ref).sub(new Vector3d(d).mul(ref.dot(d)));
+            cur.sub(new Vector3d(d).mul(cur.dot(d)));
+            if (t.lengthSquared() < 1e-6 || cur.lengthSquared() < 1e-6) return fallback;
+            t.normalize(); cur.normalize();
+            return (float) Math.toDegrees(Math.atan2(new Vector3d(cur).cross(t).dot(d), cur.dot(t)));
+        }
+
+        private static org.joml.Quaterniond align(Vector3d d) { return new org.joml.Quaterniond().rotationTo(0, 1, 0, d.x, d.y, d.z); }
+
+        /** one model piece: its origin at `at`, +Y turned onto d, rolled about d, stretched along d */
+        private static void piece(net.minecraft.block.Block part, TileEntity te, Vector3d at, Vector3d d, float rollDeg, double scaleY) {
+            org.joml.Quaterniond q = align(d);
+            double ang = 2 * Math.acos(Math.max(-1, Math.min(1, q.w))), s = Math.sqrt(Math.max(0, 1 - q.w * q.w));
+            GlStateManager.pushMatrix();
+            GlStateManager.translate(at.x, at.y, at.z);
+            if (s > 1e-6) GlStateManager.rotate((float) Math.toDegrees(ang), (float) (q.x / s), (float) (q.y / s), (float) (q.z / s));
+            if (rollDeg != 0) GlStateManager.rotate(rollDeg, 0, 1, 0);
+            GlStateManager.scale(1, scaleY, 1);
+            drawPart(part.getDefaultState(), te);
+            GlStateManager.popMatrix();
+        }
+    }
+
+    @SideOnly(Side.CLIENT)
+    static final class JointShaft extends TESRKineticBase<AeroLinkage.JointTE> {
+        @Override
+        protected void render(AeroLinkage.JointTE te, float pt, float alpha) {
+            IBlockState s = te.getState();
+            if (!(s.getBlock() instanceof AeroLinkage.JointHead)) return;
+            EnumFacing f = s.getValue(BlockKineticDirectionalBase.FACING);
+            this.spinHalfShaft(te, te.getSpeed(), f.getOpposite(), pt);
+            // upstream's spinning brass yoke on the head's front: the joint sleeve sits in its prongs at the block centre
+            IBlockState yoke = AeroContent.TL_JOINT_YOKE.getDefaultState().withProperty(BlockKineticDirectionalBase.FACING, f);
+            this.rotateModel(this.angle(te, pt), f.getAxis(), this.mc.getBlockRendererDispatcher().getModelForState(yoke), yoke, 1.0F);
+        }
+
+        float angle(AeroLinkage.JointTE te, float pt) { return this.calculateAngle(te, te.getState().getValue(BlockKineticDirectionalBase.FACING).getAxis(), pt, te.getSpeed()); }
+    }
+
+    static final JointShaft JOINT_SHAFT = new JointShaft();
+
+    @SideOnly(Side.CLIENT)
+    static final class RegulatorRenderer extends TESRKineticBase<AeroLinkage.RegulatorTE> {
+        @Override
+        protected void render(AeroLinkage.RegulatorTE te, float pt, float alpha) {
+            IBlockState s = te.getState();
+            if (!(s.getBlock() instanceof AeroLinkage.Regulator)) return;
+            this.spinShaft(te, pt, ((AeroLinkage.Regulator) s.getBlock()).getRotationAxis(s));
+        }
+    }
+
+    @SideOnly(Side.CLIENT)
+    static final class ConverterRenderer extends TESRKineticBase<AeroLinkage.ConverterTE> {
+        @Override
+        protected void render(AeroLinkage.ConverterTE te, float pt, float alpha) {
+            IBlockState s = te.getState();
+            if (!(s.getBlock() instanceof AeroLinkage.Converter)) return;
+            this.spinHalfShaft(te, te.getSpeed(), s.getValue(BlockKineticDirectionalBase.FACING), pt);
         }
     }
 }

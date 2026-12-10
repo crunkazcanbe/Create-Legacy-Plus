@@ -1,0 +1,8 @@
+{
+  "parent": "block/lever",
+  "textures": {
+    "particle": "create:block/loconautics/boiler_end",
+    "base": "create:block/loconautics/boiler_end",
+    "lever": "create:block/loconautics/gauge_lever"
+  }
+}

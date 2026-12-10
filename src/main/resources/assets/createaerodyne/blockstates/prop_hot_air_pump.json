@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "createaerodyne:propulsion/hot_air_pump_full"
+  },
+  "lit=true": {
+   "model": "createaerodyne:propulsion/hot_air_pump_full"
+  }
+ }
+}

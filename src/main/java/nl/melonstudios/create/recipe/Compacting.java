@@ -29,12 +29,14 @@ public final class Compacting {
         public final List<ItemStack> items = new ArrayList<>();      // each needs its count (meta WILDCARD ok)
         @Nullable public FluidStack fluid;
         public final ItemStack out;
-        Recipe(ItemStack out) { this.out = out; }
-        Recipe in(ItemStack s) { this.items.add(s); return this; }
-        Recipe fluid(String name, int mb) { this.fluid = FluidRegistry.getFluidStack(name, mb); return this; }
+        public Recipe(ItemStack out) { this.out = out; }
+        public Recipe in(ItemStack s) { this.items.add(s); return this; }
+        public Recipe fluid(String name, int mb) { this.fluid = FluidRegistry.getFluidStack(name, mb); return this; }
     }
 
     private static List<Recipe> table;
+    /** add-on recipes (Loconautics cerisene block), added before the first lookup */
+    public static final List<Recipe> EXTRA = new ArrayList<>();
 
     /** Create's compacting list + auto-compacting from the crafting table (built on first use, after all mods load) */
     public static List<Recipe> all() {
@@ -48,6 +50,7 @@ public final class Compacting {
         t.add(new Recipe(new ItemStack(Blocks.ICE)).in(new ItemStack(Blocks.SNOW, 9)));
         net.minecraft.item.Item bar = net.minecraft.item.Item.REGISTRY.getObject(new net.minecraft.util.ResourceLocation("create", "bar_of_chocolate"));
         if (bar != null) t.add(new Recipe(new ItemStack(bar)).fluid("chocolate", 250));
+        t.addAll(EXTRA);
         t.removeIf(r -> r.fluid == null && r.items.isEmpty());
         for (IRecipe r : CraftingManager.REGISTRY) {                     // auto-compacting
             List<Ingredient> ing = r.getIngredients();
@@ -110,7 +113,7 @@ public final class Compacting {
             }
             b.inventory.removeIf(ItemStack::isEmpty);
         }
-        b.tryInsertItem(r.out.copy());
+        b.addOutput(r.out.copy());
         b.sync();
         return true;
     }

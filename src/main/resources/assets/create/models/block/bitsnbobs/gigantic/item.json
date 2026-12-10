@@ -3,7 +3,7 @@
   "textures": {
     "planks": "minecraft:blocks/planks_spruce",
     "disc": "create:block/flanged_cogwheel_top",
-    "shaft": "create:block/shaft",
+    "shaft": "create:block/axis",
     "particle": "minecraft:blocks/planks_spruce"
   },
   "display": {

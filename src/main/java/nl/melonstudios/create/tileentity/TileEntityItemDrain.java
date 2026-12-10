@@ -39,6 +39,12 @@ public class TileEntityItemDrain extends TileEntityOptimizedBase implements ITop
 
     @Override
     public void tick() {
+        if (this.world.isRemote && !this.draining.isEmpty() && this.roll >= 20 && this.roll <= 40 && this.world.rand.nextInt(2) == 0) {
+            // Create FluidFX: the item's fluid splashes into the drain while it empties
+            FluidStack fs = net.minecraftforge.fluids.FluidUtil.getFluidContained(this.draining);
+            if (fs == null) fs = this.tank.getFluid();
+            if (fs != null) nl.melonstudios.create.client.FluidFX.splash(new net.minecraft.util.math.Vec3d(this.pos.getX() + 0.5, this.pos.getY() + 0.85, this.pos.getZ() + 0.5), fs, 1);
+        }
         if (!this.draining.isEmpty()) {
             this.markDirty();
             if (this.roll == 30) {

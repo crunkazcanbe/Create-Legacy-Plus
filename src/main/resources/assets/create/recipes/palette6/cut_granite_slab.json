@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:palette_cut",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "create:cut_granite_slab",
+    "count": 6
+  }
+}

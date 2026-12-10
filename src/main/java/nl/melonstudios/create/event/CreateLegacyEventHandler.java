@@ -90,6 +90,9 @@ public class CreateLegacyEventHandler {
         event.getRegistry().register(EntityEntryBuilder.create().entity(EntityGlue.class)
                 .factory(EntityGlue::new).id("create:glue", 0).name("create.glue")
                 .tracker(64, 10, false).build());
+        event.getRegistry().register(EntityEntryBuilder.create().entity(nl.melonstudios.create.entity.EntityGlueBox.class)
+                .factory(nl.melonstudios.create.entity.EntityGlueBox::new).id("create:glue_box", 71).name("create.glue_box")
+                .tracker(128, 20, false).build());
         event.getRegistry().register(EntityEntryBuilder.create().entity(EntityPouf.class)
                 .factory(EntityPouf::new).id("create:pouf", 1).name("create.pouf")
                 .tracker(256, 1, false).build());
@@ -127,6 +130,10 @@ public class CreateLegacyEventHandler {
         if ("textures".equals(map.getBasePath())) {
             CreateLegacy.logger.info("Adding fluid textures to texture atlas");
             map.registerSprite(new ResourceLocation("create:fluid/milk_still"));
+            for (String c : new String[]{"andesite", "brass"}) {   // encased belts draw the casing CT sheets themselves
+                map.registerSprite(new ResourceLocation("create:block/casing/casing_" + c));
+                map.registerSprite(new ResourceLocation("create:block/casing/casing_" + c + "_ctm"));
+            }
             map.registerSprite(new ResourceLocation("create:fluid/milk_flowing"));
             map.registerSprite(new ResourceLocation("create:fluid/chocolate_still"));
             map.registerSprite(new ResourceLocation("create:fluid/chocolate_flowing"));
@@ -138,6 +145,7 @@ public class CreateLegacyEventHandler {
             map.registerSprite(new ResourceLocation("create:fluid/potion_flowing"));
             CreateLegacy.logger.info("Adding scrolling belt textures to texture atlas");
             map.registerSprite(new ResourceLocation("create:block/belt_scroll"));
+            nl.melonstudios.create.util.ParticleAirFlow.SOUL_FLAME = map.registerSprite(new ResourceLocation("create:particle/soul_flame"));   // fan haunting
             for (int i = 0; i < 16; i++)       // Create's soul flame (Haunted Bell)
                 nl.melonstudios.create.util.ParticleSoul.FRAMES[i] = map.registerSprite(new ResourceLocation("create:particle/soul_sprite_anim_" + (i + 1)));
             for (EnumDyeColor color : EnumDyeColor.values()) {
@@ -191,17 +199,16 @@ public class CreateLegacyEventHandler {
     @SubscribeEvent
     public static void registerStressValues(RegisterStressValuesEvent event) {
         event.registerCapacity(BlockInit.HAND_CRANK, 8.0F);
-        event.registerCapacity(BlockInit.WATER_WHEEL, 16.0F);
-        event.registerCapacity(BlockInit.LARGE_WATER_WHEEL, 64.0F);
+        event.registerCapacity(BlockInit.WATER_WHEEL, 32.0F);
+        event.registerCapacity(BlockInit.LARGE_WATER_WHEEL, 128.0F);
         event.registerCapacity(BlockInit.FURNACE_ENGINE, 64.0F);
-        event.registerCapacity(BlockInit.CREATIVE_MOTOR, 65536.0F);
+        event.registerCapacity(BlockInit.CREATIVE_MOTOR, 16384.0F);
         event.registerCapacity(BlockInit.BEARING_WINDMILL, 512.0F);
         event.registerStress(BlockInit.TURNTABLE, 4.0F);
         event.registerStress(BlockInit.BEARING, 4.0F);
         event.registerStress(BlockInit.CLOCKWORK_BEARING, 4.0F);
         event.registerStress(BlockInit.HOSE_PULLEY, 4.0F);
-        event.registerStress(BlockInit.CUCKOO_CLOCK, 1.0F);
-        event.registerStress(BlockInit.MECHANICAL_PISTON, 4.0F);
+                event.registerStress(BlockInit.MECHANICAL_PISTON, 4.0F);
         event.registerStress(BlockInit.MECHANICAL_PISTON_EXTENDED, 4.0F);
         event.registerStress(BlockInit.MECHANICAL_PISTON_STICKY, 4.0F);
         event.registerStress(BlockInit.MECHANICAL_PISTON_STICKY_EXTENDED, 4.0F);
@@ -214,10 +221,10 @@ public class CreateLegacyEventHandler {
         event.registerStress(BlockInit.MECHANICAL_PUMP, 4.0F);
         event.registerStress(BlockInit.CHAIN_CONVEYOR, 1.0F);
         event.registerStress(BlockInit.WEIGHTED_EJECTOR, 2.0F);
-        event.registerStress(BlockInit.ROTATION_SPEED_CONTROLLER, 1.0F);
-        event.registerStress(BlockInit.SAW, 4.0F);
+                event.registerStress(BlockInit.SAW, 4.0F);
         event.registerStress(BlockInit.DEPLOYER, 4.0F);
         event.registerStress(BlockInit.MILLSTONE, 4.0F);
+        event.registerStress(BlockInit.CRAFTER, 2.0F);   // Create: mechanical crafter impact 2
     }
 
     /**

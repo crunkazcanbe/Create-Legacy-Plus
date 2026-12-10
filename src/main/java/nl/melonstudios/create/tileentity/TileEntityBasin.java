@@ -106,11 +106,65 @@ public class TileEntityBasin extends TileEntityOptimizedBase implements ITileEnt
         this.itemRotationOld = this.itemRotation;
         this.itemRotation += this.addedItemRotation;
         this.addedItemRotation = 0;
+        if (!this.flag() && this.world != null && !this.world.isRemote) this.pourOutputs();
     }
 
     @Override
     public void tickLazy() {
 
+    }
+
+    /** what recipes put in here and has not left yet - Create keeps a separate output inventory; the spout pours only these */
+    public final NonNullList<ItemStack> produced = NonNullList.create();
+
+    /** a recipe result: into the basin, remembered as output so the spout can pour it out */
+    public void addOutput(ItemStack out) {
+        if (out.isEmpty()) return;
+        ItemStack rest = this.tryInsertItem(out.copy());
+        int added = out.getCount() - rest.getCount();
+        if (added <= 0) return;
+        for (ItemStack p : this.produced)
+            if (ItemStack.areItemsEqual(p, out) && ItemStack.areItemStackTagsEqual(p, out)) { p.grow(added); return; }
+        ItemStack c = out.copy(); c.setCount(added); this.produced.add(c);
+    }
+
+    /**
+     * Create BasinBlockEntity spout: outputs pour sideways and down into the belt, depot, chute or inventory diagonally
+     * below a side of the basin (the block next to the heater). First side that takes it wins.
+     */
+    private void pourOutputs() {
+        if (this.produced.isEmpty() || this.world.getTotalWorldTime() % 8 != 0) return;
+        boolean changed = false;
+        for (java.util.Iterator<ItemStack> it = this.produced.iterator(); it.hasNext(); ) {
+            ItemStack want = it.next();
+            for (int i = 0; i < this.inventory.size() && !want.isEmpty(); i++) {
+                ItemStack have = this.inventory.get(i);
+                if (!(ItemStack.areItemsEqual(have, want) && ItemStack.areItemStackTagsEqual(have, want))) continue;
+                ItemStack give = have.copy(); give.setCount(Math.min(have.getCount(), want.getCount()));
+                ItemStack rest = this.pour(give);
+                int moved = give.getCount() - rest.getCount();
+                if (moved > 0) { have.shrink(moved); want.shrink(moved); changed = true; }
+            }
+            if (want.isEmpty()) it.remove();
+        }
+        if (changed) { this.optimizeInventory(); this.sync(); }
+    }
+
+    private ItemStack pour(ItemStack stack) {
+        for (EnumFacing side : EnumFacing.HORIZONTALS) {
+            BlockPos at = this.pos.down().offset(side);
+            net.minecraft.tileentity.TileEntity te = this.world.getTileEntity(at);
+            if (te == null || te instanceof TileEntityBasin) continue;
+            if (te instanceof ITopOpenInventory) {
+                ItemStack rest = ((ITopOpenInventory) te).tryInsertItem(stack.copy());
+                if (rest.getCount() < stack.getCount()) return rest;
+            } else if (te.hasCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, EnumFacing.UP)) {
+                net.minecraftforge.items.IItemHandler h = te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, EnumFacing.UP);
+                ItemStack rest = net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, stack.copy(), false);
+                if (rest.getCount() < stack.getCount()) return rest;
+            }
+        }
+        return stack;
     }
 
     private final BlockPos.MutableBlockPos heaterPos = new BlockPos.MutableBlockPos();
@@ -145,6 +199,11 @@ public class TileEntityBasin extends TileEntityOptimizedBase implements ITileEnt
             }
             nbt.setTag("Inventory", list);
         }
+        if (!this.produced.isEmpty()) {
+            NBTTagList out = new NBTTagList();
+            for (ItemStack stack : this.produced) out.appendTag(stack.writeToNBT(new NBTTagCompound()));
+            nbt.setTag("Produced", out);
+        }
 
         return nbt;
     }
@@ -152,6 +211,9 @@ public class TileEntityBasin extends TileEntityOptimizedBase implements ITileEnt
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
+        this.produced.clear();
+        NBTTagList out = nbt.getTagList("Produced", 10);
+        for (int i = 0; i < out.tagCount(); i++) this.produced.add(new ItemStack(out.getCompoundTagAt(i)));
 
         this.fluid.readFromNBT(nbt);
 
@@ -261,9 +323,11 @@ public class TileEntityBasin extends TileEntityOptimizedBase implements ITileEnt
             }
             if (stack.isEmpty()) return ItemStack.EMPTY;
         }
+        if (this.inventory.size() >= MAX_STACKS) return stack;   // Create: 9 input + 4 output slots; it used to grow without limit until the sync packet passed 2 MB and the game ran out of memory
         this.inventory.add(stack.splitStack(16));
         return stack;
     }
+    public static final int MAX_STACKS = 13;
 
     @Override
     public boolean isInsertionSlotEmpty(ItemStack stack) {
@@ -288,7 +352,7 @@ public class TileEntityBasin extends TileEntityOptimizedBase implements ITileEnt
         if (stack.isEmpty()) return ItemStack.EMPTY;
         ItemStack copy = stack.copy();
         if (slot == this.inventory.size()) {
-            if (this.mayInsertNewItem(copy)) {
+            if (this.inventory.size() < MAX_STACKS && this.mayInsertNewItem(copy)) {
                 if (simulate) {
                     copy.splitStack(this.getSlotLimit(slot));
                     return copy;
@@ -318,11 +382,18 @@ public class TileEntityBasin extends TileEntityOptimizedBase implements ITileEnt
     public ItemStack extractItem(int slot, int amount, boolean simulate) {
         if (amount == 0 || slot == this.inventory.size()) return ItemStack.EMPTY;
         ItemStack prev = this.inventory.get(slot);
+        ItemStack out = null;   // Create: automation only takes from the output inventory
+        for (ItemStack p : this.produced) if (ItemStack.areItemsEqual(p, prev) && ItemStack.areItemStackTagsEqual(p, prev)) out = p;
+        if (out == null || this.flag()) return ItemStack.EMPTY;
+        amount = Math.min(amount, out.getCount());
         if (simulate) {
             return prev.copy().splitStack(amount);
         }
         this.sync();
-        return prev.splitStack(amount);
+        ItemStack got = prev.splitStack(amount);
+        out.shrink(got.getCount());
+        if (out.isEmpty()) this.produced.remove(out);
+        return got;
     }
 
     @Override
@@ -341,7 +412,7 @@ public class TileEntityBasin extends TileEntityOptimizedBase implements ITileEnt
 
     public void dumpRecipeResults(MixingRecipe recipe) {
         for (ItemStack stack : recipe.itemOutputs) {
-            this.tryInsertItem(stack.copy());
+            this.addOutput(stack.copy());
         }
         for (FluidStack stack : recipe.fluidOutputs) {
             this.fluid.fill(stack, true);

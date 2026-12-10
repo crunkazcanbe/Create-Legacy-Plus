@@ -1,0 +1,37 @@
+{
+ "defaults": {
+  "model": "createaerodyne:propulsion/wing"
+ },
+ "variants": {
+  "axis": {
+   "y": {},
+   "z": {
+    "x": 90
+   },
+   "x": {
+    "x": 90,
+    "y": 90
+   }
+  },
+  "n": {
+   "true": {},
+   "false": {}
+  },
+  "s": {
+   "true": {},
+   "false": {}
+  },
+  "e": {
+   "true": {},
+   "false": {}
+  },
+  "w": {
+   "true": {},
+   "false": {}
+  },
+  "inventory": [
+   {}
+  ]
+ },
+ "forge_marker": 1
+}

@@ -2,10 +2,332 @@
  "multipart": [
   {
    "when": {
-    "joint": "true"
+    "down": "none",
+    "north": "none",
+    "south": "pipe|rim",
+    "up": "pipe|rim"
    },
    "apply": {
-    "model": "create:fluid_pipe/centre"
+    "model": "create:fluid_pipe/lu_x"
+   }
+  },
+  {
+   "when": {
+    "down": "none",
+    "north": "pipe|rim",
+    "south": "none",
+    "up": "pipe|rim"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/ru_x"
+   }
+  },
+  {
+   "when": {
+    "down": "pipe|rim",
+    "north": "none",
+    "south": "pipe|rim",
+    "up": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/ld_x"
+   }
+  },
+  {
+   "when": {
+    "down": "pipe|rim",
+    "north": "pipe|rim",
+    "south": "none",
+    "up": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/rd_x"
+   }
+  },
+  {
+   "when": {
+    "down": "pipe|rim",
+    "north": "none",
+    "south": "none",
+    "up": "pipe|rim"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/ud_x"
+   }
+  },
+  {
+   "when": {
+    "down": "none",
+    "north": "none",
+    "south": "none",
+    "up": "pipe|rim"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/u_x"
+   }
+  },
+  {
+   "when": {
+    "down": "pipe|rim",
+    "north": "none",
+    "south": "none",
+    "up": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/d_x"
+   }
+  },
+  {
+   "when": {
+    "down": "none",
+    "north": "pipe|rim",
+    "south": "pipe|rim",
+    "up": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/lr_x"
+   }
+  },
+  {
+   "when": {
+    "down": "none",
+    "north": "none",
+    "south": "pipe|rim",
+    "up": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/l_x"
+   }
+  },
+  {
+   "when": {
+    "down": "none",
+    "north": "pipe|rim",
+    "south": "none",
+    "up": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/r_x"
+   }
+  },
+  {
+   "when": {
+    "east": "pipe|rim",
+    "north": "none",
+    "south": "pipe|rim",
+    "west": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/lu_y"
+   }
+  },
+  {
+   "when": {
+    "east": "none",
+    "north": "none",
+    "south": "pipe|rim",
+    "west": "pipe|rim"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/ru_y"
+   }
+  },
+  {
+   "when": {
+    "east": "pipe|rim",
+    "north": "pipe|rim",
+    "south": "none",
+    "west": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/ld_y"
+   }
+  },
+  {
+   "when": {
+    "east": "none",
+    "north": "pipe|rim",
+    "south": "none",
+    "west": "pipe|rim"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/rd_y"
+   }
+  },
+  {
+   "when": {
+    "east": "none",
+    "north": "pipe|rim",
+    "south": "pipe|rim",
+    "west": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/ud_y"
+   }
+  },
+  {
+   "when": {
+    "east": "none",
+    "north": "none",
+    "south": "pipe|rim",
+    "west": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/u_y"
+   }
+  },
+  {
+   "when": {
+    "east": "none",
+    "north": "pipe|rim",
+    "south": "none",
+    "west": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/d_y"
+   }
+  },
+  {
+   "when": {
+    "east": "pipe|rim",
+    "north": "none",
+    "south": "none",
+    "west": "pipe|rim"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/lr_y"
+   }
+  },
+  {
+   "when": {
+    "east": "pipe|rim",
+    "north": "none",
+    "south": "none",
+    "west": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/l_y"
+   }
+  },
+  {
+   "when": {
+    "east": "none",
+    "north": "none",
+    "south": "none",
+    "west": "pipe|rim"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/r_y"
+   }
+  },
+  {
+   "when": {
+    "down": "none",
+    "east": "pipe|rim",
+    "up": "pipe|rim",
+    "west": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/lu_z"
+   }
+  },
+  {
+   "when": {
+    "down": "none",
+    "east": "none",
+    "up": "pipe|rim",
+    "west": "pipe|rim"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/ru_z"
+   }
+  },
+  {
+   "when": {
+    "down": "pipe|rim",
+    "east": "pipe|rim",
+    "up": "none",
+    "west": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/ld_z"
+   }
+  },
+  {
+   "when": {
+    "down": "pipe|rim",
+    "east": "none",
+    "up": "none",
+    "west": "pipe|rim"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/rd_z"
+   }
+  },
+  {
+   "when": {
+    "down": "pipe|rim",
+    "east": "none",
+    "up": "pipe|rim",
+    "west": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/ud_z"
+   }
+  },
+  {
+   "when": {
+    "down": "none",
+    "east": "none",
+    "up": "pipe|rim",
+    "west": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/u_z"
+   }
+  },
+  {
+   "when": {
+    "down": "pipe|rim",
+    "east": "none",
+    "up": "none",
+    "west": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/d_z"
+   }
+  },
+  {
+   "when": {
+    "down": "none",
+    "east": "pipe|rim",
+    "up": "none",
+    "west": "pipe|rim"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/lr_z"
+   }
+  },
+  {
+   "when": {
+    "down": "none",
+    "east": "pipe|rim",
+    "up": "none",
+    "west": "none"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/l_z"
+   }
+  },
+  {
+   "when": {
+    "down": "none",
+    "east": "none",
+    "up": "none",
+    "west": "pipe|rim"
+   },
+   "apply": {
+    "model": "create:fluid_pipe/r_z"
    }
   },
   {

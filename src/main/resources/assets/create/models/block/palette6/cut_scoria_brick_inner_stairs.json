@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "create:block/palette/cut_scoria_bricks",
+    "top": "create:block/palette/cut_scoria_bricks",
+    "side": "create:block/palette/cut_scoria_bricks"
+  }
+}

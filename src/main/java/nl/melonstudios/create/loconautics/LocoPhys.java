@@ -118,6 +118,8 @@ public final class LocoPhys {
     public static final PhysBogey.Block MOTOR_BOGEY = named(new PhysBogey.Block(true), "motor_bogey");
     public static final PhysDrive.Block BOGEY_DRIVE = named(new PhysDrive.Block(), "bogey_drive");
     public static final PhysTurntable.Block TURNTABLE = named(new PhysTurntable.Block(), "train_turntable");
+    public static final BoilerBogey.BogeyBlock BOILER_BOGEY = named(new BoilerBogey.BogeyBlock(false), "boiler_bogey");
+    public static final BoilerBogey.BogeyBlock BEARING_AXLE = named(new BoilerBogey.BogeyBlock(true), "bearing_axle");
     public static final Item RELOCATOR = new PhysParts.Relocator().setRegistryName("create", "creative_train_relocator")
             .setUnlocalizedName("create.creative_train_relocator").setCreativeTab(ItemInit.TAB_CREATE);
     static final List<Item> ITEMS = new ArrayList<>();
@@ -130,7 +132,8 @@ public final class LocoPhys {
     }
 
     static void registerBlocks(RegistryEvent.Register<Block> event) {
-        event.getRegistry().registerAll(PHYSICS_BOGEY, MOTOR_BOGEY, BOGEY_DRIVE, TURNTABLE);
+        event.getRegistry().registerAll(PHYSICS_BOGEY, MOTOR_BOGEY, BOGEY_DRIVE, TURNTABLE, BOILER_BOGEY, BEARING_AXLE);
+        GameRegistry.registerTileEntity(BoilerBogey.TE.class, new ResourceLocation("create", "loco_boiler_bogey"));
         GameRegistry.registerTileEntity(PhysBogey.TE.class, new ResourceLocation("create", "loco_physics_bogey"));
         GameRegistry.registerTileEntity(PhysDrive.TE.class, new ResourceLocation("create", "loco_bogey_drive"));
     }
@@ -141,10 +144,15 @@ public final class LocoPhys {
         ITEMS.add(new ItemBlock(BOGEY_DRIVE).setRegistryName(BOGEY_DRIVE.getRegistryName()));
         ITEMS.add(new ItemBlock(TURNTABLE).setRegistryName(TURNTABLE.getRegistryName()));
         ITEMS.add(RELOCATOR);
+        ITEMS.add(new ItemBlock(BOILER_BOGEY).setRegistryName(BOILER_BOGEY.getRegistryName()));
+        ITEMS.add(new ItemBlock(BEARING_AXLE).setRegistryName(BEARING_AXLE.getRegistryName()));
+        ITEMS.add(new BoilerBogey.GaugeItem(BOILER_BOGEY, 1, "boiler_bogey_narrow"));
+        ITEMS.add(new BoilerBogey.GaugeItem(BOILER_BOGEY, 2, "boiler_bogey_wide"));
         for (Item i : ITEMS) event.getRegistry().register(i);
         BlockDictionary.registerOre("create:wrenchPickup", PHYSICS_BOGEY, true);
         BlockDictionary.registerOre("create:wrenchPickup", MOTOR_BOGEY, true);
         BlockDictionary.registerOre("create:wrenchPickup", BOGEY_DRIVE, true);
+        BlockDictionary.registerOre("create:wrenchPickup", BEARING_AXLE, true);
     }
 
     static Class<? extends TileEntity> controllerClass() { return PhysParts.ControllerTE.class; }
@@ -174,6 +182,33 @@ public final class LocoPhys {
     static PhysicsObject ship(World world, BlockPos pos) {
         Optional<PhysicsObject> o = ValkyrienUtils.getPhysoManagingBlock(world, pos);
         return o == null ? null : o.orElse(null);
+    }
+
+    /** world-space centre of a block that may sit on a ship (render = the client's interpolated transform) */
+    static net.minecraft.util.math.Vec3d toWorld(World w, BlockPos p, boolean render) {
+        PhysicsObject s = ship(w, p);
+        if (s == null) return new net.minecraft.util.math.Vec3d(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5);
+        org.valkyrienskies.mod.common.ships.ship_transform.ShipTransform t = render ? s.getShipTransformationManager().getRenderTransform()
+                : s.getShipTransformationManager().getCurrentTickTransform();
+        org.joml.Vector3d v = new org.joml.Vector3d(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5);
+        t.transformPosition(v, valkyrienwarfare.api.TransformType.SUBSPACE_TO_GLOBAL);
+        return new net.minecraft.util.math.Vec3d(v.x, v.y, v.z);
+    }
+
+    /** a block of this kind on a physics car close to a world position (Gondola Swivel finding its swivel after the car assembled) */
+    @Nullable
+    static BlockPos shipBlockNear(World w, net.minecraft.util.math.Vec3d p, net.minecraft.block.Block kind) {
+        for (PhysTrain t : TRAINS.values()) {
+            if (t.world != w || t.ship == null) continue;
+            org.valkyrienskies.mod.common.ships.ship_transform.ShipTransform st = t.ship.getShipTransformationManager().getCurrentTickTransform();
+            if (st == null) continue;
+            org.joml.Vector3d v = new org.joml.Vector3d(p.x, p.y, p.z);
+            st.transformPosition(v, valkyrienwarfare.api.TransformType.GLOBAL_TO_SUBSPACE);
+            BlockPos c = new BlockPos(v.x, v.y, v.z);
+            for (BlockPos q : BlockPos.getAllInBox(c.add(-1, -1, -1), c.add(1, 1, 1)))
+                if (w.getBlockState(q).getBlock() == kind) return q.toImmutable();
+        }
+        return null;
     }
 
     /** server: one PhysTrain per ship (= per car) */

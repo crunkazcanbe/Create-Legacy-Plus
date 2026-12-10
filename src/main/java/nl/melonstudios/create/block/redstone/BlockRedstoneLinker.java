@@ -133,6 +133,36 @@ public class BlockRedstoneLinker extends Block implements ITileEntityProvider, I
         }
     }
 
+    // Create's link shape: a 3px plate on the face it hangs from (was a full opaque cube with a bedrock model)
+    private static final net.minecraft.util.math.AxisAlignedBB[] SHAPES = {
+            new net.minecraft.util.math.AxisAlignedBB(2 / 16.0, 13 / 16.0, 2 / 16.0, 14 / 16.0, 1, 14 / 16.0),   // down
+            new net.minecraft.util.math.AxisAlignedBB(2 / 16.0, 0, 2 / 16.0, 14 / 16.0, 3 / 16.0, 14 / 16.0),     // up
+            new net.minecraft.util.math.AxisAlignedBB(2 / 16.0, 2 / 16.0, 13 / 16.0, 14 / 16.0, 14 / 16.0, 1),   // north
+            new net.minecraft.util.math.AxisAlignedBB(2 / 16.0, 2 / 16.0, 0, 14 / 16.0, 14 / 16.0, 3 / 16.0),     // south
+            new net.minecraft.util.math.AxisAlignedBB(13 / 16.0, 2 / 16.0, 2 / 16.0, 1, 14 / 16.0, 14 / 16.0),   // west
+            new net.minecraft.util.math.AxisAlignedBB(0, 2 / 16.0, 2 / 16.0, 3 / 16.0, 14 / 16.0, 14 / 16.0)      // east
+    };
+
+    @Override
+    public net.minecraft.util.math.AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos) {
+        return SHAPES[state.getValue(FACING).getIndex()];
+    }
+
+    @Override
+    public boolean isOpaqueCube(IBlockState state) { return false; }
+
+    @Override
+    public boolean isFullCube(IBlockState state) { return false; }
+
+    @Override
+    public net.minecraft.block.state.BlockFaceShape getBlockFaceShape(IBlockAccess world, IBlockState state, BlockPos pos, EnumFacing face) {
+        return net.minecraft.block.state.BlockFaceShape.UNDEFINED;
+    }
+
+    @Override
+    @net.minecraftforge.fml.relauncher.SideOnly(net.minecraftforge.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.BlockRenderLayer getBlockLayer() { return net.minecraft.util.BlockRenderLayer.CUTOUT; }
+
     @Override
     public boolean canPlaceBlockOnSide(World worldIn, BlockPos pos, EnumFacing side) {
         return this.canBlockStay(worldIn, pos, side);

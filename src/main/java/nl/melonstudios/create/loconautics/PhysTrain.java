@@ -75,6 +75,8 @@ final class PhysTrain implements LocoPhysInit.PhysView {
         volatile double load, ratio, along, lift, traction, radius = Double.MAX_VALUE;
         /** Bogey Drive on top (server -> physics): geared track speed in m/s (signed, along the car's ahead) and its effort cap */
         volatile double driveGear, driveEffort;
+        /** Boiler Bogey (server -> physics): share of motor effort the boiler's steam gives (pressure x wheel pairs x pool) */
+        volatile double steam = 1;
         @Nullable BlockPos drive;
         volatile boolean slip;
         double loadF, latF, overT, liftT;               // physics thread filters
@@ -385,8 +387,20 @@ final class PhysTrain implements LocoPhysInit.PhysView {
     private void drives() {
         for (Bogey b : this.bogeys) {
             double gear = 0, eff = 0;
-            if (b.drive != null) {
-                TileEntity te = this.world.getTileEntity(b.drive);
+            double steam = BoilerBogey.steam(this.world, b.pos, b.traction, this.throttle);
+            b.steam = steam < 0 ? 1 : 0;
+            if (steam >= 0) {
+                // Boiler Bogey (Loconautics BoilerBogeyBlockEntity#rawRpm): notch x 256 rpm x boiler pressure, held like a
+                // geared drive; pull = motor effort x pressure x wheel pairs (cut back when the boiler pool is overdrawn)
+                double ax = b.axis == EnumFacing.Axis.X ? Math.signum(this.aheadX) : Math.signum(this.aheadZ);
+                if (ax == 0) ax = 1;
+                double p = BoilerBogey.pressure(this.world, b.pos);
+                gear = 256.0 * p / 60.0 * LocoPhys.Cfg.driveMetresPerRev * ax * this.throttle;
+                eff = gear == 0 ? 0 : LocoPhys.Cfg.motorTractiveEffort * steam;
+            }
+            BlockPos shaft = b.drive != null ? b.drive : BoilerBogey.axleShaft(this.world, b.pos);
+            if (shaft != null && steam < 0) {
+                TileEntity te = this.world.getTileEntity(shaft);
                 if (te instanceof nl.melonstudios.create.tileentity.TileEntityKinetic) {
                     double rpm = ((nl.melonstudios.create.tileentity.TileEntityKinetic) te).getSpeed();
                     double ax = b.axis == EnumFacing.Axis.X ? Math.signum(this.aheadX) : Math.signum(this.aheadZ);
@@ -773,7 +787,7 @@ final class PhysTrain implements LocoPhysInit.PhysView {
             boolean slip = false;
             double sideA = tt[i].dot(ahead) >= 0 ? 1 : -1;
             if (b.motor && thr != 0) {
-                double f = Math.abs(thr) * Math.min(LocoPhys.Cfg.motorTractiveEffort, LocoPhys.Cfg.motorPower / Math.max(1.0, Math.abs(vt)));
+                double f = Math.abs(thr) * b.steam * Math.min(LocoPhys.Cfg.motorTractiveEffort, LocoPhys.Cfg.motorPower / Math.max(1.0, Math.abs(vt)));
                 double cap = LocoPhys.Cfg.adhesion * ld;
                 if (f > cap) { f = cap * 0.85; slip = true; }
                 drive = f * sideA * Math.signum(thr);

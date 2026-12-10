@@ -1,56 +1,52 @@
 {
-  "variants": {
-    "facing=up,rotated=false": {
-      "model": "create:deployer"
-    },
-    "facing=down,rotated=false": {
-      "model": "create:deployer",
-      "x": 180
-    },
-    "facing=north,rotated=false": {
-      "model": "create:deployer",
-      "x": 90
-    },
-    "facing=south,rotated=false": {
-      "model": "create:deployer",
-      "x": 90,
-      "y": 180
-    },
-    "facing=west,rotated=false": {
-      "model": "create:deployer",
-      "x": 90,
-      "y": 270
-    },
-    "facing=east,rotated=false": {
-      "model": "create:deployer",
-      "x": 90,
-      "y": 90
-    },
-    "facing=up,rotated=true": {
-      "model": "create:deployer_rotated"
-    },
-    "facing=down,rotated=true": {
-      "model": "create:deployer_rotated",
-      "x": 180
-    },
-    "facing=north,rotated=true": {
-      "model": "create:deployer_rotated",
-      "x": 90
-    },
-    "facing=south,rotated=true": {
-      "model": "create:deployer_rotated",
-      "x": 90,
-      "y": 180
-    },
-    "facing=west,rotated=true": {
-      "model": "create:deployer_rotated",
-      "x": 90,
-      "y": 270
-    },
-    "facing=east,rotated=true": {
-      "model": "create:deployer_rotated",
-      "x": 90,
-      "y": 90
-    }
+ "variants": {
+  "facing=up,rotated=false": {
+   "model": "create:deployer/horizontal",
+   "x": 90,
+   "y": 90
+  },
+  "facing=down,rotated=false": {
+   "model": "create:deployer/horizontal",
+   "x": 270,
+   "y": 90
+  },
+  "facing=north,rotated=false": {
+   "model": "create:deployer/vertical",
+   "y": 180
+  },
+  "facing=south,rotated=false": {
+   "model": "create:deployer/vertical"
+  },
+  "facing=west,rotated=false": {
+   "model": "create:deployer/horizontal",
+   "y": 90
+  },
+  "facing=east,rotated=false": {
+   "model": "create:deployer/horizontal",
+   "y": 270
+  },
+  "facing=up,rotated=true": {
+   "model": "create:deployer/horizontal",
+   "x": 90
+  },
+  "facing=down,rotated=true": {
+   "model": "create:deployer/horizontal",
+   "x": 270
+  },
+  "facing=north,rotated=true": {
+   "model": "create:deployer/horizontal",
+   "y": 180
+  },
+  "facing=south,rotated=true": {
+   "model": "create:deployer/horizontal"
+  },
+  "facing=west,rotated=true": {
+   "model": "create:deployer/vertical",
+   "y": 90
+  },
+  "facing=east,rotated=true": {
+   "model": "create:deployer/vertical",
+   "y": 270
   }
+ }
 }

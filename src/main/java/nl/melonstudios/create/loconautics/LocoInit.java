@@ -97,6 +97,8 @@ public final class LocoInit {
     @SubscribeEvent
     public static void registerBlocks(RegistryEvent.Register<Block> event) {
         for (Block b : BLOCKS) event.getRegistry().register(b);
+        for (Block b : LocoExtras.BLOCKS) event.getRegistry().register(b);   // boilerworks + the rest (12-09)
+        LocoExtras.registerTiles();
         te(LocoPhysInit.controllerClass(), "loco_analog_controller");   // VS present: the pilot-seat subclass (part 2)
         te(LocoBlocks.GaugeTE.class, "loco_gauge");
     }
@@ -106,6 +108,8 @@ public final class LocoInit {
     @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {
         for (Item i : ITEMS) event.getRegistry().register(i);
+        for (Item i : LocoExtras.ITEMS) event.getRegistry().register(i);
+        LocoExtras.registerOres();
         OreDictionary.registerOre("plateIndustrialIron", INDUSTRIAL_IRON_SHEET);
         OreDictionary.registerOre("boltedCasing", new ItemStack(BOLTED_CASING, 1, OreDictionary.WILDCARD_VALUE));
         OreDictionary.registerOre("boltedCasing", INDUSTRIAL_BOLTED_CASING);
@@ -119,6 +123,8 @@ public final class LocoInit {
     @SubscribeEvent
     public static void registerRecipes(RegistryEvent.Register<IRecipe> event) {
         for (Block b : BLOCKS) if (b != BOLTED_CASING && b != INDUSTRIAL_BOLTED_CASING && b != LEVER_MODEL) BlockDictionary.registerOre("create:wrenchPickup", b, true);
+        for (Block b : LocoExtras.BLOCKS) if (b != LocoExtras.STEAM_PART && b != LocoExtras.CERISENE_FLUID && b != LocoExtras.BALL) BlockDictionary.registerOre("create:wrenchPickup", b, true);
+        LocoRecipes.register();
         // industrial iron sheet (Loconautics: iron sheet -> fill with lava -> press -> press). We have no filling step
         // in sequenced assembly, so a deployer puts magma cream on instead of the 100 mB of lava.
         SequencedRecipes.instance.addRecipe("create:industrial_iron_sheet",

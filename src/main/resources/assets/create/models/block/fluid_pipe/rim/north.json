@@ -1,128 +1,81 @@
 {
+ "texture_size": [
+  32,
+  32
+ ],
  "textures": {
-  "u": "create:block/fluid_pipe_body_u",
-  "v": "create:block/fluid_pipe_body_v",
-  "j": "create:block/fluid_pipe_joint",
-  "f": "create:block/fluid_pipe_flange",
-  "e": "create:block/fluid_pipe_flange_edge",
-  "particle": "create:block/fluid_pipe_body_u"
+  "0": "create:block/pipes",
+  "particle": "create:block/pipes"
  },
  "elements": [
   {
    "from": [
-    2.5,
-    2.5,
+    3,
+    3,
     0
    ],
    "to": [
-    13.5,
-    13.5,
-    1.5
+    13,
+    13,
+    2
    ],
    "faces": {
     "north": {
      "uv": [
-      2.5,
-      2.5,
-      13.5,
-      13.5
+      11,
+      11,
+      16,
+      16
      ],
-     "texture": "#f"
+     "texture": "#0",
+     "cullface": "north"
+    },
+    "east": {
+     "uv": [
+      10.5,
+      11,
+      9.5,
+      16
+     ],
+     "texture": "#0"
     },
     "south": {
      "uv": [
-      2.5,
-      2.5,
-      13.5,
-      13.5
-     ],
-     "texture": "#f"
-    },
-    "east": {
-     "uv": [
-      14.5,
-      2.5,
+      11,
+      11,
       16,
-      13.5
-     ],
-     "texture": "#e"
-    },
-    "west": {
-     "uv": [
-      0,
-      2.5,
-      1.5,
-      13.5
-     ],
-     "texture": "#e"
-    },
-    "up": {
-     "uv": [
-      2.5,
-      0,
-      13.5,
-      1.5
-     ],
-     "texture": "#e"
-    },
-    "down": {
-     "uv": [
-      2.5,
-      14.5,
-      13.5,
       16
      ],
-     "texture": "#e"
-    }
-   }
-  },
-  {
-   "from": [
-    3.5,
-    3.5,
-    1.5
-   ],
-   "to": [
-    12.5,
-    12.5,
-    2
-   ],
-   "faces": {
-    "east": {
-     "uv": [
-      14,
-      3.5,
-      14.5,
-      12.5
-     ],
-     "texture": "#j"
+     "texture": "#0"
     },
     "west": {
      "uv": [
-      1.5,
-      3.5,
-      2,
-      12.5
+      9.5,
+      16,
+      10.5,
+      11
      ],
-     "texture": "#j"
+     "texture": "#0"
     },
     "up": {
      "uv": [
-      3.5,
-      1.5,
-      12.5,
-      2
+      10.5,
+      11,
+      9.5,
+      16
      ],
-     "texture": "#j"
+     "rotation": 270,
+     "texture": "#0"
     },
     "down": {
      "uv": [
-      3.5,
-      14,
-      12.5,
-      14.5
+      9.5,
+      16,
+      10.5,
+      11
      ],
-     "texture": "#j"
+     "rotation": 270,
+     "texture": "#0"
     }
    }
   }

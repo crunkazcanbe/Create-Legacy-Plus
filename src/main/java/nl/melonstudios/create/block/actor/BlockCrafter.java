@@ -33,6 +33,14 @@ import java.util.List;
 @SuppressWarnings("deprecation")
 public class BlockCrafter extends BlockKineticHorizontalBase implements ICogwheel, ITileEntityProvider {
     public static final PropertyEnum<EnumDirection> DIRECTION = CreateStateProperties.DIRECTION;
+    /** actual state: the crafter it points at faces the same way, so Create draws the connecting belt instead of the arrow */
+    public static final net.minecraft.block.properties.PropertyBool LINKED = net.minecraft.block.properties.PropertyBool.create("linked");
+
+    @Override
+    public IBlockState getActualState(IBlockState state, net.minecraft.world.IBlockAccess world, BlockPos pos) {
+        IBlockState t = world.getBlockState(pos.offset(state.getValue(DIRECTION).getRelative(state.getValue(FACING))));
+        return state.withProperty(LINKED, t.getBlock() == this && t.getValue(FACING) == state.getValue(FACING));
+    }
 
     public BlockCrafter() {
         super(Material.ROCK, MapColor.WOOD);
@@ -40,13 +48,13 @@ public class BlockCrafter extends BlockKineticHorizontalBase implements ICogwhee
 
         this.setDefaultState(this.getDefaultState()
                 .withProperty(FACING, EnumFacing.NORTH)
-                .withProperty(DIRECTION, EnumDirection.DOWN)
+                .withProperty(DIRECTION, EnumDirection.DOWN).withProperty(LINKED, false)
         );
     }
 
     @Override
     protected BlockStateContainer createBlockState() {
-        return new BlockStateContainer(this, FACING, DIRECTION);
+        return new BlockStateContainer(this, FACING, DIRECTION, LINKED);
     }
 
     @Override

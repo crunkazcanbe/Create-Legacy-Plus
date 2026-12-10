@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AB"
+  ],
+  "key": {
+    "A": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "B": {
+      "item": "create:industrial_pipe"
+    }
+  },
+  "result": {
+    "item": "create:industrial_valve"
+  }
+}

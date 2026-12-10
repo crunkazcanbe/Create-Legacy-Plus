@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:aeronautics/tl/damping_stress_bearing_full",
+      "x": 180
+    },
+    "facing=down": {
+      "model": "create:aeronautics/tl/damping_stress_bearing_full"
+    },
+    "facing=north": {
+      "model": "create:aeronautics/tl/damping_stress_bearing_full",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "create:aeronautics/tl/damping_stress_bearing_full",
+      "x": 90,
+      "y": 270
+    },
+    "facing=south": {
+      "model": "create:aeronautics/tl/damping_stress_bearing_full",
+      "x": 90
+    },
+    "facing=west": {
+      "model": "create:aeronautics/tl/damping_stress_bearing_full",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

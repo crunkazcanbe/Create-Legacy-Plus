@@ -1,3 +1,1 @@
-{
-  "parent": "create:block/chassis_linear_secondary_y"
-}
+{"parent": "create:block/secondary_linear_chassis"}

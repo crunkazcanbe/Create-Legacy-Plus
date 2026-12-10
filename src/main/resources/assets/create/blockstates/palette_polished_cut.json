@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "stone=andesite": {
+      "model": "create:palette6/polished_cut_andesite"
+    },
+    "stone=asurine": {
+      "model": "create:palette6/polished_cut_asurine"
+    },
+    "stone=crimsite": {
+      "model": "create:palette6/polished_cut_crimsite"
+    },
+    "stone=diorite": {
+      "model": "create:palette6/polished_cut_diorite"
+    },
+    "stone=granite": {
+      "model": "create:palette6/polished_cut_granite"
+    },
+    "stone=limestone": {
+      "model": "create:palette6/polished_cut_limestone"
+    },
+    "stone=ochrum": {
+      "model": "create:palette6/polished_cut_ochrum"
+    },
+    "stone=scorchia": {
+      "model": "create:palette6/polished_cut_scorchia"
+    },
+    "stone=scoria": {
+      "model": "create:palette6/polished_cut_scoria"
+    },
+    "stone=veridium": {
+      "model": "create:palette6/polished_cut_veridium"
+    }
+  }
+}

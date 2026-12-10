@@ -25,6 +25,7 @@ public class TileEntityBearing extends TileEntityBearingBase implements ITileEnt
 
         if (!this.world.isRemote) {
             if (lastSpeed != 0.0F && this.getSpeed() == 0.0F && this.isAssembled()) {
+                if (this.drivenByTiltAdapter()) return;   // an Aerodyne tilt adapter stopping = holding its angle, not "stopped"
                 if (this.movementType == EnumMovementType.PLACE_WHEN_STOPPED ||
                         (this.movementType == EnumMovementType.PLACE_AT_START && (this.angle < 45.0F || this.angle > 315.0F))) {
                     this.mightDisassemble = true;
@@ -33,6 +34,19 @@ public class TileEntityBearing extends TileEntityBearingBase implements ITileEnt
                 this.mightAssemble = true;
             }
         }
+    }
+
+    /** a tilt adapter (Create Propulsion) somewhere behind us on the shaft line: it stops the bearing to HOLD an angle */
+    private boolean drivenByTiltAdapter() {
+        EnumFacing back = this.getState().getValue(BlockBearingBase.FACING).getOpposite();
+        net.minecraft.util.math.BlockPos p = this.pos;
+        for (int i = 0; i < 16; i++) {
+            p = p.offset(back);
+            net.minecraft.tileentity.TileEntity te = this.world.getTileEntity(p);
+            if (te instanceof nl.melonstudios.create.aerodyne.PropTiles.TiltTE) return true;
+            if (!(te instanceof nl.melonstudios.create.tileentity.TileEntityKinetic)) return false;
+        }
+        return false;
     }
 
     @Override

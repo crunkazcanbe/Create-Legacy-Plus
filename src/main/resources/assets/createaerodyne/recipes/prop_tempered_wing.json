@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "WWW"
+  ],
+  "key": {
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "W": {
+      "item": "createaerodyne:prop_wing"
+    }
+  },
+  "result": {
+    "item": "createaerodyne:prop_tempered_wing",
+    "count": 3
+  }
+}

@@ -34,6 +34,18 @@ public final class AdContent {
         public static double turbojetThrust = 40000;
         @Config.Comment("Turbofan thrust per core block, newtons (1-3 cores)")
         public static double turbofanThrustPerCore = 70000;
+        @Config.Comment("Airliner Turbofan (3x3x5) take-off thrust per engine, newtons (150 kN: a 50 t twin flies at ~T/W 0.6 against VS drag)")
+        public static double airlinerThrust = 150000;
+        @Config.Comment("Airliner Turbofan fuel per tick at take-off power, mB (scales with N1^2, idle burns ~12 %)")
+        public static double airlinerFuelPerTick = 2.0;
+        @Config.Comment("Airliner reverse thrust as a fraction of forward thrust at the same N1")
+        public static double airlinerReverseEfficiency = 0.45;
+        @Config.Comment("Airliner N1 (0..1) at full reverse")
+        public static double airlinerReverseN1 = 0.75;
+        @Config.Comment("Airliner: seconds it keeps idling after the last throttle / reverse demand before it shuts down")
+        public static int airlinerIdleSeconds = 30;
+        @Config.Comment("Airliner inlet pulls entities in front of it (and hurts them at the fan when plumeDamage is on)")
+        public static boolean airlinerInletSuction = true;
         @Config.Comment("Afterburner thrust multiplier")
         public static double afterburnerMultiplier = 1.6;
         @Config.Comment("Bell Rocket Engine thrust, newtons")
@@ -164,6 +176,10 @@ public final class AdContent {
     public static final AdBlocks.Liquefier LIQUEFIER = named(new AdBlocks.Liquefier(), "air_liquefier");
     /** render-only parts (rotors, gimballed nozzles, plumes), drawn by the TESRs */
     public static final AdBlocks.RenderPart RENDER_PART = named(new AdBlocks.RenderPart(), "render_part");
+    public static final Airliner.EngineBlock AIRLINER = named(new Airliner.EngineBlock(), "airliner_turbofan");
+    public static final Airliner.Shell NACELLE = named(new Airliner.Shell(), "nacelle_shell");
+    public static final Airliner.Pylon PYLON = named(new Airliner.Pylon(), "engine_pylon");
+    public static final Airliner.PartBlock AIRLINER_PART = named(new Airliner.PartBlock(), "airliner_part");
 
     public static final Item TURBINE_BLADE = item("turbine_blade");
     public static final Item THRUST_CHAMBER = item("thrust_chamber");
@@ -186,7 +202,10 @@ public final class AdContent {
 
     static void registerBlocks(RegistryEvent.Register<Block> event) {
         Block[] all = {TURBOJET, FAN_INTAKE, FAN_CORE, VECTOR_NOZZLE, AFTERBURNER, ROCKET, BEAM, RCS, BOOSTER_NOSE,
-                BOOSTER_CASING, BOOSTER_NOZZLE, FUEL_TANK, CONTROLLER, LIQUEFIER, RENDER_PART};
+                BOOSTER_CASING, BOOSTER_NOZZLE, FUEL_TANK, CONTROLLER, LIQUEFIER, RENDER_PART, AIRLINER, NACELLE, PYLON, AIRLINER_PART};
+        NACELLE.setCreativeTab(null);
+        AIRLINER_PART.setCreativeTab(null);
+        RENDER_PART.setCreativeTab(null);
         for (Block b : all) { event.getRegistry().register(b); BLOCKS.add(b); }
         te(EngineTE.class, "engine");
         te(AdTiles.FanPartTE.class, "fan_part");
@@ -195,6 +214,8 @@ public final class AdContent {
         te(AdTiles.ControllerTE.class, "flight_controller");
         te(AdTiles.RcsTE.class, "rcs");
         te(AdTiles.LiquefierTE.class, "air_liquefier");
+        te(Airliner.AirlinerTE.class, "airliner_turbofan");
+        te(Airliner.Shell.TE.class, "nacelle_shell");
     }
 
     private static void te(Class<? extends TileEntity> c, String name) {
@@ -203,14 +224,14 @@ public final class AdContent {
 
     static void registerItems(RegistryEvent.Register<Item> event) {
         for (Block b : BLOCKS) {
-            if (b == RENDER_PART) continue;
+            if (b == RENDER_PART || b == NACELLE || b == AIRLINER_PART) continue;
             ITEMS.add(new ItemBlock(b).setRegistryName(b.getRegistryName()));
         }
         ITEMS.add(TURBINE_BLADE);
         ITEMS.add(THRUST_CHAMBER);
         ITEMS.add(PROPELLANT);
         for (Item i : ITEMS) event.getRegistry().register(i);
-        for (Block b : BLOCKS) if (b != RENDER_PART) BlockDictionary.registerOre("create:wrenchPickup", b, true);
+        for (Block b : BLOCKS) if (b != RENDER_PART && b != NACELLE && b != AIRLINER_PART) BlockDictionary.registerOre("create:wrenchPickup", b, true);
     }
 
     static void stress(RegisterStressValuesEvent event) {
@@ -219,6 +240,7 @@ public final class AdContent {
     }
 
     // ------------------------------------------------------------------ sounds (our own synthesised .ogg files)
+    public static SoundEvent sAirliner, sAirlinerStart, sAirlinerReverse;
     public static SoundEvent sJet, sFan, sAfterburner, sRocket, sBeam, sRcs, sIgnite, sSpoolDown, sBooster;
 
     static void registerSounds(RegistryEvent.Register<SoundEvent> event) {
@@ -231,6 +253,9 @@ public final class AdContent {
         sIgnite = sound(event, "ignite");
         sSpoolDown = sound(event, "spool_down");
         sBooster = sound(event, "booster_loop");
+        sAirliner = sound(event, "airliner_loop");
+        sAirlinerStart = sound(event, "airliner_start");
+        sAirlinerReverse = sound(event, "airliner_reverse");
     }
 
     private static SoundEvent sound(RegistryEvent.Register<SoundEvent> event, String name) {
@@ -254,7 +279,8 @@ public final class AdContent {
             Class<? extends Enum> mass = (Class<? extends Enum>) Class.forName("org.valkyrienskies.mod.common.physics.BlockPhysicsDetails$Mass");
             Object light = Enum.valueOf(mass, "LIGHT");
             int n = 0;
-            for (Block b : BLOCKS) if (b != RENDER_PART && !map.containsKey(b)) { map.put(b, light); n++; }
+            Object none = Enum.valueOf(mass, "NONE");
+            for (Block b : BLOCKS) if (b != RENDER_PART && !map.containsKey(b)) { map.put(b, b == NACELLE ? none : light); n++; }
             CreateAerodyne.LOG.info("tuned the VS mass of {} Aerodyne blocks", n);
         } catch (Throwable t) {
             CreateAerodyne.LOG.warn("could not tune VS block masses", t);

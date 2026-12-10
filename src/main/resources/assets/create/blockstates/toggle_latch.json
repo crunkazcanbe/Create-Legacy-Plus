@@ -1,34 +1,34 @@
 {
-  "variants": {
-    "facing=north,powered=false": {
-      "model": "create:diode/unpowered_toggle_latch"
-    },
-    "facing=north,powered=true": {
-      "model": "create:diode/unpowered_toggle_latch_set"
-    },
-    "facing=east,powered=false": {
-      "model": "create:diode/unpowered_toggle_latch",
-      "y": 90
-    },
-    "facing=east,powered=true": {
-      "model": "create:diode/unpowered_toggle_latch_set",
-      "y": 90
-    },
-    "facing=south,powered=false": {
-      "model": "create:diode/unpowered_toggle_latch",
-      "y": 180
-    },
-    "facing=south,powered=true": {
-      "model": "create:diode/unpowered_toggle_latch_set",
-      "y": 180
-    },
-    "facing=west,powered=false": {
-      "model": "create:diode/unpowered_toggle_latch",
-      "y": 270
-    },
-    "facing=west,powered=true": {
-      "model": "create:diode/unpowered_toggle_latch_set",
-      "y": 270
-    }
+ "variants": {
+  "facing=north,powered=false": {
+   "model": "create:diodes/latch_off",
+   "y": 180
+  },
+  "facing=north,powered=true": {
+   "model": "create:powered_toggle_latch_off_powered",
+   "y": 180
+  },
+  "facing=east,powered=false": {
+   "model": "create:diodes/latch_off",
+   "y": 270
+  },
+  "facing=east,powered=true": {
+   "model": "create:powered_toggle_latch_off_powered",
+   "y": 270
+  },
+  "facing=south,powered=false": {
+   "model": "create:diodes/latch_off"
+  },
+  "facing=south,powered=true": {
+   "model": "create:powered_toggle_latch_off_powered"
+  },
+  "facing=west,powered=false": {
+   "model": "create:diodes/latch_off",
+   "y": 90
+  },
+  "facing=west,powered=true": {
+   "model": "create:powered_toggle_latch_off_powered",
+   "y": 90
   }
+ }
 }

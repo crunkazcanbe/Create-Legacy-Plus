@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "part=al_front": {
+   "model": "createaerodyne:al_front"
+  },
+  "part=al_mid": {
+   "model": "createaerodyne:al_mid"
+  },
+  "part=al_cascade": {
+   "model": "createaerodyne:al_cascade"
+  },
+  "part=al_sleeve": {
+   "model": "createaerodyne:al_sleeve"
+  },
+  "part=al_tail": {
+   "model": "createaerodyne:al_tail"
+  },
+  "part=al_spinner": {
+   "model": "createaerodyne:al_spinner"
+  },
+  "part=al_blade": {
+   "model": "createaerodyne:al_blade"
+  },
+  "part=al_glow": {
+   "model": "createaerodyne:al_glow"
+  }
+ }
+}

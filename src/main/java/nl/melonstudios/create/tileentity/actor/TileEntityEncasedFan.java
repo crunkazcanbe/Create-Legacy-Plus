@@ -18,6 +18,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.oredict.OreDictionary;
 import nl.melonstudios.create.block.actor.BlockEncasedFan;
 import nl.melonstudios.create.init.ItemInit;
+import net.minecraft.tileentity.TileEntity;
 import nl.melonstudios.create.tileentity.TileEntityKinetic;
 
 import java.util.ArrayList;
@@ -25,9 +26,14 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Encased Fan: pushes (or pulls) entities along its air column, and processes items that sit in the air
- * behind a catalyst: water = washing, lava / fire / magma = smelting (1.12 has no smoker or blast furnace),
- * fire burning on soul sand = haunting (1.12 has no soul fire).
+ * Encased Fan (Create AllFanProcessingTypes / AirCurrent / AirFlowParticle, MIT, on 1.12): pushes (or pulls)
+ * entities along its air column and processes items behind a catalyst - item entities, and items lying on
+ * belts and depots in (or one block under) the stream, like Create:
+ *  water = WASHING; fire / lit burner / smouldering blaze = SMOKING (food only - 1.12 has no smoker recipes);
+ *  lava / heated or superheated blaze burner = BLASTING (smelting; burns items with no recipe, like Create);
+ *  fire on soul sand / soul-lit burner = HAUNTING (1.12 has no soul fire).
+ * Range lerps 3..20 blocks with |rpm|/256 (Create fanPushDistance), belt/depot items take 150 ticks per 16
+ * (Create fanProcessingTime). Client: Create's air flow wisps tinted per process + its extra/processing particles.
  */
 public class TileEntityEncasedFan extends TileEntityKinetic {
     public static final int MAX_RANGE = 20;
@@ -35,11 +41,19 @@ public class TileEntityEncasedFan extends TileEntityKinetic {
     private static final String KEY = "CreateFanTime";
     private static final String KIND = "CreateFanKind";
 
-    public enum Kind { NONE, WASHING, SMELTING, HAUNTING }   // append only: the ordinal is saved on items
+    public enum Kind { NONE, WASHING, BLASTING, HAUNTING, SMOKING }   // append only: the ordinal is saved on items
 
     private int range;
     private Kind kind = Kind.NONE;
     private int catalystAt = -1;
+    public static final int BELT_PROCESS_TICKS = 150;
+    /** belt / depot stacks in the stream -> {kind ordinal, ticks left}; ItemStack has identity equality, belts hand the same object on */
+    private final java.util.Map<ItemStack, int[]> handled = new java.util.WeakHashMap<>();
+
+    public int getRange() { return this.range; }
+    public int getCatalystAt() { return this.catalystAt; }
+    /** the process at a distance along the stream (Create AirCurrent segments start one block before the catalyst) */
+    public Kind kindAt(double distance) { return this.kind != Kind.NONE && distance >= this.catalystAt - 1 ? this.kind : Kind.NONE; }
 
     @Override
     public void tick() {
@@ -67,15 +81,95 @@ public class TileEntityEncasedFan extends TileEntityKinetic {
             if (facing.getAxis() != EnumFacing.Axis.Y) e.motionY = Math.max(e.motionY, -0.08); // gently carried
             e.fallDistance = 0;
             if (!this.world.isRemote) e.velocityChanged = true;
-            if (e instanceof EntityItem && this.kind != Kind.NONE && dist > this.catalystAt - 0.5) this.process((EntityItem) e);
+            Kind here = this.kindAt(dist - 0.5);
+            if (e instanceof EntityItem && here != Kind.NONE) {
+                this.process((EntityItem) e);
+                if (this.world.isRemote) processingParticles(this.world, here, e.posX, e.posY, e.posZ);
+            } else if (here != Kind.NONE && !this.world.isRemote && e instanceof net.minecraft.entity.EntityLivingBase) affect((net.minecraft.entity.EntityLivingBase) e, here);
         }
-        if (this.world.isRemote && this.kind != Kind.NONE && this.world.rand.nextInt(4) == 0) this.particles(facing);
+        if (this.world.isRemote) {
+            this.flowParticles(facing, blowing);
+            this.handlerParticles(facing);
+        } else if (this.kind != Kind.NONE) this.processHandlers(facing);
     }
+
+    /** Create FanProcessingType.affectEntity */
+    private static void affect(net.minecraft.entity.EntityLivingBase e, Kind k) {
+        switch (k) {
+            case WASHING: if (e.isBurning()) e.extinguish(); if (e instanceof net.minecraft.entity.monster.EntityEnderman || e instanceof net.minecraft.entity.monster.EntitySnowman || e instanceof net.minecraft.entity.monster.EntityBlaze) e.attackEntityFrom(net.minecraft.util.DamageSource.DROWN, 2); break;
+            case SMOKING: if (!e.isImmuneToFire()) { e.setFire(2); e.attackEntityFrom(net.minecraft.util.DamageSource.IN_FIRE, 2); } break;
+            case BLASTING: if (!e.isImmuneToFire()) { e.setFire(10); e.attackEntityFrom(net.minecraft.util.DamageSource.LAVA, 4); } break;
+            case HAUNTING:
+                e.addPotionEffect(new net.minecraft.potion.PotionEffect(net.minecraft.init.MobEffects.BLINDNESS, 30, 0, false, false));
+                e.addPotionEffect(new net.minecraft.potion.PotionEffect(net.minecraft.init.MobEffects.SLOWNESS, 20, 1, false, false));
+                break;
+            default:
+        }
+    }
+
+    /** Create AirCurrent.tickAffectedHandlers: items on belts / depots in the stream or one block under it */
+    private void processHandlers(EnumFacing f) {
+        java.util.Set<ItemStack> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        for (int i = 1; i <= this.range; i++) {
+            Kind k = this.kindAt(i);
+            if (k == Kind.NONE) continue;
+            BlockPos p = this.pos.offset(f, i);
+            for (BlockPos q : new BlockPos[]{p, p.down()}) {
+                TileEntity te = this.world.getTileEntity(q);
+                if (te instanceof TileEntityBeltBase) {
+                    TileEntityBeltBase b = (TileEntityBeltBase) te;
+                    boolean changed = false;
+                    for (java.util.Iterator<TransportedItemStack> it = b.items.iterator(); it.hasNext(); ) {
+                        TransportedItemStack t = it.next();
+                        ItemStack n = this.processStack(t.stack, k, seen, q);
+                        if (n == t.stack) continue;
+                        t.stack = n;
+                        changed = true;
+                        if (n.isEmpty()) it.remove();
+                    }
+                    if (changed) b.sync();
+                } else if (te instanceof nl.melonstudios.create.tileentity.TileEntityDepot) {
+                    nl.melonstudios.create.tileentity.TileEntityDepot d = (nl.melonstudios.create.tileentity.TileEntityDepot) te;
+                    ItemStack m = this.processStack(d.mainItem, k, seen, q);
+                    if (m != d.mainItem) { d.setPresentedItem(m); d.sync(); }
+                }
+            }
+        }
+        this.handled.keySet().retainAll(seen);
+    }
+
+    /** one stack lying in the stream: counts down, then returns the result stack (extras spill on top) */
+    private ItemStack processStack(ItemStack stack, Kind k, java.util.Set<ItemStack> seen, BlockPos at) {
+        if (stack.isEmpty()) return stack;
+        seen.add(stack);
+        int[] t = this.handled.get(stack);
+        if (t == null || t[0] != k.ordinal()) {
+            Kind old = this.kind; this.kind = k;
+            boolean can = !this.results(stack, this.world.rand, true).isEmpty() || (k == Kind.BLASTING && burns(stack));
+            this.kind = old;
+            this.handled.put(stack, new int[]{k.ordinal(), can ? BELT_PROCESS_TICKS * ((stack.getCount() - 1) / 16 + 1) + 1 : -1});
+            return stack;
+        }
+        if (t[1] == -1 || t[1]-- > 0) return stack;
+        Kind old = this.kind; this.kind = k;
+        List<ItemStack> out = this.results(stack, this.world.rand, false);
+        this.kind = old;
+        this.handled.remove(stack);
+        if (out.isEmpty()) return ItemStack.EMPTY;            // blasting burnt it
+        ItemStack main = out.get(0);
+        for (int i = 1; i < out.size(); i++)
+            com.melonstudios.melonlib.misc.StackUtil.spawnItemNoVelocity(this.world, at.getX() + 0.5, at.getY() + 0.9, at.getZ() + 0.5, out.get(i));
+        this.handled.put(main, new int[]{k.ordinal(), -1});    // processed: not again in this stream
+        return main;
+    }
+
+    /** Create BlastingType.canProcess: no recipe still burns the item (1.12: anything but nether stars) */
+    private static boolean burns(ItemStack s) { return s.getItem() != Items.NETHER_STAR; }
 
     /** how far the air goes, and which catalyst (if any) it passes */
     private void scanAir() {
         EnumFacing facing = this.getState().getValue(BlockEncasedFan.FACING);
-        int max = Math.max(2, Math.min(MAX_RANGE, Math.round(Math.abs(this.getSpeed()) / 256.0F * MAX_RANGE)));
+        int max = Math.round(3 + (MAX_RANGE - 3) * Math.min(1F, Math.abs(this.getSpeed()) / 256.0F));   // Create: lerp(speed/argmax, 3, fanPushDistance)
         this.range = 0; this.kind = Kind.NONE; this.catalystAt = -1;
         for (int i = 1; i <= max; i++) {
             BlockPos p = this.pos.offset(facing, i);
@@ -90,16 +184,20 @@ public class TileEntityEncasedFan extends TileEntityKinetic {
         }
     }
 
+    /** Create's fan_processing_catalysts tags: water; fire / lit burner / smouldering blaze; lava / kindled+ blaze; soul fire */
     private Kind catalyst(IBlockState s, BlockPos p) {
-        if (s.getBlock() == Blocks.FIRE && this.world.getBlockState(p.down()).getBlock() == Blocks.SOUL_SAND) return Kind.HAUNTING;
-        if (s.getBlock() instanceof nl.melonstudios.create.block.BlockBlazeBurner) {        // Create: lit burners are catalysts
-            nl.melonstudios.create.block.BlockBlazeBurner.Variant v = s.getValue(nl.melonstudios.create.block.BlockBlazeBurner.VARIANT);
-            if (v == nl.melonstudios.create.block.BlockBlazeBurner.Variant.SOUL_LIT) return Kind.HAUNTING;
-            if (v != nl.melonstudios.create.block.BlockBlazeBurner.Variant.EMPTY && v != nl.melonstudios.create.block.BlockBlazeBurner.Variant.PASSIVE) return Kind.SMELTING;
+        if (s.getBlock() == Blocks.FIRE) return this.world.getBlockState(p.down()).getBlock() == Blocks.SOUL_SAND ? Kind.HAUNTING : Kind.SMOKING;
+        if (s.getBlock() instanceof nl.melonstudios.create.block.BlockBlazeBurner) {
+            switch (s.getValue(nl.melonstudios.create.block.BlockBlazeBurner.VARIANT)) {
+                case SOUL_LIT: return Kind.HAUNTING;
+                case LIT: case PASSIVE: return Kind.SMOKING;        // lit burner (regular flame) / smouldering blaze
+                case HEATED: case SUPERHEATED: return Kind.BLASTING;  // fading or hotter
+                default: return Kind.NONE;
+            }
         }
         Material m = s.getMaterial();
         if (m == Material.WATER) return Kind.WASHING;
-        if (m == Material.LAVA || s.getBlock() == Blocks.FIRE || s.getBlock() == Blocks.MAGMA) return Kind.SMELTING;
+        if (m == Material.LAVA) return Kind.BLASTING;
         return Kind.NONE;
     }
 
@@ -119,7 +217,7 @@ public class TileEntityEncasedFan extends TileEntityKinetic {
         if (stack.isEmpty()) return;
         NBTTagCompound data = item.getEntityData();
         if (data.getInteger(KIND) != this.kind.ordinal()) { data.setInteger(KIND, this.kind.ordinal()); data.setInteger(KEY, 0); }
-        if (this.results(stack, this.world.rand, true).isEmpty()) return;
+        if (this.results(stack, this.world.rand, true).isEmpty() && !(this.kind == Kind.BLASTING && burns(stack))) return;
         int t = data.getInteger(KEY) + Math.max(1, (int) (Math.abs(this.getSpeed()) / 32));
         if (t < PROCESS_TICKS) { data.setInteger(KEY, t); return; }
         data.removeTag(KEY);
@@ -141,9 +239,11 @@ public class TileEntityEncasedFan extends TileEntityKinetic {
     private List<ItemStack> results(ItemStack in, Random r, boolean check) {
         List<ItemStack> out = new ArrayList<>();
         int n = in.getCount();
-        if (this.kind == Kind.SMELTING) {
+        if (this.kind == Kind.SMOKING || this.kind == Kind.BLASTING) {
             ItemStack s = FurnaceRecipes.instance().getSmeltingResult(in);
             if (s.isEmpty()) return out;
+            boolean food = in.getItem() instanceof net.minecraft.item.ItemFood && s.getItem() instanceof net.minecraft.item.ItemFood;
+            if (this.kind == Kind.SMOKING ? !food : food) return out;   // smoker recipes = food; blasting skips what smoking makes (Create)
             ItemStack o = s.copy(); o.setCount(Math.min(s.getCount() * n, 64 * 64)); out.add(o);
             return out;
         }
@@ -216,14 +316,48 @@ public class TileEntityEncasedFan extends TileEntityKinetic {
         return false;
     }
 
-    private void particles(EnumFacing f) {
-        Random r = this.world.rand;
-        double d = 1 + r.nextDouble() * this.range;
-        double x = this.pos.getX() + 0.5 + f.getFrontOffsetX() * d + (r.nextDouble() - 0.5) * 0.8;
-        double y = this.pos.getY() + 0.5 + f.getFrontOffsetY() * d + (r.nextDouble() - 0.5) * 0.8;
-        double z = this.pos.getZ() + 0.5 + f.getFrontOffsetZ() * d + (r.nextDouble() - 0.5) * 0.8;
-        if (this.kind == Kind.HAUNTING) { nl.melonstudios.create.CreateLegacy.proxy.spawnSoul(this.world, x, y, z); return; }
-        EnumParticleTypes t = this.kind == Kind.WASHING ? EnumParticleTypes.WATER_SPLASH : EnumParticleTypes.FLAME;
-        this.world.spawnParticle(t, x, y, z, f.getFrontOffsetX() * 0.05, f.getFrontOffsetY() * 0.05, f.getFrontOffsetZ() * 0.05);
+    /** Create AirCurrent.tick (client): one air flow wisp per tick at fanParticleDensity 0.5 */
+    private void flowParticles(EnumFacing f, boolean pushing) {
+        if (this.range <= 0 || this.world.rand.nextFloat() >= 0.5F) return;
+        double off = pushing ? 0.5 : this.range + 0.5;
+        nl.melonstudios.create.CreateLegacy.proxy.spawnAirFlow(this.world, this.pos,
+                this.pos.getX() + 0.5 + f.getFrontOffsetX() * off, this.pos.getY() + 0.5 + f.getFrontOffsetY() * off, this.pos.getZ() + 0.5 + f.getFrontOffsetZ() * off);
+    }
+
+    /** Create FanProcessingType.spawnProcessingParticles over belt / depot items in the stream */
+    private void handlerParticles(EnumFacing f) {
+        if (this.kind == Kind.NONE) return;
+        for (int i = 1; i <= this.range; i++) {
+            Kind k = this.kindAt(i);
+            if (k == Kind.NONE) continue;
+            BlockPos p = this.pos.offset(f, i);
+            for (BlockPos q : new BlockPos[]{p, p.down()}) {
+                TileEntity te = this.world.getTileEntity(q);
+                boolean has = te instanceof TileEntityBeltBase && !((TileEntityBeltBase) te).items.isEmpty()
+                        || te instanceof nl.melonstudios.create.tileentity.TileEntityDepot && !((nl.melonstudios.create.tileentity.TileEntityDepot) te).mainItem.isEmpty();
+                if (has) processingParticles(this.world, k, q.getX() + 0.5, q.getY() + 0.8, q.getZ() + 0.5);
+            }
+        }
+    }
+
+    public static void processingParticles(net.minecraft.world.World w, Kind k, double x, double y, double z) {
+        Random r = w.rand;
+        if (r.nextInt(8) != 0) return;
+        switch (k) {
+            case BLASTING: w.spawnParticle(EnumParticleTypes.SMOKE_LARGE, x, y + .25, z, 0, 1 / 16.0, 0); break;
+            case SMOKING:   // Create's POOF; 1.12's EXPLOSION_NORMAL is up to 0.7 block wide, so only every other roll
+                if (r.nextBoolean()) w.spawnParticle(EnumParticleTypes.EXPLOSION_NORMAL, x, y + .25, z, 0, 1 / 16.0, 0);
+                break;
+            case HAUNTING:
+                double a = r.nextDouble() * Math.PI * 2;
+                nl.melonstudios.create.CreateLegacy.proxy.spawnSoulFlame(w, x + Math.cos(a) * .15, y + .45, z + Math.sin(a) * .15, 0, 0, 0);
+                if (r.nextBoolean()) w.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, x, y + .25, z, 0, 0, 0);
+                break;
+            case WASHING:
+                nl.melonstudios.create.CreateLegacy.proxy.spawnRedstoneFX(x + (r.nextFloat() - .5) * .5, y + .5, z + (r.nextFloat() - .5) * .5, 0, 1 / 8.0, 0, 1F, 0.001F, 0x55 / 255F, 1F);
+                w.spawnParticle(EnumParticleTypes.SPIT, x + (r.nextFloat() - .5) * .5, y + .5, z + (r.nextFloat() - .5) * .5, 0, 1 / 8.0, 0);   // Create: SPIT, the big white puff (seen in real Create footage)
+                break;
+            default:
+        }
     }
 }

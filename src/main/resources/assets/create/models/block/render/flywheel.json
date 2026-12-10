@@ -1,8 +1,8 @@
 {
 	"textures": {
 		"0": "create:block/furnace_flywheel_map",
-		"1": "create:block/shaft_top",
-		"2": "create:block/shaft",
+		"1": "create:block/axis_top",
+		"2": "create:block/axis",
 		"particle": "create:block/furnace_flywheel_map"
 	},
 	"elements": [

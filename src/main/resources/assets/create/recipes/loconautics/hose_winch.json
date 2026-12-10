@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "create:industrial_iron_sheet"
+    },
+    "B": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "item": "create:shaft"
+    },
+    "D": {
+      "item": "create:hose"
+    },
+    "E": {
+      "item": "create:industrial_iron_block"
+    }
+  },
+  "result": {
+    "item": "create:hose_winch"
+  }
+}

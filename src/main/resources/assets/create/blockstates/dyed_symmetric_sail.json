@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "color=white": {
+      "model": "create:aeronautics/white_symmetric_sail"
+    },
+    "color=orange": {
+      "model": "create:aeronautics/orange_symmetric_sail"
+    },
+    "color=magenta": {
+      "model": "create:aeronautics/magenta_symmetric_sail"
+    },
+    "color=light_blue": {
+      "model": "create:aeronautics/light_blue_symmetric_sail"
+    },
+    "color=yellow": {
+      "model": "create:aeronautics/yellow_symmetric_sail"
+    },
+    "color=lime": {
+      "model": "create:aeronautics/lime_symmetric_sail"
+    },
+    "color=pink": {
+      "model": "create:aeronautics/pink_symmetric_sail"
+    },
+    "color=gray": {
+      "model": "create:aeronautics/gray_symmetric_sail"
+    },
+    "color=silver": {
+      "model": "create:aeronautics/silver_symmetric_sail"
+    },
+    "color=cyan": {
+      "model": "create:aeronautics/cyan_symmetric_sail"
+    },
+    "color=purple": {
+      "model": "create:aeronautics/purple_symmetric_sail"
+    },
+    "color=blue": {
+      "model": "create:aeronautics/blue_symmetric_sail"
+    },
+    "color=brown": {
+      "model": "create:aeronautics/brown_symmetric_sail"
+    },
+    "color=green": {
+      "model": "create:aeronautics/green_symmetric_sail"
+    },
+    "color=red": {
+      "model": "create:aeronautics/red_symmetric_sail"
+    },
+    "color=black": {
+      "model": "create:aeronautics/black_symmetric_sail"
+    }
+  }
+}

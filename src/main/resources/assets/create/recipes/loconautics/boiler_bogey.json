@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L",
+    "T",
+    "B"
+  ],
+  "key": {
+    "L": {
+      "item": "create:ingredient",
+      "data": 11
+    },
+    "T": {
+      "item": "create:boiler_tubes"
+    },
+    "B": {
+      "item": "create:industrial_iron_block"
+    }
+  },
+  "result": {
+    "item": "create:boiler_bogey"
+  }
+}

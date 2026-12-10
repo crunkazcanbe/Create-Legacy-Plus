@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "create:block/block_zinc"
-  }
+ "parent": "block/cube_all",
+ "textures": {
+  "all": "create:block/zinc_block"
+ }
 }

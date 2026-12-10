@@ -159,4 +159,6 @@ public abstract class TileEntityOptimizedBase extends TileEntityCachedRenderBB i
     public NBTTagCompound getUpdateTag() {
         return this.writeToNBT(new NBTTagCompound());
     }
+
+    public int getLazyTickRate() { return this.tickRateLazy; }
 }

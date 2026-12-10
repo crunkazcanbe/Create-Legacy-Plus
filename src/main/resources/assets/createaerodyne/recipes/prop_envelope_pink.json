@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createaerodyne:prop_envelope",
+      "data": 0
+    },
+    {
+      "item": "minecraft:dye",
+      "data": 9
+    }
+  ],
+  "result": {
+    "item": "createaerodyne:prop_envelope",
+    "data": 6
+  }
+}

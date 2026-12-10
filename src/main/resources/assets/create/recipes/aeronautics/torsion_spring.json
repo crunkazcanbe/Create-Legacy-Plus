@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A",
+    "S",
+    "C"
+  ],
+  "key": {
+    "A": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "item": "create:aero_spring"
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "create:torsion_spring"
+  }
+}

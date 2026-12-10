@@ -2,10 +2,11 @@
  "multipart": [
   {
    "when": {
-    "axis": "y"
+    "x": "false",
+    "z": "false"
    },
    "apply": {
-    "model": "create:girder/pole"
+    "model": "create:metal_girder/block_pole"
    }
   },
   {
@@ -13,7 +14,7 @@
     "x": "true"
    },
    "apply": {
-    "model": "create:girder/beam_x"
+    "model": "create:metal_girder/block_x"
    }
   },
   {
@@ -21,26 +22,47 @@
     "z": "true"
    },
    "apply": {
-    "model": "create:girder/beam_x",
-    "y": 90
+    "model": "create:metal_girder/block_z"
    }
   },
   {
    "when": {
     "top": "true",
-    "axis": "x|z"
+    "x": "true",
+    "z": "false"
    },
    "apply": {
-    "model": "create:girder/top"
+    "model": "create:metal_girder/block_top"
    }
   },
   {
    "when": {
     "bottom": "true",
-    "axis": "x|z"
+    "x": "true",
+    "z": "false"
    },
    "apply": {
-    "model": "create:girder/bottom"
+    "model": "create:metal_girder/block_bottom"
+   }
+  },
+  {
+   "when": {
+    "top": "true",
+    "x": "false",
+    "z": "true"
+   },
+   "apply": {
+    "model": "create:metal_girder/block_top"
+   }
+  },
+  {
+   "when": {
+    "bottom": "true",
+    "x": "false",
+    "z": "true"
+   },
+   "apply": {
+    "model": "create:metal_girder/block_bottom"
    }
   }
  ]

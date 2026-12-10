@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:cut_orestone",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "create:cut_limestone_slab",
+    "count": 6
+  }
+}

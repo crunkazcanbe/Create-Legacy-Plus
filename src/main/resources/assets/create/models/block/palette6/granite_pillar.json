@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "create:block/palette/cap_granite",
+    "side": "create:block/palette/granite_pillar"
+  }
+}

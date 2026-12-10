@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "axis=z": {
+   "model": "createaerodyne:propulsion/enveloped_shaft"
+  },
+  "axis=x": {
+   "model": "createaerodyne:propulsion/enveloped_shaft",
+   "y": 90
+  },
+  "axis=y": {
+   "model": "createaerodyne:propulsion/enveloped_shaft",
+   "x": 90
+  }
+ }
+}

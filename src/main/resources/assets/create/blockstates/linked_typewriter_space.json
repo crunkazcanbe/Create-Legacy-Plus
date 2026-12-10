@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:aeronautics/linked_typewriter_space"
+    },
+    "facing=down": {
+      "model": "create:aeronautics/linked_typewriter_space"
+    },
+    "facing=north": {
+      "model": "create:aeronautics/linked_typewriter_space"
+    },
+    "facing=east": {
+      "model": "create:aeronautics/linked_typewriter_space"
+    },
+    "facing=south": {
+      "model": "create:aeronautics/linked_typewriter_space"
+    },
+    "facing=west": {
+      "model": "create:aeronautics/linked_typewriter_space"
+    }
+  }
+}
