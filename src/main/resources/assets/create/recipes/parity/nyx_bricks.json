@@ -1,0 +1,16 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "create:smooth_nyx"
+    }
+  },
+  "result": {
+    "item": "create:nyx_bricks",
+    "count": 4
+  }
+}

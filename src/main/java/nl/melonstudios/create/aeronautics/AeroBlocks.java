@@ -276,6 +276,9 @@ public final class AeroBlocks {
         int aim;
         volatile double tilt;
 
+        /** add-on hook (Heavy Machinery variable-pitch propeller): thrust share of the blade pitch, -1 (reverse) .. 1 */
+        protected double pitchFactor() { return 1; }
+
         PropKind kind() {
             IBlockState s = this.getState();
             return s.getBlock() instanceof Propeller ? ((Propeller) s.getBlock()).kind : PropKind.ANDESITE;
@@ -302,7 +305,7 @@ public final class AeroBlocks {
             double perRpm = b instanceof Propeller ? ((Propeller) b).thrustPerRpm() : AeroContent.Cfg.propellerThrustPerRpm;
             PhysicsObject ship = AeroContent.ship(this.world, this.pos);
             if (this.kind() == PropKind.AUGER && !this.inWater(ship)) perRpm = 0;          // a screw only bites in water
-            this.thrust = speed * perRpm * AeroForces.throttle(ship);
+            this.thrust = speed * perRpm * AeroForces.throttle(ship) * this.pitchFactor();
             if (speed != 0 && this.world.getTotalWorldTime() % 2 == 0) this.blow(ship, speed);
         }
 

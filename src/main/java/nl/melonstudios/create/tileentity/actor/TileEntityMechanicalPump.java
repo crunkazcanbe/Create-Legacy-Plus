@@ -11,7 +11,9 @@ import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import nl.melonstudios.create.block.fluid.IPipe;
 import nl.melonstudios.create.block.actor.BlockMechanicalPump;
-import nl.melonstudios.create.tileentity.TileEntityKinetic;
+import nl.melonstudios.create.tileentity.TileEntityKineticGeneratorBase;
+import nl.melonstudios.create.tileentity.marker.ITileEntityWithSubInteractions;
+import nl.melonstudios.create.util.SubInteractionBox;
 
 import java.util.*;
 
@@ -22,8 +24,77 @@ import java.util.*;
  * filter fluid through (ponytail: a filter applies to its whole side of the pump, not just its own branch), and Glass
  * Fluid Pipes on the way show what was moved.
  */
-public class TileEntityMechanicalPump extends TileEntityKinetic {
+public class TileEntityMechanicalPump extends TileEntityKineticGeneratorBase implements ITileEntityWithSubInteractions {
     private static final int MAX_PIPES = 128;
+
+    /**
+     * Add-on hook (Create: Pipes'n Physics Legacy): a fluid engine that drives the pump itself. tick() true = the engine
+     * moved the fluid (the teleporting walk below is skipped); generatedSpeed / capacity let the pump run backwards as
+     * a turbine. Null (no add-on) = Create Legacy's own pump, unchanged.
+     */
+    public interface Engine {
+        boolean tick(TileEntityMechanicalPump pump);
+        default float generatedSpeed(TileEntityMechanicalPump pump) { return 0; }
+        /** stress capacity per RPM while generating, < 0 = the block's own */
+        default float capacity(TileEntityMechanicalPump pump) { return -1; }
+        /** stress impact, < 0 = the block's own */
+        default float impact(TileEntityMechanicalPump pump) { return -1; }
+        default java.util.Collection<SubInteractionBox> boxes(TileEntityMechanicalPump pump) { return java.util.Collections.emptyList(); }
+    }
+    @javax.annotation.Nullable public static Engine ENGINE;
+    /** add-on state (saved + synced) */
+    public net.minecraft.nbt.NBTTagCompound addonData = new net.minecraft.nbt.NBTTagCompound();
+
+    @Override
+    public float getGeneratedSpeed() { return ENGINE == null ? 0 : ENGINE.generatedSpeed(this); }
+
+    @Override
+    public float calculateCapacity() {
+        float c = ENGINE == null ? -1 : ENGINE.capacity(this);
+        return c < 0 ? super.calculateCapacity() : (this.lastCapacityProvided = c);
+    }
+
+    @Override
+    public float calculateImpact() {
+        float c = ENGINE == null ? -1 : ENGINE.impact(this);
+        return c < 0 ? super.calculateImpact() : (this.lastStressApplied = c);
+    }
+
+    @Override
+    public java.util.Collection<SubInteractionBox> getSubInteractionBoxes() {
+        return ENGINE == null ? java.util.Collections.emptyList() : ENGINE.boxes(this);
+    }
+
+    @Override
+    public net.minecraft.nbt.NBTTagCompound writeToNBT(net.minecraft.nbt.NBTTagCompound c) {
+        super.writeToNBT(c);
+        if (!this.addonData.hasNoTags()) c.setTag("AddonData", this.addonData);
+        return c;
+    }
+
+    @Override
+    public void readFromNBT(net.minecraft.nbt.NBTTagCompound c) {
+        super.readFromNBT(c);
+        this.addonData = c.getCompoundTag("AddonData");
+    }
+
+    @Override
+    public void writePacket(com.melonstudios.melonlib.network.TrackedByteBuf buf) throws java.io.IOException {
+        super.writePacket(buf);
+        java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+        net.minecraft.nbt.CompressedStreamTools.write(this.addonData, new java.io.DataOutputStream(bo));
+        byte[] b = bo.toByteArray();
+        buf.writeInt(b.length).writeBytes(b);
+    }
+
+    private static byte[] readBytes(io.netty.buffer.ByteBuf buf) { byte[] b = new byte[buf.readInt()]; buf.readBytes(b); return b; }
+
+    @Override
+    public void readPacket(io.netty.buffer.ByteBuf buf) throws java.io.IOException {
+        super.readPacket(buf);
+        net.minecraft.nbt.NBTTagCompound t = net.minecraft.nbt.CompressedStreamTools.read(new java.io.DataInputStream(new java.io.ByteArrayInputStream(readBytes(buf))));
+        this.addonData = t == null ? new net.minecraft.nbt.NBTTagCompound() : t;
+    }
 
     /** Loconautics industrial pump: needs more than 32 rpm */
     protected float minSpeed() { return 0; }
@@ -32,6 +103,7 @@ public class TileEntityMechanicalPump extends TileEntityKinetic {
     public void tick() {
         super.tick();
         if (this.isVirtual() || this.world == null || this.world.isRemote) return;
+        if (ENGINE != null && ENGINE.tick(this)) return;
         float speed = this.getSpeed();
         if (speed == 0 || Math.abs(speed) < this.minSpeed() || this.world.getTotalWorldTime() % 5 != 0) return;
         EnumFacing facing = this.getState().getValue(BlockMechanicalPump.FACING);

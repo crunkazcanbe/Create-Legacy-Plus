@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "create:parity/wanderlite_end_ore"
+    }
+  }
+}

@@ -62,8 +62,8 @@ public class CreateLegacyPacketManager {
                     //event.setReply(reply);
                 }
             } catch (Throwable e) {
-                CreateLegacy.logger.error("Exception on clientbound packet of ID #{}", Byte.toUnsignedInt(type));
-                throw new RuntimeException("Exception on clientbound packet of ID #" + Byte.toUnsignedInt(type), e);
+                // log + drop: a throw here disconnects the player (e.g. a packet that lands before the client world exists)
+                CreateLegacy.logger.error("Dropped clientbound packet of ID #{}", Byte.toUnsignedInt(type), e);
             }
         }
     }
@@ -124,6 +124,9 @@ public class CreateLegacyPacketManager {
         register(nl.melonstudios.create.loconautics.LocoPackets.CLICK, 121);
         register(nl.melonstudios.create.relocate.RelocatePacket.INSTANCE, 140);   // train relocation + Creative Mover
         register(nl.melonstudios.create.aeronautics.AeroFinish.Packets.INSTANCE, 160);   // Aeronautics: Linked Typewriter
+        register(nl.melonstudios.create.aeronautics.SimParity.Packet.INSTANCE, 161);     // Simulated: nameplate names
+        register(nl.melonstudios.create.clockwork.CwParityMachines.Packet.INSTANCE, 162);        // Clockwork: combobulator settings
+        register(nl.melonstudios.create.clockwork.CwParityMachines.CoatPacket.INSTANCE, 162);    // Clockwork: lubricant coats (client)
     }
 
     /** Server-side sends run on the server thread (netty-thread handler replies hop there); the

@@ -1,0 +1,20 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " P ",
+    "PDP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "D": {
+      "item": "create:duct"
+    }
+  },
+  "result": {
+    "item": "create:heat_exchanger"
+  }
+}

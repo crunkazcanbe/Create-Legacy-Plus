@@ -1,0 +1,22 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:reactor_stack",
+  "count": 4
+ },
+ "pattern": [
+  "B B",
+  "BIB",
+  "B B"
+ ],
+ "key": {
+  "B": {
+   "type": "forge:ore_dict",
+   "ore": "ingotBrass"
+  },
+  "I": {
+   "item": "minecraft:iron_bars",
+   "data": 0
+  }
+ }
+}

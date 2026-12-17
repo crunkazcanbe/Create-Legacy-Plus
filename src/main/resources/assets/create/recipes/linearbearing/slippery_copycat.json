@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SI"
+ ],
+ "key": {
+  "S": {
+   "item": "create:copycat_step"
+  },
+  "I": {
+   "item": "minecraft:packed_ice"
+  }
+ },
+ "result": {
+  "item": "create:slippery_copycat",
+  "count": 1
+ }
+}

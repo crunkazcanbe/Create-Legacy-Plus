@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "normal": {
+   "model": "create:nuclear/fission_reactor_casing"
+  }
+ }
+}

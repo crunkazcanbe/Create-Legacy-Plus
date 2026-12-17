@@ -1,0 +1,8 @@
+{
+ "parent": "block/cube_bottom_top",
+ "textures": {
+  "top": "create:block/nuclear/rod_drive_top",
+  "side": "create:block/nuclear/rod_drive_side",
+  "bottom": "create:block/nuclear/reactor_casing"
+ }
+}

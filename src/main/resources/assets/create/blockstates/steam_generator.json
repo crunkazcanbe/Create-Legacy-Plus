@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:parity/steam_generator"
+    },
+    "facing=down": {
+      "model": "create:parity/steam_generator",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "create:parity/steam_generator",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "create:parity/steam_generator",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:parity/steam_generator",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "create:parity/steam_generator",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

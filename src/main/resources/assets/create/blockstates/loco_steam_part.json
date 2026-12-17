@@ -20,6 +20,15 @@
     },
     "part=beam": {
       "model": "create:loconautics/part_beam"
+    },
+    "part=wheel_plain": {
+      "model": "create:loconautics/part_wheel_plain"
+    },
+    "part=chassis": {
+      "model": "create:loconautics/part_chassis"
+    },
+    "part=frame": {
+      "model": "create:loconautics/part_frame"
     }
   }
 }

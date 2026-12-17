@@ -140,7 +140,7 @@ public final class ServerSchematicLoader {
     public static void placeInstantly(EntityPlayerMP player, int slot) {
         if (!player.capabilities.isCreativeMode || slot < 0 || slot > 8) return;
         ItemStack stack = player.inventory.getStackInSlot(slot);
-        if (stack.getItem() != ItemInit.SCHEMATIC || !ItemSchematic.deployed(stack)) return;
+        if (!(stack.getItem() instanceof ItemSchematic) || !ItemSchematic.deployed(stack)) return;
         BlockPos anchor = ItemSchematic.anchor(stack);
         if (player.getDistanceSq(anchor) > 256 * 256) return;
         Schematic s = ItemSchematic.load(stack, false);
@@ -168,7 +168,7 @@ public final class ServerSchematicLoader {
     public static void sync(EntityPlayerMP player, int slot, boolean deployed, BlockPos anchor, net.minecraft.util.Rotation rot, net.minecraft.util.Mirror mirror) {
         if (slot < 0 || slot > 8) return;
         ItemStack stack = player.inventory.getStackInSlot(slot);
-        if (stack.getItem() != ItemInit.SCHEMATIC) return;
+        if (!(stack.getItem() instanceof ItemSchematic)) return;
         ItemSchematic.write(stack, deployed, anchor, rot, mirror);
     }
 }

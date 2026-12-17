@@ -1,0 +1,24 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:forged_piston",
+  "count": 2
+ },
+ "pattern": [
+  "PBP",
+  " M "
+ ],
+ "key": {
+  "P": {
+   "item": "create:engine_piston"
+  },
+  "B": {
+   "type": "forge:ore_dict",
+   "ore": "plateBrass"
+  },
+  "M": {
+   "item": "create:ingredient",
+   "data": 14
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "SSS",
+  "RR ",
+  "SSS"
+ ],
+ "key": {
+  "R": {
+   "type": "forge:ore_dict",
+   "ore": "rodIndustrialIron"
+  },
+  "S": {
+   "item": "create:industrial_iron_sheet"
+  }
+ },
+ "result": {
+  "item": "create:industrial_bogey_chassis"
+ }
+}

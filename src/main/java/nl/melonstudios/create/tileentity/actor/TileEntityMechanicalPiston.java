@@ -86,7 +86,7 @@ public class TileEntityMechanicalPiston extends TileEntityKinetic implements ITi
         mutable.setPos(this.pos).move(facing);
         EnumFacing.Axis axis = facing.getAxis();
         IBlockState state;
-        while ((state = this.world.getBlockState(mutable)).getBlock() == BlockInit.PISTON_POLE && state.getValue(BlockPistonPole.AXIS) == axis) {
+        while (nl.melonstudios.create.bitsnbobs.IronEncased.isPole(state = this.world.getBlockState(mutable), axis)) {
             mutable.move(facing);
         }
         if (state.getBlock() == BlockInit.PISTON_HEAD && state.getValue(BlockMechanicalPistonHead.FACING) == facing) {
@@ -99,7 +99,7 @@ public class TileEntityMechanicalPiston extends TileEntityKinetic implements ITi
         mutable.setPos(this.pos).move(facing);
         EnumFacing.Axis axis = facing.getAxis();
         IBlockState state;
-        while ((state = this.world.getBlockState(mutable)).getBlock() == BlockInit.PISTON_POLE && state.getValue(BlockPistonPole.AXIS) == axis) {
+        while (nl.melonstudios.create.bitsnbobs.IronEncased.isPole(state = this.world.getBlockState(mutable), axis)) {
             mutable.move(facing);
         }
         mutable.move(facing.getOpposite());
@@ -146,7 +146,7 @@ public class TileEntityMechanicalPiston extends TileEntityKinetic implements ITi
                         .withProperty(BlockMechanicalPistonHead.STICKY, this.getBlock().sticky);
                 this.world.setBlockState(pos, state);
             } else {
-                this.world.setBlockState(pos, pole);
+                nl.melonstudios.create.bitsnbobs.IronEncased.putPole(this.world, pos, facing.getAxis());   // BnB: back into an empty casing
             }
         }
         this.numExtensionPoles = -1;
@@ -203,7 +203,7 @@ public class TileEntityMechanicalPiston extends TileEntityKinetic implements ITi
         Utils.setBlockKineticTESafe2(this.world, this.pos, BlockMechanicalPiston.setAssembled(this.getState(), true), 3);
         for (BlockPos pos : BlockPos.getAllInBox(behind, front)) {
             if (pos.equals(this.pos)) continue;
-            this.world.setBlockState(pos, Blocks.AIR.getDefaultState());
+            nl.melonstudios.create.bitsnbobs.IronEncased.takePole(this.world, pos);   // BnB: an encased pole keeps its casing
         }
         CreateLegacy.logger.debug("yummersiq");
         this.extensionOld = this.extension = initialExtension;

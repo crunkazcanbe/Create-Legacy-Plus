@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "create:linearbearing/magnetic_port",
+   "x": 0,
+   "y": 0
+  },
+  "facing=south": {
+   "model": "create:linearbearing/magnetic_port",
+   "x": 0,
+   "y": 180
+  },
+  "facing=east": {
+   "model": "create:linearbearing/magnetic_port",
+   "x": 0,
+   "y": 90
+  },
+  "facing=west": {
+   "model": "create:linearbearing/magnetic_port",
+   "x": 0,
+   "y": 270
+  },
+  "facing=up": {
+   "model": "create:linearbearing/magnetic_port",
+   "x": 270,
+   "y": 0
+  },
+  "facing=down": {
+   "model": "create:linearbearing/magnetic_port",
+   "x": 90,
+   "y": 0
+  }
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "variants": {
+  "facing=down,injector=false,plug=false": {
+   "model": "create:engines/cylinder_head/block",
+   "x": 180
+  },
+  "facing=down,injector=false,plug=true": {
+   "model": "create:engines/cylinder_head/block_plug",
+   "x": 180
+  },
+  "facing=down,injector=true,plug=false": {
+   "model": "create:engines/cylinder_head/block_injector",
+   "x": 180
+  },
+  "facing=down,injector=true,plug=true": {
+   "model": "create:engines/cylinder_head/block_injector_plug",
+   "x": 180
+  },
+  "facing=east,injector=false,plug=false": {
+   "model": "create:engines/cylinder_head/block",
+   "x": 90,
+   "y": 90
+  },
+  "facing=east,injector=false,plug=true": {
+   "model": "create:engines/cylinder_head/block_plug",
+   "x": 90,
+   "y": 90
+  },
+  "facing=east,injector=true,plug=false": {
+   "model": "create:engines/cylinder_head/block_injector",
+   "x": 90,
+   "y": 90
+  },
+  "facing=east,injector=true,plug=true": {
+   "model": "create:engines/cylinder_head/block_injector_plug",
+   "x": 90,
+   "y": 90
+  },
+  "facing=north,injector=false,plug=false": {
+   "model": "create:engines/cylinder_head/block",
+   "x": 90
+  },
+  "facing=north,injector=false,plug=true": {
+   "model": "create:engines/cylinder_head/block_plug",
+   "x": 90
+  },
+  "facing=north,injector=true,plug=false": {
+   "model": "create:engines/cylinder_head/block_injector",
+   "x": 90
+  },
+  "facing=north,injector=true,plug=true": {
+   "model": "create:engines/cylinder_head/block_injector_plug",
+   "x": 90
+  },
+  "facing=south,injector=false,plug=false": {
+   "model": "create:engines/cylinder_head/block",
+   "x": 90,
+   "y": 180
+  },
+  "facing=south,injector=false,plug=true": {
+   "model": "create:engines/cylinder_head/block_plug",
+   "x": 90,
+   "y": 180
+  },
+  "facing=south,injector=true,plug=false": {
+   "model": "create:engines/cylinder_head/block_injector",
+   "x": 90,
+   "y": 180
+  },
+  "facing=south,injector=true,plug=true": {
+   "model": "create:engines/cylinder_head/block_injector_plug",
+   "x": 90,
+   "y": 180
+  },
+  "facing=up,injector=false,plug=false": {
+   "model": "create:engines/cylinder_head/block"
+  },
+  "facing=up,injector=false,plug=true": {
+   "model": "create:engines/cylinder_head/block_plug"
+  },
+  "facing=up,injector=true,plug=false": {
+   "model": "create:engines/cylinder_head/block_injector"
+  },
+  "facing=up,injector=true,plug=true": {
+   "model": "create:engines/cylinder_head/block_injector_plug"
+  },
+  "facing=west,injector=false,plug=false": {
+   "model": "create:engines/cylinder_head/block",
+   "x": 90,
+   "y": 270
+  },
+  "facing=west,injector=false,plug=true": {
+   "model": "create:engines/cylinder_head/block_plug",
+   "x": 90,
+   "y": 270
+  },
+  "facing=west,injector=true,plug=false": {
+   "model": "create:engines/cylinder_head/block_injector",
+   "x": 90,
+   "y": 270
+  },
+  "facing=west,injector=true,plug=true": {
+   "model": "create:engines/cylinder_head/block_injector_plug",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

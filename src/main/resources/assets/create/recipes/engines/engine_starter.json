@@ -1,0 +1,26 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:engine_starter",
+  "count": 1
+ },
+ "pattern": [
+  "RS",
+  "CG"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "S": {
+   "item": "create:shaft"
+  },
+  "C": {
+   "item": "create:casing",
+   "data": 0
+  },
+  "G": {
+   "item": "create:cogwheel_small"
+  }
+ }
+}

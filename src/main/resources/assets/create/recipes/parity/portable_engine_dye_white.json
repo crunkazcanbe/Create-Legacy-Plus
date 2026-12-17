@@ -1,0 +1,17 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "create:portable_engine",
+      "data": 32767
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dyeWhite"
+    }
+  ],
+  "result": {
+    "item": "create:portable_engine",
+    "data": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "create:smooth_wanderlite_slab"
+    }
+  },
+  "result": {
+    "item": "create:chiseled_wanderlite"
+  }
+}

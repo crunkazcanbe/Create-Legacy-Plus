@@ -17,6 +17,22 @@ public class KineticNetwork {
     private float unloadedCapacity, unloadedStress;
     private int unloadedMembers;
 
+    /**
+     * Loads from outside the network (add-ons): SU drawn by a block that reads this network without being a member
+     * (a differential's input side). Keyed by the owner's position; the owner refreshes it, stale ones (60+ ticks old) drop.
+     */
+    public final Map<Long, Float> external = new HashMap<>();
+    private final Map<Long, Long> externalStamp = new HashMap<>();
+
+    /** add-ons: put / refresh an outside load (SU) on this network; 0 removes it */
+    public void setExternalLoad(long owner, float su, long now) {
+        Float old = this.external.get(owner);
+        if (su <= 0) { if (old != null) { this.external.remove(owner); this.externalStamp.remove(owner); this.updateStress(); } return; }
+        this.external.put(owner, su);
+        this.externalStamp.put(owner, now);
+        if (old == null || old != su) this.updateStress();
+    }
+
     public KineticNetwork() {
 
     }
@@ -139,7 +155,15 @@ public class KineticNetwork {
             }
             presentStress += this.getActualStressOf(te);
         }
-        return presentStress + unloadedStress;
+        float ext = 0;
+        long now = this.members.isEmpty() ? Long.MIN_VALUE : this.members.keySet().iterator().next().getWorld().getTotalWorldTime();
+        for (Iterator<Map.Entry<Long, Float>> it = this.external.entrySet().iterator(); it.hasNext(); ) {
+            Map.Entry<Long, Float> e = it.next();
+            Long t = this.externalStamp.get(e.getKey());
+            if (now != Long.MIN_VALUE && (t == null || now - t > 60)) { it.remove(); this.externalStamp.remove(e.getKey()); continue; }
+            ext += e.getValue();
+        }
+        return presentStress + unloadedStress + ext;
     }
 
     public float getActualCapacityOf(TileEntityKinetic te) {

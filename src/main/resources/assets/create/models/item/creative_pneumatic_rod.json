@@ -1,3 +1,4 @@
 {
-  "parent": "create:block/aeronautics/tl/item_creative_hydraulic_rod"
+  "parent": "create:block/aeronautics/tl/item_creative_hydraulic_rod",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -3.446, 0], "scale": [0.507, 0.507, 0.507]}}
 }

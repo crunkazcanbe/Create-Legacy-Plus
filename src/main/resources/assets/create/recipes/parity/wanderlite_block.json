@@ -1,0 +1,16 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "create:wanderlite_crystal"
+    }
+  },
+  "result": {
+    "item": "create:wanderlite_block"
+  }
+}

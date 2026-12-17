@@ -91,6 +91,10 @@ public class BlockEncasedShaft extends BlockEncasedShaftBase implements ITileEnt
      */
     public static boolean tryEncase(World world, BlockPos pos, IBlockState state, ItemStack held) {
         IBlockState encased = nl.melonstudios.create.loconautics.LocoExtras.boltedEncased(world, pos, state, held);   // Loconautics bolted casings
+        if (encased == null) encased = nl.melonstudios.create.bitsnbobs.IronEncased.encased(world, pos, state, held);   // BnB industrial / weathered iron
+        if (encased == null) encased = nl.melonstudios.create.encase.EncaseMore.encased(world, pos, state, held);   // copper / railway / radiance / shadow casings
+        if (encased == null && nl.melonstudios.create.clockwork.ClockworkInit.enabled())
+            encased = nl.melonstudios.create.clockwork.CwParity.balloonEncased(state, held);   // Clockwork balloon casing
         Boolean brass = encased != null ? Boolean.FALSE : casingKind(held);
         if (brass == null) return false;
         if (encased != null) { }

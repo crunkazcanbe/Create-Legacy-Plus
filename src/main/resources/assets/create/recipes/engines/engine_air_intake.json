@@ -1,0 +1,19 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:engine_air_intake",
+  "count": 1
+ },
+ "pattern": [
+  "B",
+  "M"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "M": {
+   "item": "create:intake_manifold"
+  }
+ }
+}

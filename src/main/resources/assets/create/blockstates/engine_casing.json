@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "normal": {
+   "model": "create:engines/engine_casing/block"
+  }
+ }
+}

@@ -50,6 +50,12 @@ public class CreateGuiHandler implements IGuiHandler {
                         ? new nl.melonstudios.create.equipment.ContainerBlueprint(player, (nl.melonstudios.create.equipment.EntityBlueprint) e) : null;
             }
             case LP_ORDER: return nl.melonstudios.create.legacyplus.LPGhost.HANDLER.getServerGuiElement(id, player, world, x, y, z);
+            case nl.melonstudios.create.nuclear.Nuclear.GUI_ID: return nl.melonstudios.create.nuclear.Nuclear.serverGui(player, world, x, y, z);   // Going Nuclear control desk
+            case nl.melonstudios.create.loconautics.BogeyPieces.GUI_ID: {   // Loconautics Bogey Toolbox
+                net.minecraft.tileentity.TileEntity te = world.getTileEntity(new net.minecraft.util.math.BlockPos(x, y, z));
+                return te instanceof nl.melonstudios.create.loconautics.BoilerBogey.TE
+                        ? new nl.melonstudios.create.loconautics.BogeyPieces.Toolbox(player, (nl.melonstudios.create.loconautics.BoilerBogey.TE) te) : null;
+            }
             default: return null;
         }
     }
@@ -70,6 +76,8 @@ public class CreateGuiHandler implements IGuiHandler {
             return id == SCHEMATIC_TABLE ? new nl.melonstudios.create.schematics.client.GuiSchematicTable(s)
                     : new nl.melonstudios.create.schematics.client.GuiSchematicannon(s);
         }
+        if (c instanceof nl.melonstudios.create.loconautics.BogeyPieces.Toolbox) return new nl.melonstudios.create.loconautics.BogeyPieces.ToolboxScreen((nl.melonstudios.create.loconautics.BogeyPieces.Toolbox) c);
+        if (c instanceof nl.melonstudios.create.nuclear.DeskContainer) return nl.melonstudios.create.nuclear.Nuclear.clientGui(c);
         if (id == LP_ORDER) return nl.melonstudios.create.legacyplus.LPGhost.HANDLER.getClientGuiElement(id, player, world, x, y, z);
         return null;
     }

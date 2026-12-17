@@ -1,0 +1,15 @@
+{
+ "type": "forge:ore_shapeless",
+ "ingredients": [
+  {
+   "item": "create:industrial_bogey_chassis"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "dyePink"
+  }
+ ],
+ "result": {
+  "item": "create:pink_bogey_chassis"
+ }
+}

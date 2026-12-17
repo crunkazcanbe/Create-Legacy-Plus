@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=down": {
+   "model": "create:engines/turbocharger/block",
+   "x": 180
+  },
+  "facing=east": {
+   "model": "create:engines/turbocharger/block",
+   "x": 90,
+   "y": 90
+  },
+  "facing=north": {
+   "model": "create:engines/turbocharger/block",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "create:engines/turbocharger/block",
+   "x": 90,
+   "y": 180
+  },
+  "facing=up": {
+   "model": "create:engines/turbocharger/block"
+  },
+  "facing=west": {
+   "model": "create:engines/turbocharger/block",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

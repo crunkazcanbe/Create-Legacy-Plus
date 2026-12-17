@@ -164,6 +164,7 @@ public final class BnbInit {
         for (Block b : new Block[]{CHAIN_ROPE, CHAIN_PULLEY_MAGNET, GIGANTIC_SATELLITE, TRUSS_SHAFT, TRUSS_PIPE, WEATHERED_GIRDER_ENCASED_SHAFT,
                 ANDESITE_ENCASED_FLANGED, ANDESITE_ENCASED_LARGE_FLANGED, BRASS_ENCASED_FLANGED, BRASS_ENCASED_LARGE_FLANGED, RENDER, COG_MATERIAL, NIXIE_MODELS})
             BLOCKS.add(b);
+        for (Block b : IronEncased.ALL) BLOCKS.add(b);   // industrial / weathered iron encased kinetics + encased piston poles (no items: made by encasing)
         ITEMS.add(CHAIN);
     }
 

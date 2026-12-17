@@ -1,0 +1,19 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:intake_manifold",
+  "count": 2
+ },
+ "pattern": [
+  "SPS"
+ ],
+ "key": {
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "plateCopper"
+  },
+  "P": {
+   "item": "create:fluid_pipe"
+  }
+ }
+}

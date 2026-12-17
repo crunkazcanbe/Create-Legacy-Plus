@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/loco_reskin/encase_railway/encased_chain_drive/end_horizontal",
+  "textures": {
+    "side": "create:block/encase/railway_adjustable_chain_gearshift"
+  }
+}

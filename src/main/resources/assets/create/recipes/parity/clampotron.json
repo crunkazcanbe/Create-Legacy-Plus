@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " B ",
+    "BGB",
+    " S "
+  ],
+  "key": {
+    "B": {
+      "item": "create:ingredient",
+      "data": 18
+    },
+    "G": {
+      "item": "create:gravitron"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "create:clampotron"
+  }
+}

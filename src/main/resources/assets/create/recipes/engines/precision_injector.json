@@ -1,0 +1,24 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:precision_injector",
+  "count": 2
+ },
+ "pattern": [
+  "IEI",
+  " M "
+ ],
+ "key": {
+  "I": {
+   "item": "create:fuel_injector"
+  },
+  "E": {
+   "item": "create:ingredient",
+   "data": 10
+  },
+  "M": {
+   "item": "create:ingredient",
+   "data": 14
+  }
+ }
+}

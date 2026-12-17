@@ -1,0 +1,106 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "particle": "create:block/loconautics/rod",
+  "t0": "create:block/loconautics/rod",
+  "t1": "create:block/loconautics/cylinder"
+ },
+ "elements": [
+  {
+   "from": [
+    7.4,
+    5,
+    0
+   ],
+   "to": [
+    8.6,
+    10,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0"
+    },
+    "east": {
+     "texture": "#t0"
+    },
+    "south": {
+     "texture": "#t0"
+    },
+    "west": {
+     "texture": "#t0"
+    },
+    "up": {
+     "texture": "#t0"
+    },
+    "down": {
+     "texture": "#t0"
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    9.5,
+    0
+   ],
+   "to": [
+    9.0,
+    10.5,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t0"
+    },
+    "east": {
+     "texture": "#t0"
+    },
+    "south": {
+     "texture": "#t0"
+    },
+    "west": {
+     "texture": "#t0"
+    },
+    "up": {
+     "texture": "#t0"
+    },
+    "down": {
+     "texture": "#t0"
+    }
+   }
+  },
+  {
+   "from": [
+    7.2,
+    4.5,
+    0
+   ],
+   "to": [
+    8.8,
+    5.2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#t1"
+    },
+    "east": {
+     "texture": "#t1"
+    },
+    "south": {
+     "texture": "#t1"
+    },
+    "west": {
+     "texture": "#t1"
+    },
+    "up": {
+     "texture": "#t1"
+    },
+    "down": {
+     "texture": "#t1"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:parity/combobulator"
+    },
+    "facing=east": {
+      "model": "create:parity/combobulator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:parity/combobulator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:parity/combobulator",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:parity/combobulator"
+    },
+    "facing=down": {
+      "model": "create:parity/combobulator"
+    }
+  }
+}

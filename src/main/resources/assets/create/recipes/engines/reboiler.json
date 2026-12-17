@@ -1,0 +1,27 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:reboiler",
+  "count": 1
+ },
+ "pattern": [
+  "IPI",
+  "SBS",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "P": {
+   "item": "create:fluid_pipe"
+  },
+  "B": {
+   "item": "create:basin"
+  }
+ }
+}

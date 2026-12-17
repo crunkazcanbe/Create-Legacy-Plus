@@ -117,6 +117,34 @@ public class BlockFluidPipe extends Block implements IPipe, IWrenchable {
         return true;
     }
 
+    /** add-on hook (Create: Pipes'n Physics Legacy): pipe ends open onto the world like Create's open-ended pipes */
+    public static boolean OPEN_ENDS;
+    /** add-on hook: which pipes may be open ends (null = all); lets old builds keep their sealed stubs */
+    @Nullable public static java.util.function.BiPredicate<IBlockAccess, BlockPos> OPEN_END_FILTER;
+
+    /**
+     * Create's open end: a pipe with exactly one connection runs straight through its block and stays open on the far
+     * side, when that side faces air, a fluid or something replaceable. Null = no open end (or OPEN_ENDS is off).
+     */
+    @Nullable
+    public static EnumFacing openEnd(IBlockAccess w, BlockPos pos) {
+        if (!OPEN_ENDS || (OPEN_END_FILTER != null && !OPEN_END_FILTER.test(w, pos))) return null;
+        EnumFacing only = null;
+        for (EnumFacing f : EnumFacing.VALUES) {
+            if (linkTo(w, pos, f) == Link.NONE) continue;
+            if (only != null) return null;
+            only = f;
+        }
+        if (only == null) return null;
+        EnumFacing open = only.getOpposite();
+        BlockPos o = pos.offset(open);
+        IBlockState s = w.getBlockState(o);
+        if (s.getBlock() instanceof IPipe) return null;
+        boolean free = s.getMaterial().isReplaceable() || s.getMaterial().isLiquid() || s.getBlock() instanceof net.minecraftforge.fluids.IFluidBlock
+                || s.getBlock() == net.minecraft.init.Blocks.CAULDRON || s.getBlock() == net.minecraft.init.Blocks.FARMLAND;
+        return free ? open : null;
+    }
+
     @Override
     @SuppressWarnings("deprecation")
     public IBlockState getActualState(IBlockState state, IBlockAccess world, BlockPos pos) {
@@ -128,6 +156,8 @@ public class BlockFluidPipe extends Block implements IPipe, IWrenchable {
             s = s.withProperty(SIDES[f.getIndex()], l);
         }
         if (!any) s = s.withProperty(SIDES[EnumFacing.UP.getIndex()], Link.RIM).withProperty(SIDES[EnumFacing.DOWN.getIndex()], Link.RIM);
+        EnumFacing open = openEnd(world, pos);
+        if (open != null) s = s.withProperty(SIDES[open.getIndex()], Link.RIM);
         int n = 0;
         EnumFacing.Axis axis = null;
         boolean straight = true;
@@ -176,6 +206,7 @@ public class BlockFluidPipe extends Block implements IPipe, IWrenchable {
                                     EnumFacing facing, float hitX, float hitY, float hitZ) {
         ItemStack held = player.getHeldItem(hand);
         Block bolted = player.isSneaking() ? null : nl.melonstudios.create.loconautics.LocoExtras.boltedPipeFor(held);   // Loconautics bolted casings
+        if (bolted == null && !player.isSneaking()) bolted = nl.melonstudios.create.encase.EncaseMore.pipeFor(held);   // andesite / brass / railway / radiance / shadow casings
         if (bolted == null && (player.isSneaking() || held.isEmpty() || !(held.getItem() instanceof ItemBlock)
                 || ((ItemBlock) held.getItem()).getBlock() != BlockInit.CASING || held.getMetadata() != BlockCasing.Variant.COPPER.getID()))
             return false;

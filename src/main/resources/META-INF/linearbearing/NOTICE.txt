@@ -1,0 +1,6 @@
+Create: Linear Bearing 1.3.5 (modrinth.com/mod/linear-bearing, curseforge.com/minecraft/mc-mods/create-linear-bearing)
+Licensed under the Apache License, Version 2.0 (licence field on both listings, checked 2026-12-16; the jar's
+neoforge.mods.toml still carries the NeoForge MDK template default 'All Rights Reserved').
+Ported to Minecraft 1.12.2 / Create Legacy+ / Valkyrien Skies 1 in 2026: code rewritten for 1.12 (sliding joint done as
+force pairs instead of Sable constraints), textures and block models used as published, namespaces changed.
+Mechanical Cylinder (create:mechanical_cylinder) is our own work and not part of the above.

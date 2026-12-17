@@ -1,0 +1,17 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "create:smooth_wanderlite"
+    }
+  },
+  "result": {
+    "item": "create:smooth_wanderlite_stairs",
+    "count": 4
+  }
+}

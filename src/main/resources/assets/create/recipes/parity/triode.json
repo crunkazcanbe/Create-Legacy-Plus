@@ -1,0 +1,26 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " G ",
+    " R ",
+    "NNN"
+  ],
+  "key": {
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "paneGlass"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    },
+    "N": {
+      "item": "create:ingredient",
+      "data": 21
+    }
+  },
+  "result": {
+    "item": "create:triode",
+    "count": 2
+  }
+}

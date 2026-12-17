@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "G",
+    "E",
+    "B"
+  ],
+  "key": {
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "E": {
+      "item": "create:engine_assembly"
+    },
+    "B": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "item": "create:portable_engine",
+    "data": 14
+  }
+}

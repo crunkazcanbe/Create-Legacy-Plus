@@ -1,0 +1,29 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "LCL",
+    "NHN",
+    "LWL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "N": {
+      "item": "create:nyx"
+    },
+    "H": {
+      "item": "minecraft:diamond_chestplate"
+    },
+    "C": {
+      "item": "create:wanderlite_crystal"
+    },
+    "W": {
+      "item": "minecraft:wool",
+      "data": 32767
+    }
+  },
+  "result": {
+    "item": "create:aeronaut_jacket"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "create:wanderlite_block"
+    }
+  ],
+  "result": {
+    "item": "create:wanderlite_crystal",
+    "count": 9
+  }
+}

@@ -1,0 +1,28 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:timing_tool",
+  "count": 1
+ },
+ "pattern": [
+  "EB",
+  "RI"
+ ],
+ "key": {
+  "E": {
+   "item": "create:ingredient",
+   "data": 10
+  },
+  "B": {
+   "type": "forge:ore_dict",
+   "ore": "plateBrass"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  }
+ }
+}

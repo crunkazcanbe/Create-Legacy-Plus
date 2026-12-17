@@ -1,0 +1,17 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "create:nyx_bricks"
+    }
+  },
+  "result": {
+    "item": "create:nyx_bricks_stairs",
+    "count": 4
+  }
+}

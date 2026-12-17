@@ -1,0 +1,15 @@
+{
+ "type": "forge:ore_shapeless",
+ "ingredients": [
+  {
+   "item": "create:train_wheel"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "dyePurple"
+  }
+ ],
+ "result": {
+  "item": "create:purple_train_wheel"
+ }
+}

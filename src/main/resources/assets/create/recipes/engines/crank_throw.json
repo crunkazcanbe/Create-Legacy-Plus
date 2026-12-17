@@ -1,0 +1,23 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:crank_throw",
+  "count": 1
+ },
+ "pattern": [
+  "IA",
+  "C "
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "A": {
+   "item": "create:ingredient",
+   "data": 15
+  },
+  "C": {
+   "item": "create:engine_crankshaft"
+  }
+ }
+}

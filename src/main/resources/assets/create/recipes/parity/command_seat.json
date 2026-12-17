@@ -1,0 +1,31 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "W  ",
+    "WBL",
+    "CAC"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:wool",
+      "data": 32767
+    },
+    "B": {
+      "item": "create:ingredient",
+      "data": 18
+    },
+    "L": {
+      "item": "create:linked_controller"
+    },
+    "C": {
+      "item": "create:cogwheel_small"
+    },
+    "A": {
+      "item": "create:casing",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "create:command_seat"
+  }
+}

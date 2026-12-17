@@ -39,8 +39,16 @@ public class ItemSchematic extends Item {
         this.setUnlocalizedName("create.schematic");
     }
 
-    public static ItemStack create(String file, String owner, BlockPos bounds) {
-        ItemStack s = new ItemStack(ItemInit.SCHEMATIC);
+    /** Clockwork Ship Schematic (VDex blueprint): a schematic item under its own name */
+    protected ItemSchematic(String name) {
+        this.setMaxStackSize(1);
+        this.setRegistryName("create", name);
+    }
+
+    public static ItemStack create(String file, String owner, BlockPos bounds) { return create(ItemInit.SCHEMATIC, file, owner, bounds); }
+
+    public static ItemStack create(Item item, String file, String owner, BlockPos bounds) {
+        ItemStack s = new ItemStack(item);
         NBTTagCompound t = new NBTTagCompound();
         t.setBoolean(DEPLOYED, false);
         t.setString(OWNER, owner);

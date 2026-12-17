@@ -1,0 +1,8 @@
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "bottom": "create:block/parity/smooth_nyx",
+    "top": "create:block/parity/smooth_nyx",
+    "side": "create:block/parity/smooth_nyx"
+  }
+}

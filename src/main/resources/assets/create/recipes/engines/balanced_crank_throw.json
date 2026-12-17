@@ -1,0 +1,15 @@
+{
+ "type": "forge:ore_shapeless",
+ "ingredients": [
+  {
+   "item": "create:crank_throw"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "ingotZinc"
+  }
+ ],
+ "result": {
+  "item": "create:balanced_crank_throw"
+ }
+}

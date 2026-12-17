@@ -7,7 +7,12 @@ import com.melonstudios.melonlib.tileentity.ISyncedTE;
 import io.netty.buffer.ByteBuf;
 import nl.melonstudios.create.util.ClientTeSync;
 import org.spongepowered.asm.mixin.Mixin;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.PacketBuffer;
+import net.minecraftforge.fml.common.network.internal.FMLProxyPacket;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * MelonLib applies tile-entity sync packets on the netty thread. Create's tiles then change lists the client thread
@@ -20,5 +25,12 @@ public class MixinCPacketSyncTE {
             target = "Lcom/melonstudios/melonlib/tileentity/ISyncedTE;readPacket(Lio/netty/buffer/ByteBuf;)V"))
     private void create$readOnClientThread(ISyncedTE te, ByteBuf buf, Operation<Void> op) {
         ClientTeSync.readLater(te, buf);
+    }
+
+    // On the first join after launch the server can sync a tile before the client world exists -> MelonLib NPEs on
+    // the null world and the player is disconnected. Drop it: the chunk data that follows carries the tile's full state.
+    @Inject(method = "handle", at = @At("HEAD"), cancellable = true)
+    private void create$dropWithoutWorld(PacketBuffer data, CallbackInfoReturnable<FMLProxyPacket> cir) {
+        if (Minecraft.getMinecraft().world == null) cir.setReturnValue(null);
     }
 }

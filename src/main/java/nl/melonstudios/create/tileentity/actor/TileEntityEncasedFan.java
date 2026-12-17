@@ -41,7 +41,32 @@ public class TileEntityEncasedFan extends TileEntityKinetic {
     private static final String KEY = "CreateFanTime";
     private static final String KIND = "CreateFanKind";
 
-    public enum Kind { NONE, WASHING, BLASTING, HAUNTING, SMOKING }   // append only: the ordinal is saved on items
+    public enum Kind { NONE, WASHING, BLASTING, HAUNTING, SMOKING, EXTRA_0, EXTRA_1, EXTRA_2, EXTRA_3 }   // append only: the ordinal is saved on items
+
+    /**
+     * Add-on fan processing types (Create's FanProcessingType registry): EXTRA_n = EXTRA.get(n), at most 4.
+     * Checked before the built-in catalysts, in registration order.
+     */
+    public interface ExtraType {
+        /** the air at p (block state s) passes this type's catalyst */
+        boolean isCatalyst(net.minecraft.world.World w, BlockPos p, IBlockState s);
+        /** what a stack turns into; check = only answer "can it be processed" (non-empty list) */
+        List<ItemStack> results(ItemStack in, Random r, boolean check);
+        default void affect(net.minecraft.entity.EntityLivingBase e) { }
+        /** client: over items being processed */
+        default void processingParticles(net.minecraft.world.World w, double x, double y, double z) { }
+        /** client: the air flow wisp colour past the catalyst (two ends of a random mix) */
+        default int[] flowColours() { return new int[]{0xEEEEEE, 0xEEEEEE}; }
+        /** client: an extra particle now and then from a wisp past the catalyst */
+        default void flowExtra(net.minecraft.world.World w, double x, double y, double z, double mx, double my, double mz, Random r) { }
+    }
+    public static final List<ExtraType> EXTRA = new ArrayList<>();
+
+    @javax.annotation.Nullable
+    public static ExtraType extra(Kind k) {
+        int i = k.ordinal() - Kind.EXTRA_0.ordinal();
+        return i >= 0 && i < EXTRA.size() ? EXTRA.get(i) : null;
+    }
 
     private int range;
     private Kind kind = Kind.NONE;
@@ -95,6 +120,8 @@ public class TileEntityEncasedFan extends TileEntityKinetic {
 
     /** Create FanProcessingType.affectEntity */
     private static void affect(net.minecraft.entity.EntityLivingBase e, Kind k) {
+        ExtraType x = extra(k);
+        if (x != null) { x.affect(e); return; }
         switch (k) {
             case WASHING: if (e.isBurning()) e.extinguish(); if (e instanceof net.minecraft.entity.monster.EntityEnderman || e instanceof net.minecraft.entity.monster.EntitySnowman || e instanceof net.minecraft.entity.monster.EntityBlaze) e.attackEntityFrom(net.minecraft.util.DamageSource.DROWN, 2); break;
             case SMOKING: if (!e.isImmuneToFire()) { e.setFire(2); e.attackEntityFrom(net.minecraft.util.DamageSource.IN_FIRE, 2); } break;
@@ -186,6 +213,7 @@ public class TileEntityEncasedFan extends TileEntityKinetic {
 
     /** Create's fan_processing_catalysts tags: water; fire / lit burner / smouldering blaze; lava / kindled+ blaze; soul fire */
     private Kind catalyst(IBlockState s, BlockPos p) {
+        for (int i = 0; i < EXTRA.size() && i < 4; i++) if (EXTRA.get(i).isCatalyst(this.world, p, s)) return Kind.values()[Kind.EXTRA_0.ordinal() + i];
         if (s.getBlock() == Blocks.FIRE) return this.world.getBlockState(p.down()).getBlock() == Blocks.SOUL_SAND ? Kind.HAUNTING : Kind.SMOKING;
         if (s.getBlock() instanceof nl.melonstudios.create.block.BlockBlazeBurner) {
             switch (s.getValue(nl.melonstudios.create.block.BlockBlazeBurner.VARIANT)) {
@@ -237,6 +265,8 @@ public class TileEntityEncasedFan extends TileEntityKinetic {
 
     /** what a stack turns into; check=true only answers "can it be processed" (non-empty list) */
     private List<ItemStack> results(ItemStack in, Random r, boolean check) {
+        ExtraType x = extra(this.kind);
+        if (x != null) return x.results(in, r, check);
         List<ItemStack> out = new ArrayList<>();
         int n = in.getCount();
         if (this.kind == Kind.SMOKING || this.kind == Kind.BLASTING) {
@@ -343,6 +373,8 @@ public class TileEntityEncasedFan extends TileEntityKinetic {
     public static void processingParticles(net.minecraft.world.World w, Kind k, double x, double y, double z) {
         Random r = w.rand;
         if (r.nextInt(8) != 0) return;
+        ExtraType et = extra(k);
+        if (et != null) { et.processingParticles(w, x, y, z); return; }
         switch (k) {
             case BLASTING: w.spawnParticle(EnumParticleTypes.SMOKE_LARGE, x, y + .25, z, 0, 1 / 16.0, 0); break;
             case SMOKING:   // Create's POOF; 1.12's EXPLOSION_NORMAL is up to 0.7 block wide, so only every other roll

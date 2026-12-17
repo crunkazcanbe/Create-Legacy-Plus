@@ -81,6 +81,10 @@ public final class LocoClient2 {
 
     @SubscribeEvent
     public static void itemColors(ColorHandlerEvent.Item event) {
+        java.util.List<Item> pieces = new java.util.ArrayList<>();   // bogey pieces + coloured wheels: greyscale icon tinted by colour
+        for (java.util.Map<String, BogeyPieces.PieceItem> m : BogeyPieces.ITEMS.values()) pieces.addAll(m.values());
+        pieces.addAll(BogeyPieces.WHEEL_ITEMS.values());
+        event.getItemColors().registerItemColorHandler((st, tint) -> tint == 0 ? BogeyPieces.tint(((BogeyPieces.PieceItem) st.getItem()).color) : -1, pieces.toArray(new Item[0]));
         event.getItemColors().registerItemColorHandler((st, tint) -> tint == 0 && st.getItem() instanceof ItemBlock ? Boilers.rgb(((Boilers.Painted) ((ItemBlock) st.getItem()).getBlock()).color()) : -1,
                 painted().toArray(new Block[0]));
     }

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "R",
+  "B",
+  "S"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "B": {
+   "item": "create:casing",
+   "data": 0
+  },
+  "S": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "item": "create:redstone_converter",
+  "count": 1
+ }
+}

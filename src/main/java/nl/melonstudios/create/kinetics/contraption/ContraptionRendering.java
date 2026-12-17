@@ -13,6 +13,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import nl.melonstudios.create.CreateLegacy;
 import nl.melonstudios.create.entity.EntityContraptionBase;
+import nl.melonstudios.create.util.PerFrameDebugInfo;
 
 import javax.annotation.Nullable;
 import java.util.*;
@@ -162,6 +163,46 @@ public class ContraptionRendering {
     @SideOnly(Side.CLIENT)
     public static float pt() {
         return mc.isGamePaused() ? 1.0F : mc.getRenderPartialTicks();
+    }
+
+    /**
+     * Draws every contraption's block layer. Called at the end of RenderGlobal.renderBlockLayer, which both vanilla
+     * and Celeritas (an @Overwrite there) still run once per layer, so this works with either chunk renderer.
+     * camX/Y/Z = the interpolated view entity position the terrain was drawn relative to.
+     */
+    @SideOnly(Side.CLIENT)
+    public static void renderLayer(BlockRenderLayer layer, double camX, double camY, double camZ) {
+        mc.mcProfiler.startSection("contraptions");
+        if (layer == BlockRenderLayer.SOLID) collectContraptions(mc.world);
+        List<EntityContraptionBase> entities = getCollectedContraptions();
+        if (!entities.isEmpty()) {
+            mc.entityRenderer.enableLightmap();
+            GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
+            GlStateManager.enableTexture2D();
+            mc.getTextureManager().bindTexture(net.minecraft.client.renderer.texture.TextureMap.LOCATION_BLOCKS_TEXTURE);
+            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+            GlStateManager.pushMatrix();
+            GlStateManager.translate(-camX, -camY, -camZ);
+            float pt = pt();
+            for (EntityContraptionBase entity : entities) {
+                Contraption contraption = entity.attachedContraption();
+                int[] list = contraption == null ? null : getListNoCreate(contraption);
+                if (list == null) {
+                    PerFrameDebugInfo.contraptionsSkipped[layer.ordinal()]++;
+                    continue;
+                }
+                GlStateManager.pushMatrix();
+                boolean onShip = nl.melonstudios.create.util.ShipSpace.beginRender(entity, pt);
+                entity.applyRenderTransforms(pt);
+                GlStateManager.callList(list[layer.ordinal()]);
+                if (onShip) nl.melonstudios.create.util.ShipSpace.endRender(entity);
+                GlStateManager.popMatrix();
+                PerFrameDebugInfo.contraptionsRendered[layer.ordinal()]++;
+            }
+            GlStateManager.popMatrix();
+            mc.entityRenderer.disableLightmap();
+        }
+        mc.mcProfiler.endSection();
     }
 
     public static String formatList(int[] list) {

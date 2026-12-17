@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "create:block/parity/smooth_wanderlite",
+    "top": "create:block/parity/smooth_wanderlite",
+    "side": "create:block/parity/smooth_wanderlite"
+  }
+}

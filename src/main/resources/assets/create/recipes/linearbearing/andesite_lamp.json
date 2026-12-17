@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " A ",
+  "AGA",
+  " R "
+ ],
+ "key": {
+  "A": {
+   "item": "create:ingredient",
+   "data": 15
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "create:andesite_lamp",
+  "count": 2
+ }
+}

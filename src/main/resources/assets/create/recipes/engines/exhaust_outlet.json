@@ -1,0 +1,20 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:exhaust_outlet",
+  "count": 1
+ },
+ "pattern": [
+  "S",
+  "M"
+ ],
+ "key": {
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "M": {
+   "item": "create:exhaust_manifold"
+  }
+ }
+}

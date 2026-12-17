@@ -1,0 +1,25 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:condenser",
+  "count": 1
+ },
+ "pattern": [
+  "CCC",
+  "CPC",
+  "SSS"
+ ],
+ "key": {
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "plateCopper"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "P": {
+   "item": "create:fluid_pipe"
+  }
+ }
+}

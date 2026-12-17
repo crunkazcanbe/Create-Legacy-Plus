@@ -1,3 +1,4 @@
 {
-  "parent": "create:block/bitsnbobs/large_flanged_cogwheel"
+  "parent": "create:block/bitsnbobs/large_flanged_cogwheel",
+  "display": {"gui": {"rotation": [30, -135, 0], "translation": [0, 0, 0], "scale": [0.446, 0.446, 0.446]}}
 }

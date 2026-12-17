@@ -1,0 +1,25 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:precision_cylinder",
+  "count": 1
+ },
+ "pattern": [
+  "B",
+  "C",
+  "M"
+ ],
+ "key": {
+  "B": {
+   "type": "forge:ore_dict",
+   "ore": "plateBrass"
+  },
+  "C": {
+   "item": "create:cylinder"
+  },
+  "M": {
+   "item": "create:ingredient",
+   "data": 14
+  }
+ }
+}

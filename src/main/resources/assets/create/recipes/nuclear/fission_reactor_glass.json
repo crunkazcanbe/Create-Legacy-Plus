@@ -1,0 +1,21 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:fission_reactor_glass",
+  "count": 4
+ },
+ "pattern": [
+  " C ",
+  "CGC",
+  " C "
+ ],
+ "key": {
+  "C": {
+   "item": "create:fission_reactor_casing"
+  },
+  "G": {
+   "type": "forge:ore_dict",
+   "ore": "blockGlass"
+  }
+ }
+}

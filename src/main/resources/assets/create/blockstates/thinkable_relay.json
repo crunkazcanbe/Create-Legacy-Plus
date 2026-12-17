@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:parity/thinkable_relay"
+    },
+    "facing=east": {
+      "model": "create:parity/thinkable_relay",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:parity/thinkable_relay",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:parity/thinkable_relay",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "create:parity/thinkable_relay"
+    },
+    "facing=down": {
+      "model": "create:parity/thinkable_relay"
+    }
+  }
+}

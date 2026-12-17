@@ -1,0 +1,28 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " R ",
+    "LCL",
+    " P "
+  ],
+  "key": {
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    },
+    "L": {
+      "item": "create:redstone_linker"
+    },
+    "C": {
+      "item": "create:casing",
+      "data": 2
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 14
+    }
+  },
+  "result": {
+    "item": "create:combobulator"
+  }
+}

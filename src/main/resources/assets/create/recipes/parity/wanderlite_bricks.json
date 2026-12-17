@@ -1,0 +1,16 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "create:smooth_wanderlite"
+    }
+  },
+  "result": {
+    "item": "create:wanderlite_bricks",
+    "count": 4
+  }
+}

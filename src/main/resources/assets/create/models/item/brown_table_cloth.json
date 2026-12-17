@@ -1,3 +1,4 @@
 {
-  "parent": "create:block/lp/table_cloth_brown"
+  "parent": "create:block/lp/table_cloth_brown",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, 5.75, 0], "scale": [0.625, 0.625, 0.625]}}
 }

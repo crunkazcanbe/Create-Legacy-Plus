@@ -1,0 +1,22 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:uranium_fuel_rod",
+  "count": 1
+ },
+ "pattern": [
+  "PUP",
+  "PUP",
+  "PUP"
+ ],
+ "key": {
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "U": {
+   "type": "forge:ore_dict",
+   "ore": "ingotUranium"
+  }
+ }
+}

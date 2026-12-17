@@ -30,6 +30,9 @@ public class EncasedFlangedCog extends BlockEncasedCogwheel implements IFlangedC
         super(brass, large, (brass ? "brass" : "andesite") + "_encased_" + (large ? "large_" : "") + "flanged_cogwheel");
     }
 
+    /** industrial / weathered iron casings (IronEncased) reuse everything but the name */
+    protected EncasedFlangedCog(boolean brass, boolean large, String name) { super(brass, large, name); }
+
     private BlockFlangedCog bare() { return this.large ? BnbInit.LARGE_FLANGED_COGWHEEL : BnbInit.SMALL_FLANGED_COGWHEEL; }
 
     /** same shaft rule as Create's casing: shafts only on the ends something connects to */

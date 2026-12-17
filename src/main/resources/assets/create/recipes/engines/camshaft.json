@@ -1,0 +1,21 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:camshaft",
+  "count": 2
+ },
+ "pattern": [
+  "S",
+  "A",
+  "S"
+ ],
+ "key": {
+  "S": {
+   "item": "create:shaft"
+  },
+  "A": {
+   "item": "create:ingredient",
+   "data": 15
+  }
+ }
+}

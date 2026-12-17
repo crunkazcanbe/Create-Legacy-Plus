@@ -1,0 +1,28 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:engine_battery",
+  "count": 1
+ },
+ "pattern": [
+  "ZS",
+  "RC"
+ ],
+ "key": {
+  "Z": {
+   "type": "forge:ore_dict",
+   "ore": "ingotZinc"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "plateCopper"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "C": {
+   "item": "create:casing",
+   "data": 0
+  }
+ }
+}

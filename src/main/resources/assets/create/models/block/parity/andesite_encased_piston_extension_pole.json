@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "side": "create:block/andesite_casing",
+    "end": "create:block/parity/andesite_encased_pole_end",
+    "particle": "create:block/andesite_casing"
+  }
+}

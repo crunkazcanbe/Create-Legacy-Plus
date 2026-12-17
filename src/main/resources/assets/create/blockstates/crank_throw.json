@@ -1,0 +1,17 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "create:engines/crank_throw/block",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y": {
+   "model": "create:engines/crank_throw/block"
+  },
+  "axis=z": {
+   "model": "create:engines/crank_throw/block",
+   "x": 90,
+   "y": 180
+  }
+ }
+}

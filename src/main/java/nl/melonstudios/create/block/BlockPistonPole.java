@@ -73,6 +73,12 @@ public class BlockPistonPole extends Block {
     }
     //endregion
 
+    /** Bits 'n' Bobs: right-click with a casing (andesite / brass casing, industrial / weathered iron block) encases the pole */
+    @Override
+    public boolean onBlockActivated(net.minecraft.world.World w, BlockPos pos, IBlockState s, net.minecraft.entity.player.EntityPlayer pl, EnumHand hand, EnumFacing side, float hx, float hy, float hz) {
+        return nl.melonstudios.create.bitsnbobs.IronEncased.tryEncasePole(w, pos, s, pl.getHeldItem(hand));
+    }
+
     @Override
     protected BlockStateContainer createBlockState() {
         return new BlockStateContainer(this, AXIS);

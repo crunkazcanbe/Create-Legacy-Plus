@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "create:parity/smooth_nyx_slab"
+    },
+    "type=top": {
+      "model": "create:parity/smooth_nyx_slab_top"
+    },
+    "type=double": {
+      "model": "create:parity/smooth_nyx"
+    }
+  }
+}

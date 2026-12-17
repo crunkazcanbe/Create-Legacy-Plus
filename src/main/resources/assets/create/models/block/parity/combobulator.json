@@ -1,0 +1,42 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "top": "create:block/parity/combobulator_top",
+    "side": "create:block/parity/combobulator_side",
+    "particle": "create:block/parity/combobulator_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

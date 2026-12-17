@@ -1,0 +1,19 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:reactor_nozzle",
+  "count": 2
+ },
+ "pattern": [
+  "P",
+  "C"
+ ],
+ "key": {
+  "P": {
+   "item": "create:fluid_pipe"
+  },
+  "C": {
+   "item": "create:fission_reactor_casing"
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "side": "create:block/parity/clampotron_side",
+    "front": "create:block/parity/clampotron_front",
+    "back": "create:block/parity/clampotron_back",
+    "particle": "create:block/parity/clampotron_side"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        12,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#front"
+        },
+        "down": {
+          "texture": "#back"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        12,
+        4
+      ],
+      "to": [
+        12,
+        15,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#front"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

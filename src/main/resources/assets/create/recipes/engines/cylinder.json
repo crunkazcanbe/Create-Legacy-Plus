@@ -1,0 +1,22 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:cylinder",
+  "count": 2
+ },
+ "pattern": [
+  "I",
+  "C",
+  "I"
+ ],
+ "key": {
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "C": {
+   "item": "create:casing",
+   "data": 0
+  }
+ }
+}

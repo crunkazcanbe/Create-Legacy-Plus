@@ -54,6 +54,15 @@ import java.util.stream.Collectors;
 @SuppressWarnings("unused")
 public class ClientProxy extends CommonProxy {
     @Override
+    public void openNameplateEditor(net.minecraft.util.math.BlockPos pos, String name) { nl.melonstudios.create.aeronautics.SimParityClient.openEditor(pos, name); }
+
+    @Override
+    public void openCombobulator(net.minecraft.util.math.BlockPos pos) { nl.melonstudios.create.clockwork.CwParityClient.openCombobulator(pos); }
+
+    @Override
+    public void openPlottingTable(net.minecraft.util.math.BlockPos pos) { nl.melonstudios.create.clockwork.CwParityClient.openPlottingTable(pos); }
+
+    @Override
     public Side getSide() {
         return Side.CLIENT;
     }

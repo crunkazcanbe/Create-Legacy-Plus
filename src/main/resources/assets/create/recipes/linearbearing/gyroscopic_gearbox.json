@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "G",
+  "B"
+ ],
+ "key": {
+  "G": {
+   "item": "create:gyro_mechanism"
+  },
+  "B": {
+   "item": "create:casing",
+   "data": 2
+  }
+ },
+ "result": {
+  "item": "create:gyroscopic_gearbox",
+  "count": 1
+ }
+}

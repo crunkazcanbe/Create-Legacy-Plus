@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " I ",
+  "EBE",
+  " S "
+ ],
+ "key": {
+  "S": {
+   "item": "create:shaft"
+  },
+  "E": {
+   "item": "create:ingredient",
+   "data": 10
+  },
+  "B": {
+   "item": "create:casing",
+   "data": 0
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "create:magnetic_port",
+  "count": 1
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "bottom": "create:block/parity/nyx_bricks",
+    "top": "create:block/parity/nyx_bricks",
+    "side": "create:block/parity/nyx_bricks"
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "type": "forge:ore_shapeless",
+ "ingredients": [
+  {
+   "item": "create:industrial_coupling_rods"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "dyeBrown"
+  }
+ ],
+ "result": {
+  "item": "create:brown_coupling_rods"
+ }
+}

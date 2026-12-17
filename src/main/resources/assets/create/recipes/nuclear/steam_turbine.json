@@ -1,0 +1,29 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:steam_turbine",
+  "count": 1
+ },
+ "pattern": [
+  "PFP",
+  "SCS",
+  "PFP"
+ ],
+ "key": {
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "F": {
+   "item": "create:ingredient",
+   "data": 7
+  },
+  "S": {
+   "item": "create:shaft"
+  },
+  "C": {
+   "item": "create:casing",
+   "data": 2
+  }
+ }
+}

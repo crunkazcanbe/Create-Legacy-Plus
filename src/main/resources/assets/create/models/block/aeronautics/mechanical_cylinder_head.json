@@ -1,0 +1,74 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "particle": "create:block/aeronautics/mechanical_cylinder_head",
+  "head": "create:block/aeronautics/mechanical_cylinder_head",
+  "rod": "create:block/aeronautics/mechanical_cylinder_rod"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    12,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#head"
+    },
+    "south": {
+     "texture": "#head"
+    },
+    "east": {
+     "texture": "#head"
+    },
+    "west": {
+     "texture": "#head"
+    },
+    "up": {
+     "texture": "#head"
+    },
+    "down": {
+     "texture": "#head"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    11,
+    5
+   ],
+   "to": [
+    11,
+    12,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rod"
+    },
+    "south": {
+     "texture": "#rod"
+    },
+    "east": {
+     "texture": "#rod"
+    },
+    "west": {
+     "texture": "#rod"
+    },
+    "up": {
+     "texture": "#rod"
+    },
+    "down": {
+     "texture": "#rod"
+    }
+   }
+  }
+ ]
+}

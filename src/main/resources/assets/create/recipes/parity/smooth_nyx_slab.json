@@ -1,0 +1,15 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "create:smooth_nyx"
+    }
+  },
+  "result": {
+    "item": "create:smooth_nyx_slab",
+    "count": 6
+  }
+}

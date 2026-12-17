@@ -1,0 +1,8 @@
+{
+ "parent": "block/orientable",
+ "textures": {
+  "front": "create:block/nuclear/nozzle_2",
+  "side": "create:block/nuclear/reactor_casing",
+  "top": "create:block/nuclear/reactor_casing"
+ }
+}

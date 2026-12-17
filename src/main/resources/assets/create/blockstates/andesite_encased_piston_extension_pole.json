@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "axis=x,empty=false": {
+      "model": "create:parity/andesite_encased_piston_extension_pole",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,empty=true": {
+      "model": "create:parity/andesite_encased_piston_extension_pole_empty",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,empty=false": {
+      "model": "create:parity/andesite_encased_piston_extension_pole"
+    },
+    "axis=y,empty=true": {
+      "model": "create:parity/andesite_encased_piston_extension_pole_empty"
+    },
+    "axis=z,empty=false": {
+      "model": "create:parity/andesite_encased_piston_extension_pole",
+      "x": 90
+    },
+    "axis=z,empty=true": {
+      "model": "create:parity/andesite_encased_piston_extension_pole_empty",
+      "x": 90
+    }
+  }
+}

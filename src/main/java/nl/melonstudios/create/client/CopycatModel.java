@@ -46,7 +46,7 @@ public final class CopycatModel implements IBakedModel {
         for (ModelResourceLocation key : new ArrayList<>(event.getModelRegistry().getKeys())) {
             if (!"create".equals(key.getResourceDomain()) || "inventory".equals(key.getVariant())) continue;
             String p = key.getResourcePath();
-            if (p.equals("copycat_panel") || p.equals("copycat_step") || p.equals("copycat_bars") || p.equals("copycat_headstock"))
+            if (p.equals("copycat_panel") || p.equals("copycat_step") || p.equals("copycat_bars") || p.equals("copycat_headstock") || p.equals("slippery_copycat"))
                 event.getModelRegistry().putObject(key, new CopycatModel(event.getModelRegistry().getObject(key)));
         }
     }

@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["AAA","A A","AAA"],"key":{"A":{"item":"create:ingredient","data":15}},"result":{"item":"create:casing_frame","count":4}}

@@ -159,6 +159,15 @@ public class CommonProxy {
 
     public void pork() {}
 
+    /** Create Simulated nameplate: open the name editor (client only) */
+    public void openNameplateEditor(net.minecraft.util.math.BlockPos pos, String name) {}
+
+    /** Clockwork combobulator: open its function screen (client only) */
+    public void openCombobulator(net.minecraft.util.math.BlockPos pos) {}
+
+    /** Clockwork plotting table: list the thinkable devices around it (client only) */
+    public void openPlottingTable(net.minecraft.util.math.BlockPos pos) {}
+
     private void registerTE(Class<? extends TileEntity> te, String name) {
         GameRegistry.registerTileEntity(te, create(name));
     }

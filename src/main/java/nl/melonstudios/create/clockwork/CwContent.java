@@ -288,6 +288,7 @@ public final class CwContent {
         te(CwPhys.HingeTE.class, "cw_hinge");
         te(CwPhys.SpinoffTE.class, "cw_spinoff_bearing");
         te(CwPhys.PlateTE.class, "cw_joint_plate");
+        CwParity.registerBlocks(event);   // 12-09 parity pass
     }
 
     static void entities(RegistryEvent.Register<net.minecraftforge.fml.common.registry.EntityEntry> event) {
@@ -316,6 +317,7 @@ public final class CwContent {
         ITEMS.add(HANDHELD_DRILL);
         ITEMS.add(HANDHELD_SAW);
         for (Item i : ITEMS) event.getRegistry().register(i);
+        CwParity.registerItems(event);   // 12-09 parity pass
         for (Block b : new Block[]{FLAP_BEARING, SMART_FLAP_BEARING, BRASS_PROPELLER_BEARING, BLADE_CONTROLLER, GIMBAL_BEARING, STERLING_ENGINE})
             BlockDictionary.registerOre("create:wrenchPickup", b, true);
         // neighbouring panels of one kind + axis move together on contraptions (a flap row on a flap bearing)
@@ -368,6 +370,7 @@ public final class CwContent {
         event.registerStress(JURYRIGGED_PROPELLER_BEARING, 2.0F);
         event.registerStress(PHYS_BEARING, 4.0F);
         event.registerStress(PHYS_PISTON, 4.0F);
+        CwParityMachines.stress(event);   // 12-09 parity pass
     }
 
     @Nullable

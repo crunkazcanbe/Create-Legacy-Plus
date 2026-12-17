@@ -1,0 +1,19 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:exhaust_manifold",
+  "count": 2
+ },
+ "pattern": [
+  "SPS"
+ ],
+ "key": {
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "P": {
+   "item": "create:fluid_pipe"
+  }
+ }
+}

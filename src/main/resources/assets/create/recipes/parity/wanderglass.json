@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "GGG",
+    "GIG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "blockGlass"
+    },
+    "I": {
+      "item": "create:wanderlite_crystal"
+    }
+  },
+  "result": {
+    "item": "create:wanderglass",
+    "count": 8
+  }
+}

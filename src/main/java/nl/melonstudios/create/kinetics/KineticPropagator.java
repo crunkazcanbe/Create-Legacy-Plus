@@ -55,7 +55,7 @@ public class KineticPropagator {
             final float custom = from.propagateRotationTo(to, stateFrom, stateTo, diff, connectedByAxis, connectedByAxis);
             if (custom != 0.0F) return custom;
             // Bits 'n' Bobs gargantuan cogwheel: it knows the ratio both ways, the small cog does not
-            if (to instanceof nl.melonstudios.create.bitsnbobs.Gigantic.TE) {
+            if (to instanceof nl.melonstudios.create.bitsnbobs.Gigantic.TE || to instanceof IReverseConnection) {
                 final float reverse = to.propagateRotationTo(from, stateTo, stateFrom, BlockPos.ORIGIN.subtract(diff), connectedByAxis, connectedByAxis);
                 if (reverse != 0.0F) return 1.0F / reverse;
             }

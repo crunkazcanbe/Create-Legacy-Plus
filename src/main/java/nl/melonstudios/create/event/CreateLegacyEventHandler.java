@@ -274,8 +274,7 @@ public class CreateLegacyEventHandler {
         RayTraceResult result = mc.objectMouseOver;
         if (result == null || result.typeOfHit != RayTraceResult.Type.BLOCK) return java.util.Collections.emptyList();
         IBlockState state = mc.world.getBlockState(result.getBlockPos());
-        if (!(state.getBlock() instanceof IGoggleInfo)) return java.util.Collections.emptyList();
-        return ((IGoggleInfo) state.getBlock()).getGoggleInfo(mc.world, result.getBlockPos(), state);
+        return IGoggleInfo.collect(mc.world, result.getBlockPos(), state);
     }
 
     @SideOnly(Side.CLIENT)

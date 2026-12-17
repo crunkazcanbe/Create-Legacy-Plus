@@ -1,0 +1,24 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:spark_plug",
+  "count": 2
+ },
+ "pattern": [
+  "Q",
+  "I",
+  "R"
+ ],
+ "key": {
+  "Q": {
+   "item": "minecraft:quartz"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ }
+}

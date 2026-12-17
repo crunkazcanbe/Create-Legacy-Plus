@@ -1,0 +1,15 @@
+{
+ "type": "forge:ore_shapeless",
+ "ingredients": [
+  {
+   "item": "create:industrial_piston_set"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "dyeYellow"
+  }
+ ],
+ "result": {
+  "item": "create:yellow_piston_set"
+ }
+}

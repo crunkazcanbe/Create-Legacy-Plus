@@ -1,0 +1,19 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " D ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "D": {
+      "item": "create:duct"
+    }
+  },
+  "result": {
+    "item": "create:steam_generator"
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:turbocharger",
+  "count": 1
+ },
+ "pattern": [
+  "CBC",
+  "ISK",
+  "IBI"
+ ],
+ "key": {
+  "B": {
+   "type": "forge:ore_dict",
+   "ore": "ingotBrass"
+  },
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "ingotCopper"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "K": {
+   "item": "create:casing",
+   "data": 0
+  },
+  "S": {
+   "item": "create:shaft"
+  }
+ }
+}

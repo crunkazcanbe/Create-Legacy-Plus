@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,powered=false": {
+   "model": "create:linearbearing/redstone_converter",
+   "x": 0,
+   "y": 0
+  },
+  "facing=north,powered=true": {
+   "model": "create:linearbearing/redstone_converter_powered",
+   "x": 0,
+   "y": 0
+  },
+  "facing=south,powered=false": {
+   "model": "create:linearbearing/redstone_converter",
+   "x": 0,
+   "y": 180
+  },
+  "facing=south,powered=true": {
+   "model": "create:linearbearing/redstone_converter_powered",
+   "x": 0,
+   "y": 180
+  },
+  "facing=east,powered=false": {
+   "model": "create:linearbearing/redstone_converter",
+   "x": 0,
+   "y": 90
+  },
+  "facing=east,powered=true": {
+   "model": "create:linearbearing/redstone_converter_powered",
+   "x": 0,
+   "y": 90
+  },
+  "facing=west,powered=false": {
+   "model": "create:linearbearing/redstone_converter",
+   "x": 0,
+   "y": 270
+  },
+  "facing=west,powered=true": {
+   "model": "create:linearbearing/redstone_converter_powered",
+   "x": 0,
+   "y": 270
+  },
+  "facing=up,powered=false": {
+   "model": "create:linearbearing/redstone_converter",
+   "x": 270,
+   "y": 0
+  },
+  "facing=up,powered=true": {
+   "model": "create:linearbearing/redstone_converter_powered",
+   "x": 270,
+   "y": 0
+  },
+  "facing=down,powered=false": {
+   "model": "create:linearbearing/redstone_converter",
+   "x": 90,
+   "y": 0
+  },
+  "facing=down,powered=true": {
+   "model": "create:linearbearing/redstone_converter_powered",
+   "x": 90,
+   "y": 0
+  }
+ }
+}

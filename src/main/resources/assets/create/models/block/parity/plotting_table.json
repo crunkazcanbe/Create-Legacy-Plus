@@ -1,0 +1,42 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "top": "create:block/parity/plotting_table_top",
+    "side": "create:block/parity/plotting_table_side",
+    "particle": "create:block/parity/plotting_table_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

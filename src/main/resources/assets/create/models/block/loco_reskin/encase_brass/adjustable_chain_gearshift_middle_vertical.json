@@ -1,0 +1,6 @@
+{
+  "parent": "create:block/loco_reskin/encase_brass/encased_chain_drive/middle_vertical",
+  "textures": {
+    "side": "create:block/encase/brass_adjustable_chain_gearshift"
+  }
+}

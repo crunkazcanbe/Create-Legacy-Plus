@@ -449,6 +449,12 @@ public final class CwSensors {
 
         /** Clockwork's axialDistanceTo: degrees the ship turned the front about the reference axis (NaN = undefined) */
         double angle(@Nullable PhysicsObject ship, EnumFacing f) {
+            {   // 12-09 parity: a Lodefocus with a compass in front -> heading to the world spawn (Clockwork rotation sensor + lodestone lens)
+                Vector3d fw = ship == null ? vec(f) : dirToWorld(ship, vec(f));
+                Vector3d at = toWorld(ship, new Vector3d(this.pos.getX() + 0.5, this.pos.getY() + 0.5, this.pos.getZ() + 0.5));
+                double lf = CwParity.lodefocusHeading(this.world, this.pos, f, fw.x, fw.z, at.x, at.z);
+                if (!Double.isNaN(lf)) return lf;
+            }
             if (ship == null) return 0;
             Vector3d target = vec(f);
             Vector3d turned = dirToWorld(ship, vec(f));

@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "LIL",
+    "I I",
+    "LIL"
+  ],
+  "key": {
+    "L": {
+      "item": "create:lubricant"
+    },
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    }
+  },
+  "result": {
+    "item": "create:slicker",
+    "count": 4
+  }
+}

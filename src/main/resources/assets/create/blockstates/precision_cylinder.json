@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=down": {
+   "model": "create:engines/precision_cylinder/block",
+   "x": 180
+  },
+  "facing=east": {
+   "model": "create:engines/precision_cylinder/block",
+   "x": 90,
+   "y": 90
+  },
+  "facing=north": {
+   "model": "create:engines/precision_cylinder/block",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "create:engines/precision_cylinder/block",
+   "x": 90,
+   "y": 180
+  },
+  "facing=up": {
+   "model": "create:engines/precision_cylinder/block"
+  },
+  "facing=west": {
+   "model": "create:engines/precision_cylinder/block",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "create:aeronautics/mechanical_cylinder_head",
+   "x": 0,
+   "y": 0
+  },
+  "facing=down": {
+   "model": "create:aeronautics/mechanical_cylinder_head",
+   "x": 180,
+   "y": 0
+  },
+  "facing=north": {
+   "model": "create:aeronautics/mechanical_cylinder_head",
+   "x": 90,
+   "y": 0
+  },
+  "facing=south": {
+   "model": "create:aeronautics/mechanical_cylinder_head",
+   "x": 90,
+   "y": 180
+  },
+  "facing=east": {
+   "model": "create:aeronautics/mechanical_cylinder_head",
+   "x": 90,
+   "y": 90
+  },
+  "facing=west": {
+   "model": "create:aeronautics/mechanical_cylinder_head",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

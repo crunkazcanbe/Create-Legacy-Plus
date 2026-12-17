@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "ASA",
+  "DPD",
+  "DDD"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:stone",
+   "data": 5
+  },
+  "S": {
+   "item": "minecraft:slime_ball"
+  },
+  "P": {
+   "item": "create:ingredient",
+   "data": 24
+  },
+  "A": {
+   "item": "create:ingredient",
+   "data": 15
+  }
+ },
+ "result": {
+  "item": "create:linear_bearing",
+  "count": 1
+ }
+}

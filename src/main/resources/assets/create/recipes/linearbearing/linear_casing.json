@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "A A",
+  "D D",
+  "DDD"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:stone",
+   "data": 5
+  },
+  "A": {
+   "item": "create:ingredient",
+   "data": 15
+  }
+ },
+ "result": {
+  "item": "create:linear_casing",
+  "count": 2
+ }
+}

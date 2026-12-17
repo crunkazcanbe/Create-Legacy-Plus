@@ -162,7 +162,7 @@ public final class SchematicHandler {
 
     private static ItemStack findBlueprintInHand(EntityPlayerSP player) {
         ItemStack stack = player.getHeldItemMainhand();
-        if (stack.getItem() != ItemInit.SCHEMATIC || !ItemSchematic.hasFile(stack)) return null;
+        if (!(stack.getItem() instanceof ItemSchematic) || !ItemSchematic.hasFile(stack)) return null;
         activeSchematicItem = stack;
         activeHotbarSlot = player.inventory.currentItem;
         return stack;

@@ -1,0 +1,42 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "side": "create:block/parity/radiator_side",
+    "port": "create:block/parity/duct_port_copper",
+    "particle": "create:block/parity/radiator_side"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#port"
+        },
+        "down": {
+          "texture": "#port"
+        }
+      }
+    }
+  ]
+}

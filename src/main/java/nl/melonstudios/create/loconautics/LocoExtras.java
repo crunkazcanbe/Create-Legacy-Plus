@@ -161,6 +161,7 @@ public final class LocoExtras {
         for (EnumDyeColor c : EnumDyeColor.values()) ENGINES[c.getMetadata()] = named(new SmallEngine(c), c.getName() + "_small_combustion_engine", ItemInit.TAB_CREATE, true);
         ITEMS.add(HOSE);
         ITEMS.add(new BogeyItem());
+        BogeyPieces.register(ITEMS);
     }
 
     private static Fluid cerisene() {

@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "LCL",
+    "NHN",
+    "C C"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "N": {
+      "item": "create:nyx"
+    },
+    "H": {
+      "item": "minecraft:diamond_leggings"
+    },
+    "C": {
+      "item": "create:wanderlite_crystal"
+    }
+  },
+  "result": {
+    "item": "create:aeronaut_jumpers"
+  }
+}

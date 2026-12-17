@@ -1,0 +1,15 @@
+{
+ "type": "forge:ore_shapeless",
+ "ingredients": [
+  {
+   "item": "create:industrial_piston_frame"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "dyePurple"
+  }
+ ],
+ "result": {
+  "item": "create:purple_piston_frame"
+ }
+}

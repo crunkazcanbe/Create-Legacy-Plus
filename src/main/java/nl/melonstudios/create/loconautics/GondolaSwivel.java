@@ -151,9 +151,11 @@ public final class GondolaSwivel {
         public Contraption contraption;
         /** pendulum: swing angles (deg) about the cabin's x / z and their rates; host pivot history for its acceleration */
         public float swingX, swingZ, prevSwingX, prevSwingZ, yaw, prevYaw;
-        private double vx, vz;
-        @Nullable private Vec3d p1, p2;
+        private double vx, vz, velX, velZ;
+        @Nullable private Vec3d p1;
         private int lost;
+        /** the train we hang from (saved: entity numbers change on reload) */
+        @Nullable private java.util.UUID hostId;
 
         public Gondola(World w) { super(w); this.setSize(1, 1); }
 
@@ -242,6 +244,7 @@ public final class GondolaSwivel {
                     if (t.attachedContraption().blocks.get(at) != null && t.attachedContraption().blocks.get(at).getBlock() instanceof SwivelBlock) return onTrain(t, at);
                 }
                 if (this.world.isRemote) return null;
+                this.hostId = null;
                 this.dataManager.set(HOST, -1);   // the train is gone (disassembled): the swivel is a world block again where we last were
                 Vec3d lp = this.getPositionVector().addVector(0, 1, 0);
                 at = new BlockPos(MathHelper.floor(lp.x), MathHelper.floor(lp.y), MathHelper.floor(lp.z));
@@ -252,6 +255,20 @@ public final class GondolaSwivel {
                 return new Pivot(c, LocoPhysInit.inShipyard(at) ? LocoPhysInit.worldYaw(this.world, at, this.world.isRemote) : 0);
             }
             if (this.world.isRemote) return null;
+            // after a reload: our train by its id (entity numbers change; it may already be driving off, so not by distance)
+            // (by UUID from the world's entity table: contraption entities ignore setPosition, so right after loading
+            // both bounding boxes still sit at 0,0,0 and an area search finds nothing - that put the cabin down)
+            if (this.hostId != null && this.world instanceof net.minecraft.world.WorldServer) {
+                Entity e = ((net.minecraft.world.WorldServer) this.world).getEntityFromUuid(this.hostId);
+                if (e instanceof EntityContraptionTrain && !e.isDead && ((EntityContraptionTrain) e).attachedContraption() != null) {
+                    EntityContraptionTrain t = (EntityContraptionTrain) e;
+                    IBlockState st = t.attachedContraption().blocks.get(at);
+                    if (st != null && st.getBlock() instanceof SwivelBlock) {
+                        this.dataManager.set(HOST, t.getEntityId());
+                        return onTrain(t, at);
+                    }
+                }
+            }
             // the host became a physics car (Valkyrien Skies ship): the swivel now sits in ship space
             BlockPos onShip = LocoPhysInit.shipBlockNear(this.world, this.getPositionVector().addVector(0, 1, 0), LocoExtras.GONDOLA_SWIVEL);
             if (onShip != null) {
@@ -260,7 +277,7 @@ public final class GondolaSwivel {
             }
             // the host assembled into a train: find the swivel in a nearby train, close to where we last were
             Vec3d last = this.getPositionVector().addVector(0, 1, 0);
-            for (EntityContraptionTrain t : this.world.getEntitiesWithinAABB(EntityContraptionTrain.class, this.getEntityBoundingBox().grow(24))) {
+            for (EntityContraptionTrain t : this.world.getEntitiesWithinAABB(EntityContraptionTrain.class, new AxisAlignedBB(this.posX - 24, this.posY - 24, this.posZ - 24, this.posX + 24, this.posY + 24, this.posZ + 24))) {
                 Contraption c = t.attachedContraption();
                 if (c == null) continue;
                 for (Map.Entry<BlockPos, IBlockState> en : c.blocks.entrySet()) {
@@ -268,6 +285,7 @@ public final class GondolaSwivel {
                     Pivot p = onTrain(t, en.getKey());
                     if (p.pos.squareDistanceTo(last) < 9) {
                         this.dataManager.set(HOST, t.getEntityId());
+                        this.hostId = t.getUniqueID();
                         this.dataManager.set(AT, en.getKey());
                         this.dataManager.set(YAW0, p.yaw - this.yaw);   // keep the cabin's heading
                         return p;
@@ -277,11 +295,16 @@ public final class GondolaSwivel {
             return null;
         }
 
-        static Pivot onTrain(EntityContraptionTrain t, BlockPos local) {
+        static Pivot onTrain(EntityContraptionTrain t, BlockPos local) { return onTrain(t, local, 1); }
+
+        /** the swivel's centre on a train, at partial tick pt (render: the same interpolation the train body draws with) */
+        static Pivot onTrain(EntityContraptionTrain t, BlockPos local, float pt) {
             Vec3d f0 = t.assemblyForward();
-            Matrix4d m = new Matrix4d().rotateY(Math.toRadians(t.theta)).rotate(Math.toRadians(t.pitch), f0.z, 0, -f0.x);
+            float theta = t.prevTheta + MathHelper.wrapDegrees(t.theta - t.prevTheta) * pt, pitch = t.prevPitch + (t.pitch - t.prevPitch) * pt;
+            Matrix4d m = new Matrix4d().rotateY(Math.toRadians(theta)).rotate(Math.toRadians(pitch), -f0.z, 0, f0.x);
             Vector3d v = m.transformPosition(new Vector3d(local.getX(), local.getY(), local.getZ()));
-            return new Pivot(new Vec3d(t.posX + v.x, t.posY + v.y, t.posZ + v.z), t.theta);
+            double x = t.prevPosX + (t.posX - t.prevPosX) * pt, y = t.prevPosY + (t.posY - t.prevPosY) * pt, z = t.prevPosZ + (t.posZ - t.prevPosZ) * pt;
+            return new Pivot(new Vec3d(x + v.x, y + v.y, z + v.z), theta);
         }
 
         /** cabin origin (the block under the swivel) hangs 1 below the pivot, pendulum around the pivot */
@@ -308,22 +331,30 @@ public final class GondolaSwivel {
                 this.contraption.updatePoufs(this.world, this.posX, this.posY, this.posZ, this.matrix(1));
         }
 
-        /** damped pendulum (length ~1.6 blocks to the cabin's centre) driven by the pivot's acceleration, in the cabin's frame */
+        /**
+         * damped pendulum (length ~1.6 blocks to the cabin's centre) driven by the pivot's acceleration, in the cabin's frame.
+         * 12-10: the acceleration is the change of a smoothed velocity (raw second differences of the client's train
+         * position, which gets nudged by server syncs and kinks at slope ends, kicked the cabin 20-35 deg into pylons),
+         * the input is capped at 3 m/s2 and the swing at 12 deg, like a real cable car cabin.
+         */
         private void swing(Vec3d now) {
-            if (!this.dataManager.get(SWAY)) { this.swingX = this.swingZ = 0; this.vx = this.vz = 0; this.p2 = this.p1; this.p1 = now; return; }
-            if (this.p1 != null && this.p2 != null) {
-                double dt = 0.05, L = 1.6, g = 9.81, damp = 1.8;
-                double ax = (now.x - 2 * this.p1.x + this.p2.x) / (dt * dt), az = (now.z - 2 * this.p1.z + this.p2.z) / (dt * dt);
-                ax = MathHelper.clamp(ax, -12, 12); az = MathHelper.clamp(az, -12, 12);
+            if (!this.dataManager.get(SWAY)) { this.swingX = this.swingZ = 0; this.vx = this.vz = 0; this.p1 = now; this.velX = this.velZ = 0; return; }
+            if (this.p1 != null) {
+                double dt = 0.05, L = 1.6, g = 9.81, damp = 2.5;
+                double nvx = (now.x - this.p1.x) / dt, nvz = (now.z - this.p1.z) / dt;
+                if (Math.abs(nvx) > 40 || Math.abs(nvz) > 40) { nvx = this.velX; nvz = this.velZ; }   // teleport / re-sync: no kick
+                double svx = this.velX + (nvx - this.velX) * 0.25, svz = this.velZ + (nvz - this.velZ) * 0.25;
+                double ax = MathHelper.clamp((svx - this.velX) / dt, -3, 3), az = MathHelper.clamp((svz - this.velZ) / dt, -3, 3);
+                this.velX = svx; this.velZ = svz;
                 double sx = Math.toRadians(this.swingX), sz = Math.toRadians(this.swingZ);
                 // swingX tips toward -z when the pivot accelerates toward +z (the cabin lags), swingZ likewise on x
                 double accX = -(g / L) * Math.sin(sx) + (az / L) * Math.cos(sx) - damp * this.vx;
                 double accZ = -(g / L) * Math.sin(sz) - (ax / L) * Math.cos(sz) - damp * this.vz;
                 this.vx += accX * dt; this.vz += accZ * dt;
-                this.swingX = (float) MathHelper.clamp(Math.toDegrees(sx + this.vx * dt), -35, 35);
-                this.swingZ = (float) MathHelper.clamp(Math.toDegrees(sz + this.vz * dt), -35, 35);
+                this.swingX = (float) MathHelper.clamp(Math.toDegrees(sx + this.vx * dt), -12, 12);
+                this.swingZ = (float) MathHelper.clamp(Math.toDegrees(sz + this.vz * dt), -12, 12);
             }
-            this.p2 = this.p1; this.p1 = now;
+            this.p1 = now;
         }
 
         Matrix4d matrix(float pt) {
@@ -360,9 +391,22 @@ public final class GondolaSwivel {
         @Override public void placeBlocks() { this.putDown(); }
 
         @SideOnly(Side.CLIENT)
+        @Nullable
+        private Pivot renderPivot(float pt) {
+            if (this.dataManager.get(ON_CHAIN)) return null;
+            Entity e = this.world.getEntityByID(this.dataManager.get(HOST));
+            if (!(e instanceof EntityContraptionTrain) || ((EntityContraptionTrain) e).attachedContraption() == null) return null;
+            BlockPos at = this.dataManager.get(AT);
+            IBlockState st = ((EntityContraptionTrain) e).attachedContraption().blocks.get(at);
+            return st != null && st.getBlock() instanceof SwivelBlock ? onTrain((EntityContraptionTrain) e, at, pt) : null;
+        }
+
+        @SideOnly(Side.CLIENT)
         @Override
         public void applyRenderTransforms(float pt) {
-            GlStateManager.translate(MathHelper.clampedLerp(this.prevPosX, this.posX, pt), MathHelper.clampedLerp(this.prevPosY, this.posY, pt) + 1, MathHelper.clampedLerp(this.prevPosZ, this.posZ, pt));
+            Pivot host = this.renderPivot(pt);   // on a train: hang from where the train body is drawn this frame (no tick lag)
+            if (host != null) GlStateManager.translate(host.pos.x, host.pos.y, host.pos.z);
+            else GlStateManager.translate(MathHelper.clampedLerp(this.prevPosX, this.posX, pt), MathHelper.clampedLerp(this.prevPosY, this.posY, pt) + 1, MathHelper.clampedLerp(this.prevPosZ, this.posZ, pt));
             float sx = this.prevSwingX + (this.swingX - this.prevSwingX) * pt, sz = this.prevSwingZ + (this.swingZ - this.prevSwingZ) * pt;
             GlStateManager.rotate(sx, 1, 0, 0);   // pendulum about the swivel's pivot
             GlStateManager.rotate(sz, 0, 0, 1);
@@ -377,6 +421,7 @@ public final class GondolaSwivel {
             t.setFloat("Yaw0", this.dataManager.get(YAW0));
             t.setBoolean("Sway", this.dataManager.get(SWAY));
             t.setFloat("Yaw", this.yaw);
+            if (this.hostId != null) t.setUniqueId("Host", this.hostId);
             if (this.dataManager.get(ON_CHAIN)) { t.setLong("Wheel", this.dataManager.get(WHEEL).toLong()); t.setLong("Rel", this.dataManager.get(REL).toLong()); t.setFloat("ChainT", this.dataManager.get(CHAIN_T)); }
             return t;
         }
@@ -386,6 +431,7 @@ public final class GondolaSwivel {
             this.dataManager.set(YAW0, t.getFloat("Yaw0"));
             this.dataManager.set(SWAY, !t.hasKey("Sway") || t.getBoolean("Sway"));
             this.yaw = this.prevYaw = t.getFloat("Yaw");
+            this.hostId = t.hasUniqueId("Host") ? t.getUniqueId("Host") : null;
             if (t.hasKey("Wheel")) { this.dataManager.set(ON_CHAIN, true); this.dataManager.set(WHEEL, BlockPos.fromLong(t.getLong("Wheel"))); this.dataManager.set(REL, BlockPos.fromLong(t.getLong("Rel"))); this.dataManager.set(CHAIN_T, t.getFloat("ChainT")); }
         }
 

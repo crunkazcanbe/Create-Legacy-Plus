@@ -1,0 +1,34 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:reactor_control_desk",
+  "count": 1
+ },
+ "pattern": [
+  "ETE",
+  "BCB",
+  "WWW"
+ ],
+ "key": {
+  "E": {
+   "item": "create:ingredient",
+   "data": 10
+  },
+  "T": {
+   "type": "forge:ore_dict",
+   "ore": "paneGlass"
+  },
+  "B": {
+   "type": "forge:ore_dict",
+   "ore": "plateBrass"
+  },
+  "C": {
+   "item": "minecraft:comparator",
+   "data": 0
+  },
+  "W": {
+   "type": "forge:ore_dict",
+   "ore": "plankWood"
+  }
+ }
+}

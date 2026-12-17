@@ -99,6 +99,13 @@ public class ParticleAirFlow extends Particle {
                 if (this.rand.nextFloat() < 1 / 128F) soulFlame(this.world, this.posX, this.posY, this.posZ, this.motionX * .125, this.motionY * .125, this.motionZ * .125);
                 if (this.rand.nextFloat() < 1 / 32F) this.extra(EnumParticleTypes.SMOKE_NORMAL);
                 break;
+            default:   // add-on fan processing types
+                TileEntityEncasedFan.ExtraType x = TileEntityEncasedFan.extra(k);
+                if (x == null) break;
+                int[] c = x.flowColours();
+                this.color(mix(c[0], c[1], this.rand.nextFloat())); this.setAlphaF(MORPH_ALPHA); this.sprite(MORPH_SPRITE + this.rand.nextInt(3));
+                x.flowExtra(this.world, this.posX, this.posY, this.posZ, this.motionX * .125, this.motionY * .125, this.motionZ * .125, this.rand);
+                break;
         }
         this.motionX = dir.getFrontOffsetX() * scale;
         this.motionY = dir.getFrontOffsetY() * scale;

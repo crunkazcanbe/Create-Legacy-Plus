@@ -55,7 +55,7 @@ public class TileEntitySchematicannon extends TileEntity implements ITickable {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             switch (slot) {
-                case 0: return stack.getItem() == ItemInit.SCHEMATIC;
+                case 0: return stack.getItem() instanceof ItemSchematic;
                 case 2: return stack.getItem() == Items.BOOK || stack.getItem() == Items.WRITTEN_BOOK || stack.getItem() == Items.WRITABLE_BOOK;
                 case 4: return stack.getItem() == Items.GUNPOWDER;
                 default: return false;

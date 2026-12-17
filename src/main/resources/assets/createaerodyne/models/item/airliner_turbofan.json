@@ -1,23 +1,7 @@
 {
  "parent": "createaerodyne:block/airliner_turbofan_item",
  "display": {
-  "gui": {
-   "rotation": [
-    30,
-    225,
-    0
-   ],
-   "translation": [
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    0.9,
-    0.9,
-    0.9
-   ]
-  },
+  "gui": {"rotation": [30, 225, 0], "translation": [0.714, -0.714, 0], "scale": [0.643, 0.643, 0.643]},
   "ground": {
    "rotation": [
     0,

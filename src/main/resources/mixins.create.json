@@ -25,9 +25,7 @@
     "MixinMinecraft",
     "MixinPonderScene",
     "MixinRenderGlobal",
-    "MixinRenderList",
-    "MixinTileEntityRendererDispatcher",
-    "MixinVboRenderList"
+    "MixinTileEntityRendererDispatcher"
   ],
   "server": []
 }

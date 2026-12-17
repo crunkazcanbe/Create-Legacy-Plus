@@ -1,0 +1,19 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:split_pin",
+  "count": 2
+ },
+ "pattern": [
+  "N",
+  "I"
+ ],
+ "key": {
+  "N": {
+   "item": "minecraft:iron_nugget"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ }
+}

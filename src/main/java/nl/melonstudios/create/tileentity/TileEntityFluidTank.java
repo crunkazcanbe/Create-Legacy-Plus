@@ -223,6 +223,8 @@ public class TileEntityFluidTank extends TileEntity implements net.minecraft.uti
                 TileEntity o = this.world.getTileEntity(n);
                 if (o instanceof nl.melonstudios.create.tileentity.generator.TileEntitySteamEngine
                         && n.offset(((nl.melonstudios.create.tileentity.generator.TileEntitySteamEngine) o).facing().getOpposite()).equals(t.pos)) e++;
+                else if (o instanceof nl.melonstudios.create.util.interfaces.IBoilerAttachment
+                        && n.offset(((nl.melonstudios.create.util.interfaces.IBoilerAttachment) o).boilerSide()).equals(t.pos)) e++;   // Clockwork Steam Extractor
                 IBlockState ns = this.world.getBlockState(n);
                 if (ns.getBlock() instanceof nl.melonstudios.create.block.BlockSteamWhistle
                         && n.offset(nl.melonstudios.create.block.BlockSteamWhistle.attached(ns)).equals(t.pos)) wh++;

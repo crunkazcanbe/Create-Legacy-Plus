@@ -1,0 +1,19 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " N ",
+    "NSN"
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "N": {
+      "item": "create:ingredient",
+      "data": 20
+    }
+  },
+  "result": {
+    "item": "create:universal_shaft"
+  }
+}

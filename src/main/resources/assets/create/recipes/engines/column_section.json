@@ -1,0 +1,21 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:column_section",
+  "count": 2
+ },
+ "pattern": [
+  "SIS",
+  "I I",
+  "SIS"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  }
+ }
+}

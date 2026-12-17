@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "LCL",
+    "GHG"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "C": {
+      "item": "create:wanderlite_crystal"
+    },
+    "G": {
+      "item": "create:wanderglass"
+    },
+    "H": {
+      "item": "minecraft:diamond_helmet"
+    }
+  },
+  "result": {
+    "item": "create:aeronaut_goggles"
+  }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:fission_reactor_casing",
+  "count": 8
+ },
+ "pattern": [
+  "SPS",
+  "P P",
+  "SPS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stonebrick",
+   "data": 0
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  }
+ }
+}

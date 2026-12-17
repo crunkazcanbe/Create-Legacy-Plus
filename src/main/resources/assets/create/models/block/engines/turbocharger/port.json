@@ -1,0 +1,1 @@
+{"parent":"block/block","textures":{"flange":"create:block/engines/cast_iron","particle":"create:block/engines/cast_iron"},"elements":[{"from":[3,15,3],"to":[13,16,13],"faces":{"north":{"texture":"#flange"},"south":{"texture":"#flange"},"east":{"texture":"#flange"},"west":{"texture":"#flange"},"up":{"texture":"#flange"},"down":{"texture":"#flange"}}}]}

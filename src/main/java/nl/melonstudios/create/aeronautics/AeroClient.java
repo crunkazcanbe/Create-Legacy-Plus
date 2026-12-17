@@ -120,6 +120,7 @@ public final class AeroClient {
             ClientRegistry.bindTileEntitySpecialRenderer(AeroLinkage.JointTE.class, new LinkRenderer<>());
             ClientRegistry.bindTileEntitySpecialRenderer(AeroLinkage.RegulatorTE.class, new RegulatorRenderer());
             ClientRegistry.bindTileEntitySpecialRenderer(AeroLinkage.ConverterTE.class, new ConverterRenderer());
+            AeroLinearClient.register();
         }
     }
 

@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "extended=false,facing=up": {
+   "model": "create:aeronautics/mechanical_cylinder",
+   "x": 0,
+   "y": 0
+  },
+  "extended=true,facing=up": {
+   "model": "create:aeronautics/mechanical_cylinder_extended",
+   "x": 0,
+   "y": 0
+  },
+  "extended=false,facing=down": {
+   "model": "create:aeronautics/mechanical_cylinder",
+   "x": 180,
+   "y": 0
+  },
+  "extended=true,facing=down": {
+   "model": "create:aeronautics/mechanical_cylinder_extended",
+   "x": 180,
+   "y": 0
+  },
+  "extended=false,facing=north": {
+   "model": "create:aeronautics/mechanical_cylinder",
+   "x": 90,
+   "y": 0
+  },
+  "extended=true,facing=north": {
+   "model": "create:aeronautics/mechanical_cylinder_extended",
+   "x": 90,
+   "y": 0
+  },
+  "extended=false,facing=south": {
+   "model": "create:aeronautics/mechanical_cylinder",
+   "x": 90,
+   "y": 180
+  },
+  "extended=true,facing=south": {
+   "model": "create:aeronautics/mechanical_cylinder_extended",
+   "x": 90,
+   "y": 180
+  },
+  "extended=false,facing=east": {
+   "model": "create:aeronautics/mechanical_cylinder",
+   "x": 90,
+   "y": 90
+  },
+  "extended=true,facing=east": {
+   "model": "create:aeronautics/mechanical_cylinder_extended",
+   "x": 90,
+   "y": 90
+  },
+  "extended=false,facing=west": {
+   "model": "create:aeronautics/mechanical_cylinder",
+   "x": 90,
+   "y": 270
+  },
+  "extended=true,facing=west": {
+   "model": "create:aeronautics/mechanical_cylinder_extended",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

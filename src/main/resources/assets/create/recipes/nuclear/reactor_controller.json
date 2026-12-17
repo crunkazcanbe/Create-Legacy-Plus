@@ -1,0 +1,28 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:reactor_controller",
+  "count": 1
+ },
+ "pattern": [
+  "ETE",
+  "RCR"
+ ],
+ "key": {
+  "E": {
+   "item": "create:ingredient",
+   "data": 10
+  },
+  "T": {
+   "type": "forge:ore_dict",
+   "ore": "paneGlass"
+  },
+  "R": {
+   "type": "forge:ore_dict",
+   "ore": "dustRedstone"
+  },
+  "C": {
+   "item": "create:fission_reactor_casing"
+  }
+ }
+}

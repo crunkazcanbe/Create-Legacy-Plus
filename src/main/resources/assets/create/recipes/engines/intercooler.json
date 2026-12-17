@@ -1,0 +1,25 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:intercooler",
+  "count": 1
+ },
+ "pattern": [
+  "EIE",
+  "IBI",
+  "EIE"
+ ],
+ "key": {
+  "B": {
+   "type": "forge:ore_dict",
+   "ore": "ingotBrass"
+  },
+  "E": {
+   "type": "forge:ore_dict",
+   "ore": "plateCopper"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ }
+}

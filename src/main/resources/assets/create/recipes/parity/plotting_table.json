@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PPP",
+    "ACA",
+    " B "
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "C": {
+      "item": "create:combobulator"
+    },
+    "B": {
+      "item": "create:casing",
+      "data": 2
+    }
+  },
+  "result": {
+    "item": "create:plotting_table"
+  }
+}

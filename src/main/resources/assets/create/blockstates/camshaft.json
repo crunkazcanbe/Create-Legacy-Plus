@@ -1,0 +1,17 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "create:engines/camshaft/block",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y": {
+   "model": "create:engines/camshaft/block"
+  },
+  "axis=z": {
+   "model": "create:engines/camshaft/block",
+   "x": 90,
+   "y": 180
+  }
+ }
+}

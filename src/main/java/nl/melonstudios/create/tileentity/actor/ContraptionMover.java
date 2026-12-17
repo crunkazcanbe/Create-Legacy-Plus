@@ -210,9 +210,10 @@ public final class ContraptionMover {
             IBlockState pole = BlockInit.PISTON_POLE.getDefaultState().withProperty(BlockPistonPole.AXIS, facing.getAxis());
             for (int i = -behind; i <= ext; i++) {
                 BlockPos q = at.offset(facing, i);
-                if (i == 0 || !free(w, q, null)) continue;
-                w.setBlockState(q, i == ext ? BlockInit.PISTON_HEAD.getDefaultState().withProperty(BlockMechanicalPistonHead.FACING, facing)
-                        .withProperty(BlockMechanicalPistonHead.STICKY, p.isSticky()) : pole);
+                if (i == 0 || !free(w, q, null) && !(w.getBlockState(q).getBlock() instanceof nl.melonstudios.create.bitsnbobs.IronEncased.Pole)) continue;
+                if (i != ext) { nl.melonstudios.create.bitsnbobs.IronEncased.putPole(w, q, facing.getAxis()); continue; }
+                w.setBlockState(q, BlockInit.PISTON_HEAD.getDefaultState().withProperty(BlockMechanicalPistonHead.FACING, facing)
+                        .withProperty(BlockMechanicalPistonHead.STICKY, p.isSticky()));
             }
             p.numExtensionPoles = -1;
             if (keep && (behind > 0 || ext > 0 && p.isSticky())) { p.assemblyChanged = false; p.assemble(behind > 0); }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create:parity/command_seat"
+    },
+    "facing=east": {
+      "model": "create:parity/command_seat",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create:parity/command_seat",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create:parity/command_seat",
+      "y": 270
+    }
+  }
+}

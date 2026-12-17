@@ -14,6 +14,18 @@ public class TileEntityGlassFluidPipe extends TileEntitySimpleSynced implements 
     @Nullable
     public FluidStack fluid;
     private int ttl;
+    /** set by a fluid engine add-on: the fluid really stored in this pipe (amount = mB), kept until it changes */
+    public boolean stored;
+
+    /** add-on: show the real contents (null = empty); syncs when the fluid or its level visibly changes */
+    public void setStored(@Nullable FluidStack fs) {
+        this.stored = true;
+        FluidStack old = this.fluid;
+        boolean same = old == null ? fs == null : fs != null && old.isFluidEqual(fs) && Math.abs(old.amount - fs.amount) < 8;
+        if (same) return;
+        this.fluid = fs == null ? null : fs.copy();
+        this.syncToClient();
+    }
 
     public void show(FluidStack passed) {
         this.ttl = 12;
@@ -25,7 +37,7 @@ public class TileEntityGlassFluidPipe extends TileEntitySimpleSynced implements 
 
     @Override
     public void update() {
-        if (this.world.isRemote || this.fluid == null) return;
+        if (this.world.isRemote || this.fluid == null || this.stored) return;
         if (--this.ttl <= 0) {
             this.fluid = null;
             this.syncToClient();

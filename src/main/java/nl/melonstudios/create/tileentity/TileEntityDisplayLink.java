@@ -59,10 +59,15 @@ public class TileEntityDisplayLink extends TileEntity implements ITickable {
         return n >= 1000000 ? (n / 100000) / 10.0 + "M" : n >= 10000 ? (n / 1000) + "K" : String.valueOf(n);
     }
 
+    /** add-ons: display sources for any block (also ones without a tile entity); null = not theirs */
+    public interface Source { @javax.annotation.Nullable String read(net.minecraft.world.World world, BlockPos src, TileEntityDisplayLink link); }
+    public static final java.util.List<Source> EXTRA = new java.util.ArrayList<>();
+
     /** what the block we sit on has to say: "TOP|BOTTOM" */
     private String read() {
         EnumFacing f = this.world.getBlockState(this.pos).getValue(BlockDisplayLink.FACING);
         BlockPos src = this.pos.offset(f.getOpposite());
+        for (Source x : EXTRA) { String t = x.read(this.world, src, this); if (t != null) return t; }
         TileEntity te = this.world.getTileEntity(src);
         if (te instanceof IDisplaySource) return ((IDisplaySource) te).displayText();
         if (te instanceof TileEntityNixieTube && ((TileEntityNixieTube) te).text != null) return ((TileEntityNixieTube) te).text + "|";

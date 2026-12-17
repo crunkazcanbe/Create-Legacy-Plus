@@ -1,0 +1,22 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:steam_turbine_casing",
+  "count": 8
+ },
+ "pattern": [
+  "IBI",
+  "B B",
+  "IBI"
+ ],
+ "key": {
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "B": {
+   "type": "forge:ore_dict",
+   "ore": "plateBrass"
+  }
+ }
+}

@@ -124,11 +124,12 @@ def tex_boiler():
 def tex_parts():
     # driving wheel: iron tyre, 10 spokes, red hub (tinted hub would need tint on a TESR model - fixed red like the video)
     img, d = new()
-    d.ellipse((0, 0, 15, 15), fill=IRON[1] + (255,)); d.ellipse((1, 1, 14, 14), fill=IRON[4] + (255,)); d.ellipse((2, 2, 13, 13), fill=(0, 0, 0, 0))
+    # 12-10: rim ring + 10 two-pixel spokes + a big red boss (the old 1 px spokes vanished inside the new 3D tyre)
+    d.ellipse((0, 0, 15, 15), fill=IRON[1] + (255,)); d.ellipse((1, 1, 14, 14), fill=IRON[3] + (255,)); d.ellipse((2, 2, 13, 13), fill=(0, 0, 0, 0))
     for i in range(10):
-        a = math.radians(i * 36)
-        d.line((7.5, 7.5, 7.5 + 5.6 * math.cos(a), 7.5 + 5.6 * math.sin(a)), fill=IRON[3] + (255,))
-    d.ellipse((5, 5, 10, 10), fill=(150, 30, 34, 255)); d.ellipse((6, 6, 9, 9), fill=(190, 50, 50, 255)); d.point((7, 7), fill=IRON[5] + (255,))
+        a = math.radians(i * 36 + 9)
+        d.line((7.5, 7.5, 7.5 + 5.8 * math.cos(a), 7.5 + 5.8 * math.sin(a)), fill=IRON[2] + (255,), width=2)
+    d.ellipse((4, 4, 11, 11), fill=(130, 24, 28, 255)); d.ellipse((5, 5, 10, 10), fill=(175, 40, 42, 255)); d.ellipse((6, 6, 9, 9), fill=(205, 60, 58, 255)); d.point((7, 7), fill=IRON[5] + (255,)); d.point((8, 8), fill=IRON[5] + (255,))
     save_png(img, 'block/loconautics/wheel_face')
     img, d = new(fill=IRON[2] + (255,)); d.line((0, 0, 15, 0), fill=IRON[4] + (255,)); d.line((0, 15, 15, 15), fill=IRON[0] + (255,)); noise(img, 5, seed=4)
     save_png(img, 'block/loconautics/wheel_tread')
@@ -266,14 +267,35 @@ def gen_boilers():
             item_model(n, {'parent': 'create:block/loconautics/firebox_' + st})
     # render-only parts (TESR)
     rod = T + 'rod'
-    model('part_wheel', {'textures': {'particle': T + 'wheel_tread'}, 'elements': [
-        el([7, 0, 0], [9, 16, 16], {'east': {'texture': T + 'wheel_face'}, 'west': {'texture': T + 'wheel_face'}}),
-        el([6.5, 0, 4], [9.5, 0.5, 12], {'down': {'texture': T + 'wheel_tread'}, 'up': {'texture': T + 'wheel_tread'}}),
-        el([6.5, 15.5, 4], [9.5, 16, 12], {'down': {'texture': T + 'wheel_tread'}, 'up': {'texture': T + 'wheel_tread'}}),
-        el([6.5, 4, 0], [9.5, 12, 0.5], {'north': {'texture': T + 'wheel_tread'}, 'south': {'texture': T + 'wheel_tread'}}),
-        el([6.5, 4, 15.5], [9.5, 12, 16], {'north': {'texture': T + 'wheel_tread'}, 'south': {'texture': T + 'wheel_tread'}}),
-        el([9, 7, 7], [10.5, 9, 9], faces(rod)),
-        el([5.5, 6, 6], [7, 10, 10], faces(T + 'cylinder'))]})
+    # driving wheel (12-10: was a 2 px disc with 4 tread strips = "flat as paper"): a real 16-sided tyre 4 px wide
+    # with the tread outside, a flange ring on the inner side, the spoked web, a hub boss, and (drivers only) a crank
+    # arm + crank pin the coupling rod rides on, counterweight opposite (Loconautics wheels are 6 px deep: tyre 4 + flange 2)
+    tread = T + 'wheel_tread'
+
+    def ring(x0, x1, r_in, r_out):
+        half = r_out * math.tan(math.radians(11.25)) + 0.05
+        out, tf = [], {k: {'texture': tread, 'uv': [2, 4, 14, 8]} for k in ('north', 'east', 'south', 'west', 'up', 'down')}
+        for ang in (0, 22.5, 45, -22.5):
+            rot = {'angle': ang, 'axis': 'x', 'origin': [8, 8, 8]} if ang else None
+            out.append(el([x0, 8 + r_in, 8 - half], [x1, 8 + r_out, 8 + half], tf, rot))
+            out.append(el([x0, 8 - r_out, 8 - half], [x1, 8 - r_in, 8 + half], tf, rot))
+            out.append(el([x0, 8 - half, 8 + r_in], [x1, 8 + half, 8 + r_out], tf, rot))
+            out.append(el([x0, 8 - half, 8 - r_out], [x1, 8 + half, 8 - r_in], tf, rot))
+        return out
+    web = el([7.5, 0, 0], [8.5, 16, 16], {'east': {'texture': T + 'wheel_face'}, 'west': {'texture': T + 'wheel_face'}})
+    hub = [el([5, 6.5, 6.5], [10.5, 9.5, 9.5], faces(T + 'cylinder')), el([10.5, 7, 7], [11, 9, 9], faces(rod))]
+    plain = ring(6, 10, 6.6, 8) + ring(5, 6, 7.2, 9) + [web] + hub
+    model('part_wheel_plain', {'textures': {'particle': tread}, 'elements': plain})
+    model('part_wheel', {'textures': {'particle': tread}, 'elements': plain + [
+        el([9.5, 7, 7], [10.5, 12.5, 9], faces(rod)),                  # crank arm, hub -> pin
+        el([10, 11, 7.25], [12.5, 12.5, 8.75], faces(rod)),            # crank pin (crank radius 0.35 block at the 1.5x scale)
+        el([8.5, 2.5, 5.5], [9.5, 5, 10.5], faces(tread))]})           # balance weight opposite the crank
+    item_model('train_wheel', {'parent': 'create:block/loconautics/part_wheel_plain', 'display': {
+        'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.75, 0.75, 0.75]},
+        'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [0.4, 0.4, 0.4]},
+        'fixed': {'rotation': [0, 90, 0], 'translation': [0, 0, 0], 'scale': [0.7, 0.7, 0.7]},
+        'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.4, 0.4, 0.4]},
+        'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 0, 0], 'scale': [0.45, 0.45, 0.45]}}})
     model('part_rod', {'textures': {'particle': rod}, 'elements': [el([7.5, 7, 0], [8.5, 9, 16], faces(rod))]})
     model('part_piston', {'textures': {'particle': T + 'cylinder'}, 'elements': [
         el([5, 5, 0], [11, 11, 12], faces(T + 'cylinder')), el([4.5, 4.5, 11], [11.5, 11.5, 12.5], faces(T + 'boiler_end')),
@@ -293,7 +315,7 @@ def gen_boilers():
         el([6, 6, 0], [10, 10, 5], {k: bm for k in ('up', 'down', 'east', 'west')}),
         el([4, 4, 5], [12, 12, 10], {k: bm for k in ('up', 'down', 'east', 'west')}),
         el([1, 1, 10], [15, 15, 16], {k: bm for k in ('up', 'down', 'east', 'west')})]})
-    blockstate('loco_steam_part', {'part=' + p: {'model': 'create:loconautics/part_' + p} for p in ('wheel', 'rod', 'piston', 'coal', 'flame', 'door', 'beam')})
+    blockstate('loco_steam_part', {'part=' + p: {'model': 'create:loconautics/part_' + p} for p in ('wheel', 'rod', 'piston', 'coal', 'flame', 'door', 'beam', 'wheel_plain')})
 
 
 def attached_states(name, mdl):
@@ -521,7 +543,7 @@ def gen_misc():
     blockstate('cerisene_block', {'normal': {'model': 'create:loconautics/cerisene_block'}})
     item_model('cerisene_block', {'parent': 'create:block/loconautics/cerisene_block'})
     save_json({'forge_marker': 1, 'variants': {'normal': {'model': 'forge:fluid', 'custom': {'fluid': 'cerisene'}}}}, os.path.join(G.STATES, 'cerisene_fluid.json'))
-    for n in ('train_wheel', 'boiler_tubes', 'industrial_iron_rod', 'valve_gear', 'locomotive_valve', 'tank_insert', 'power_coupling', 'crankshaft',
+    for n in ('boiler_tubes', 'industrial_iron_rod', 'valve_gear', 'locomotive_valve', 'tank_insert', 'power_coupling', 'crankshaft',
               'piston_assembly', 'compression_chamber', 'fuel_injector', 'steel_cable', 'raw_cerisene', 'hose', 'bogey'):
         item_model(n, {'parent': 'item/generated', 'textures': {'layer0': 'create:item/' + n}})
     # boiler bogey / bearing axle: frame block model of the physics bogey; the TESR draws the wheels

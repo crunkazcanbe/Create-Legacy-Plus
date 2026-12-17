@@ -1,0 +1,138 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "base": "create:block/parity/universal_shaft_base",
+    "yoke": "create:block/parity/universal_shaft_yoke",
+    "particle": "create:block/parity/universal_shaft_base"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        10,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#base"
+        },
+        "east": {
+          "texture": "#base"
+        },
+        "south": {
+          "texture": "#base"
+        },
+        "west": {
+          "texture": "#base"
+        },
+        "up": {
+          "texture": "#base"
+        },
+        "down": {
+          "texture": "#base"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        6,
+        10,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#yoke"
+        },
+        "east": {
+          "texture": "#yoke"
+        },
+        "south": {
+          "texture": "#yoke"
+        },
+        "west": {
+          "texture": "#yoke"
+        },
+        "up": {
+          "texture": "#yoke"
+        },
+        "down": {
+          "texture": "#yoke"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        10,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#yoke"
+        },
+        "east": {
+          "texture": "#yoke"
+        },
+        "south": {
+          "texture": "#yoke"
+        },
+        "west": {
+          "texture": "#yoke"
+        },
+        "up": {
+          "texture": "#yoke"
+        },
+        "down": {
+          "texture": "#yoke"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        4,
+        6
+      ],
+      "to": [
+        10,
+        7,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#yoke"
+        },
+        "east": {
+          "texture": "#yoke"
+        },
+        "south": {
+          "texture": "#yoke"
+        },
+        "west": {
+          "texture": "#yoke"
+        },
+        "up": {
+          "texture": "#yoke"
+        },
+        "down": {
+          "texture": "#yoke"
+        }
+      }
+    }
+  ]
+}

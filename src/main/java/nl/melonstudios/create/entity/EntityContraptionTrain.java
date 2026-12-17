@@ -451,12 +451,30 @@ public class EntityContraptionTrain extends EntityContraptionBase {
             if (v.x * v.x + v.z * v.z < 1e-6) continue;
             float track = (float) Math.toDegrees(Math.atan2(-v.z, v.x) - Math.atan2(-this.f0.z, this.f0.x));
             b.yaw = MathHelper.wrapDegrees(track - this.theta);
-            if (Math.abs(b.yaw) > 90) b.yaw = MathHelper.wrapDegrees(b.yaw + 180);   // a bogey has no front: never flip it
+            boolean flip = Math.abs(b.yaw) > 90;
+            if (flip) b.yaw = MathHelper.wrapDegrees(b.yaw + 180);   // a bogey has no front: never flip it
+            // the rail line's sideways offset from this bogey's line, 4 blocks either way (long bogeys: each axle on the rail)
+            System.arraycopy(b.lat, 0, b.prevLat, 0, 9);
+            b.latFlipped = flip;
+            Vec3d c0 = this.pointAt(at);
+            double fl = Math.sqrt(v.x * v.x + v.z * v.z), fx = v.x / fl, fz = v.z / fl;
+            for (int k = 0; k < 9; k++) {
+                Vec3d q = this.pointAt(at + k - 4).subtract(c0);
+                b.lat[k] = (float) (q.x * fz - q.z * fx);
+            }
+            // slope tilt: the track's grade under this bogey (signed along the body's min -> max direction) minus the
+            // body's own pitch, about the same axis the body pitches on (render: TileEntityBogey.applySwivel)
+            double head = Math.toRadians(this.theta) + Math.atan2(-this.f0.z, this.f0.x);
+            double along = v.x * Math.cos(head) - v.z * Math.sin(head);
+            float grade = (float) Math.toDegrees(Math.atan2(along < 0 ? -v.y : v.y, Math.sqrt(v.x * v.x + v.z * v.z)));
+            b.prevPitch = b.pitch;
+            b.pitch = grade - this.pitch;
+            b.pitchX = (float) -this.f0.z; b.pitchZ = (float) this.f0.x;
         }
         nl.melonstudios.create.loconautics.LocoTrains.tick(this);
         if (!this.contraption.poufs.isEmpty())
             this.contraption.updatePoufs(this.world, this.posX, this.posY, this.posZ,
-                    new Matrix4d().rotateY(Math.toRadians(this.theta)).rotate(Math.toRadians(this.pitch), this.f0.z, 0, -this.f0.x));
+                    new Matrix4d().rotateY(Math.toRadians(this.theta)).rotate(Math.toRadians(this.pitch), -this.f0.z, 0, this.f0.x));
     }
 
     /** cargo: while standing still, swap items with Portable Storage Interfaces right next to the train */
@@ -618,6 +636,15 @@ public class EntityContraptionTrain extends EntityContraptionBase {
 
     public void turnAround() { this.reverse(); this.trimAhead(); }
 
+    /**
+     * Add-on hook (Heavy Machinery transfer table): carry a standing train sideways with the track it stands on.
+     * Shifts the whole path; the caller relocates the train onto the track once it is set down again.
+     */
+    public void translate(Vec3d d) {
+        for (int i = 0; i < this.path.size(); i++) this.path.set(i, this.path.get(i).add(d));
+        this.place();
+    }
+
     public void syncNow() { this.sync(); }
 
     /** world direction from the rear to the front bogey at assembly (the contraption's local "forward") */
@@ -731,7 +758,8 @@ public class EntityContraptionTrain extends EntityContraptionBase {
                 MathHelper.clampedLerp(this.prevPosZ, this.posZ, pt));
         GlStateManager.rotate(this.prevTheta + MathHelper.wrapDegrees(this.theta - this.prevTheta) * pt, 0, 1, 0);
         // tilt about the carriage's own sideways axis (local frame = assembly orientation)
-        GlStateManager.rotate(this.prevPitch + (this.pitch - this.prevPitch) * pt, (float) this.f0.z, 0, (float) -this.f0.x);
+        // nose up = +pitch: about up x f0 (12-10: was f0 x up, which tipped every car the wrong way on slopes)
+        GlStateManager.rotate(this.prevPitch + (this.pitch - this.prevPitch) * pt, (float) -this.f0.z, 0, (float) this.f0.x);
         GlStateManager.translate(-0.5F, -0.5F, -0.5F);
     }
 

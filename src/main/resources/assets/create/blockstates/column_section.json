@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "active=false": {
+   "model": "create:engines/column_section/block"
+  },
+  "active=true": {
+   "model": "create:engines/column_section/active"
+  }
+ }
+}

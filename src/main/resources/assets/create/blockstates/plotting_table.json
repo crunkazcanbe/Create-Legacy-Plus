@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "create:parity/plotting_table"
+    }
+  }
+}

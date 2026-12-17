@@ -23,12 +23,15 @@ import nl.melonstudios.create.util.interfaces.IRotate;
 import javax.annotation.Nullable;
 
 public class BlockGearbox extends BlockKineticRotatedPillarBase implements ITileEntityProvider, IMetaName {
-    public BlockGearbox(MapColor map, SoundType sound) {
+    public BlockGearbox(MapColor map, SoundType sound) { this(map, sound, "gearbox"); }
+
+    /** re-cased gearboxes (encase.EncaseMore) reuse everything but the name */
+    protected BlockGearbox(MapColor map, SoundType sound, String name) {
         super(Material.ROCK, map);
         this.blockSoundType = sound;
 
-        this.setRegistryName("gearbox");
-        this.setUnlocalizedName("create.gearbox");
+        this.setRegistryName(name);
+        this.setUnlocalizedName("create." + name);
     }
 
     @Nullable

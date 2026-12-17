@@ -1,0 +1,7 @@
+{
+ "parent": "block/cube_all",
+ "textures": {
+  "particle": "create:block/linearbearing/slippery_copycat_base",
+  "all": "create:block/linearbearing/slippery_copycat_base"
+ }
+}

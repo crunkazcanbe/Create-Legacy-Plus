@@ -1,0 +1,29 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:control_rod_drive",
+  "count": 1
+ },
+ "pattern": [
+  " M ",
+  "PCP",
+  " R "
+ ],
+ "key": {
+  "M": {
+   "item": "create:ingredient",
+   "data": 14
+  },
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "C": {
+   "item": "create:fission_reactor_casing"
+  },
+  "R": {
+   "item": "minecraft:piston",
+   "data": 0
+  }
+ }
+}

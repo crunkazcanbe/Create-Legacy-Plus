@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "side": "create:block/brass_casing",
+    "end": "create:block/parity/brass_encased_pole_end_empty",
+    "particle": "create:block/brass_casing"
+  }
+}

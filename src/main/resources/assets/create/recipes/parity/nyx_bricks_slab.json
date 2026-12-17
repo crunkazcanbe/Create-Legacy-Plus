@@ -1,0 +1,15 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "create:nyx_bricks"
+    }
+  },
+  "result": {
+    "item": "create:nyx_bricks_slab",
+    "count": 6
+  }
+}

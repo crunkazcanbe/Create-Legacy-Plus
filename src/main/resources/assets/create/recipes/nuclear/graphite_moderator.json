@@ -1,0 +1,17 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:graphite_moderator",
+  "count": 1
+ },
+ "pattern": [
+  "CC",
+  "CC"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:coal",
+   "data": 0
+  }
+ }
+}

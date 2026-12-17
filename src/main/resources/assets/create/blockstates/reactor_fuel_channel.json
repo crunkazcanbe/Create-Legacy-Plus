@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "create:nuclear/fuel_channel"
+  },
+  "lit=true": {
+   "model": "create:nuclear/fuel_channel_lit"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "forge:ore_shaped",
+ "result": {
+  "item": "create:reactor_fuel_channel",
+  "count": 2
+ },
+ "pattern": [
+  "PGP",
+  "P P",
+  "PGP"
+ ],
+ "key": {
+  "P": {
+   "type": "forge:ore_dict",
+   "ore": "plateIron"
+  },
+  "G": {
+   "type": "forge:ore_dict",
+   "ore": "paneGlass"
+  }
+ }
+}
